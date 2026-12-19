@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Kultlovegift - Tạo Web Quà Tặng 3D Cá Nhân Hóa</title>
+  <title>Kultlovegift - Happy Birthday VIP & Quà Tặng 3D</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body {
       background-color: #fff5f8;
       background-image: linear-gradient(to right, rgba(244, 114, 182, 0.14) 1px, transparent 1px),
@@ -17,35 +17,27 @@
     .b-btn { border: 2px solid #1e1b2e; box-shadow: 0 4px 0 #1e1b2e; border-radius: 999px; font-weight: 800; cursor: pointer; transition: 0.12s; background: #fff; color: #1e1b2e; }
     .b-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #1e1b2e; }
     .b-pink { background: linear-gradient(90deg, #f9a8d4, #f472b6); }
-
     .nav { max-width: 1140px; margin: 0 auto; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .logo { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.28rem; cursor: pointer; }
     .logo-box { width: 38px; height: 38px; border-radius: 12px; background: #fbcfe8; border: 2px solid #1e1b2e; box-shadow: 0 3px 0 #1e1b2e; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
     .nav-menu { display: flex; gap: 20px; font-size: 0.9rem; font-weight: 700; color: #334155; }
     .nav-menu span { cursor: pointer; }
-    .nav-menu span:hover { color: #db2777; }
     .nav-right { display: flex; align-items: center; gap: 8px; }
     .lang-box { display: flex; background: #fff; border: 1.5px solid #cbd5e1; padding: 3px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; cursor: pointer; }
     .lang-box span { padding: 4px 9px; border-radius: 999px; }
     .lang-active { background: #ec4899; color: #fff; }
-
     .hero { text-align: center; max-width: 800px; margin: 18px auto 34px; padding: 0 16px; }
-    .badge { display: inline-block; background: #fff; border: 1.5px solid #e2e8f0; padding: 6px 16px; border-radius: 999px; font-size: 0.75rem; font-weight: 800; color: #64748b; margin-bottom: 16px; letter-spacing: 0.6px; }
+    .badge { display: inline-block; background: #fff; border: 1.5px solid #e2e8f0; padding: 6px 16px; border-radius: 999px; font-size: 0.75rem; font-weight: 800; color: #64748b; margin-bottom: 16px; }
     .hero h1 { font-size: clamp(2.1rem, 5vw, 3.5rem); font-weight: 900; line-height: 1.15; background: linear-gradient(135deg, #1e1b2e 15%, #9333ea 65%, #db2777 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 16px; }
     .hero p { font-size: 1rem; color: #475569; line-height: 1.6; max-width: 630px; margin: 0 auto 24px; }
-    .hero p b { color: #db2777; }
     .hero-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
     .hero-btns button { padding: 13px 26px; font-size: 0.98rem; }
-    .pills { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
-    .pill { background: #fff; border: 2px solid #1e1b2e; box-shadow: 0 3px 0 #1e1b2e; padding: 6px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
-
     .wrap { max-width: 1120px; margin: 0 auto; padding: 10px 20px 80px; }
     .tabs { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 26px; }
     .tab { border: 2px solid #1e1b2e; box-shadow: 0 3px 0 #1e1b2e; border-radius: 999px; padding: 8px 16px; font-size: 0.84rem; font-weight: 800; background: #fff; cursor: pointer; }
     .tab.active { background: #f472b6; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 22px; }
     .card { background: #fff; border: 2px solid #1e1b2e; box-shadow: 0 6px 0 #1e1b2e; border-radius: 22px; overflow: hidden; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
-    .card:hover { transform: translateY(-5px); box-shadow: 0 11px 0 #1e1b2e; }
     .art { height: 165px; position: relative; border-bottom: 2px solid #1e1b2e; background: #0d061a; }
     .art canvas { width: 100%; height: 100%; display: block; }
     .tag-l { position: absolute; top: 10px; left: 10px; background: #fff; border: 1.5px solid #1e1b2e; padding: 3px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; }
@@ -54,8 +46,6 @@
     .c-body h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 5px; }
     .c-body p { font-size: 0.84rem; color: #64748b; line-height: 1.45; margin-bottom: 14px; }
     .c-btn { width: 100%; padding: 10px; border: 2px solid #1e1b2e; border-radius: 12px; background: #fce7f3; font-weight: 800; font-size: 0.85rem; cursor: pointer; }
-    .card:hover .c-btn { background: #f472b6; }
-
     #modal { position: fixed; inset: 0; z-index: 60; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 14px; }
     .m-box { background: #fff; border: 3px solid #1e1b2e; box-shadow: 0 10px 0 #1e1b2e; border-radius: 24px; width: 100%; max-width: 470px; max-height: 92vh; overflow-y: auto; padding: 22px; }
     .fg { margin-bottom: 11px; }
@@ -65,77 +55,64 @@
     .thumbs img { width: 48px; height: 48px; object-fit: cover; border-radius: 10px; border: 2px solid #1e1b2e; }
     #resBox { display: none; margin-top: 14px; padding-top: 14px; border-top: 2px dashed #cbd5e1; }
     #qrBox { display: none; text-align: center; margin-top: 12px; background: #fff5f8; padding: 14px; border-radius: 16px; border: 2px solid #1e1b2e; }
-
-    #stage { display: none; position: fixed; inset: 0; background: #030008; color: #fff; overflow: hidden; }
+    #stage { display: none; position: fixed; inset: 0; background: radial-gradient(circle at center, #1b062e 0%, #04010a 100%); color: #fff; overflow: hidden; }
     canvas#space { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; }
-    #passBox { position: fixed; inset: 0; z-index: 45; background: linear-gradient(180deg, #fce7f3, #f9a8d4); color: #1e1b2e; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 16px; }
+    #passBox { position: fixed; inset: 0; z-index: 50; background: linear-gradient(180deg, #fce7f3, #f9a8d4); color: #1e1b2e; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 16px; }
     .dots { display: flex; gap: 8px; margin: 14px 0; }
     .dot { width: 42px; height: 42px; background: #fff; border: 2px solid #ec4899; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.35rem; }
-    .pad { display: grid; grid-template-columns: repeat(3, 66px); gap: 9px; background: rgba(255,255,255,0.85); padding: 15px; border-radius: 22px; box-shadow: 0 10px 25px rgba(219,39,119,0.2); }
+    .pad { display: grid; grid-template-columns: repeat(3, 66px); gap: 9px; background: rgba(255,255,255,0.85); padding: 15px; border-radius: 22px; }
     .key { height: 52px; border: none; border-radius: 15px; background: #fff; font-size: 1.2rem; font-weight: 800; cursor: pointer; box-shadow: 0 3px 0 #fbcfe8; }
-    #cover { position: fixed; inset: 0; z-index: 35; background: radial-gradient(circle, #2a0845, #030008); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; }
-    .hud { position: fixed; bottom: 24px; left: 0; right: 0; z-index: 10; text-align: center; padding: 0 16px; }
-    .hud h2 { font-family: Georgia, serif; font-style: italic; font-size: 2.3rem; color: #fde047; text-shadow: 0 0 20px #ec4899; margin-bottom: 8px; }
-    .timer-row { display: none; justify-content: center; gap: 8px; margin-bottom: 12px; }
-    .t-box { background: rgba(236,72,153,0.25); border: 1px solid #f472b6; padding: 6px 12px; border-radius: 10px; }
-    .t-box b { display: block; font-size: 1.1rem; color: #f472b6; }
-    .t-box span { font-size: 0.65rem; color: #cbd5e1; }
-    .conf-row { display: none; justify-content: center; gap: 12px; margin-bottom: 12px; position: relative; height: 40px; }
-    .tap-btn { background: rgba(255,255,255,0.18); backdrop-filter: blur(8px); border: 1.5px solid #fff; color: #fff; padding: 11px 24px; border-radius: 999px; font-weight: 700; cursor: pointer; }
-    #book { position: fixed; inset: 0; z-index: 25; background: rgba(0,0,0,0.75); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px; }
-    .page { background: linear-gradient(145deg, #fff, #ffe4ee); color: #1e1b2e; border: 3px solid #ec4899; border-radius: 24px; width: 100%; max-width: 390px; min-height: 410px; padding: 26px 22px; display: flex; flex-direction: column; justify-content: space-between; text-align: center; cursor: pointer; transition: transform 0.25s; }
-    .page h3 { font-family: Georgia, serif; font-style: italic; font-size: 1.75rem; color: #be185d; margin: 10px 0; }
-    .page-imgs { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
-    .page-imgs img { width: 105px; height: 105px; object-fit: cover; border-radius: 12px; border: 3px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
-    .snd { position: fixed; top: 14px; right: 14px; z-index: 28; background: rgba(255,255,255,0.15); color: #fff; border: 1px solid #fff; padding: 7px 14px; border-radius: 999px; cursor: pointer; font-size: 0.8rem; }
+    #stepGift { position: fixed; inset: 0; z-index: 40; background: radial-gradient(circle, #2a0845 0%, #05010d 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; text-align: center; padding: 20px; }
+    .gift-bounce { font-size: 5.5rem; filter: drop-shadow(0 0 30px #ec4899); animation: bounceGift 1.5s infinite; }
+    @keyframes bounceGift { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-14px) scale(1.06)} }
+    #stepCake { position: fixed; bottom: 28px; left: 0; right: 0; z-index: 15; text-align: center; padding: 0 16px; display: none; }
+    .vip-h1 { font-family: Georgia, serif; font-style: italic; font-size: 2.5rem; color: #fde047; text-shadow: 0 0 20px rgba(253,224,71,0.9), 0 0 35px #ec4899; }
+    .vip-sub { font-size: 1.25rem; font-weight: 700; color: #f9a8d4; margin-bottom: 14px; }
+    .btn-next-vip { background: linear-gradient(90deg, #ec4899, #f43f5e); color: #fff; border: 2px solid #fff; padding: 12px 30px; border-radius: 999px; font-size: 1rem; font-weight: 800; cursor: pointer; box-shadow: 0 0 25px rgba(236,72,153,0.8); }
+    #stepLetter { position: fixed; inset: 0; z-index: 22; background: rgba(4, 1, 10, 0.72); backdrop-filter: blur(6px); display: none; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; text-align: center; }
+    .env-card { width: 260px; height: 170px; background: linear-gradient(135deg, #fbcfe8, #f472b6); border: 3px solid #fde047; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 0 40px rgba(244, 114, 182, 0.7); animation: bounceGift 1.6s infinite; }
+    #stepBook { position: fixed; inset: 0; z-index: 30; background: rgba(4, 1, 10, 0.8); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .book-sheet { background: linear-gradient(145deg, #fff9fb 0%, #ffe4ee 100%); color: #1e1b2e; border: 3px solid #f472b6; box-shadow: 0 20px 50px rgba(236,72,153,0.5); border-radius: 24px; width: 100%; max-width: 390px; min-height: 430px; padding: 26px 22px; display: flex; flex-direction: column; justify-content: space-between; text-align: center; transition: transform 0.25s; }
+    .book-sheet h3 { font-family: Georgia, serif; font-style: italic; font-size: 1.8rem; color: #be185d; margin: 8px 0; }
+    .book-imgs { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .book-imgs img { width: 108px; height: 108px; object-fit: cover; border-radius: 14px; border: 3px solid #fff; }
+    .book-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+    .snd { position: fixed; top: 14px; right: 14px; z-index: 32; background: rgba(255,255,255,0.15); color: #fff; border: 1px solid #fff; padding: 7px 14px; border-radius: 999px; cursor: pointer; font-size: 0.8rem; }
   </style>
 </head>
 <body>
 <div id="home">
   <header class="nav">
-    <div class="logo" onclick="jumpCat('all')">
-      <div class="logo-box">💝</div><span>Kultlovegift</span>
-    </div>
+    <div class="logo" onclick="jumpCat('all')"><div class="logo-box">💝</div><span>Kultlovegift</span></div>
     <nav class="nav-menu">
-      <span id="m1" onclick="jumpCat('all')">Sản phẩm</span>
-      <span id="m2" onclick="jumpCat('birthday')">Sinh nhật</span>
-      <span id="m3" onclick="jumpCat('valentine')">Tỏ tình</span>
-      <span id="m4" onclick="jumpCat('noel')">Giáng sinh</span>
+      <span onclick="jumpCat('all')">Sản phẩm</span>
+      <span onclick="jumpCat('birthday')">Happy Birthday VIP</span>
+      <span onclick="jumpCat('valentine')">Tỏ tình</span>
+      <span onclick="jumpCat('noel')">Giáng sinh</span>
     </nav>
     <div class="nav-right">
-      <div class="lang-box" onclick="switchLang()">
-        <span id="lVi" class="lang-active">VI</span>
-        <span id="lEn">EN</span>
-      </div>
-      <button class="b-btn" style="padding:8px 16px; font-size:0.84rem;" id="btnQuick" onclick="openEd(0)">Tạo nhanh</button>
-      <button class="b-btn b-pink" style="padding:8px 16px; font-size:0.84rem;" id="btnLib" onclick="jumpCat('all')">Kho mẫu</button>
+      <div class="lang-box" onclick="switchLang()"><span id="lVi" class="lang-active">VI</span><span id="lEn">EN</span></div>
+      <button class="b-btn b-pink" style="padding:8px 18px; font-size:0.85rem;" onclick="openEd(0)">🎁 Tạo quà ngay</button>
     </div>
   </header>
 
   <section class="hero">
-    <div class="badge" id="hBadge">✦ WEBSITE QUÀ TẶNG CÁ NHÂN HÓA</div>
-    <h1 id="hTitle">Tạo web tỏ tình<br/>kể câu chuyện của riêng bạn.</h1>
-    <p id="hSub">Biến ảnh kỷ niệm, lời muốn nói và bài nhạc của bạn thành <b>quà tặng online</b> với Bánh kem 3D, Vũ trụ lời yêu, Giáng sinh hoặc Thiệp sách lật từng trang; sau đó gửi bằng link riêng hay <b>QR trái tim</b>.</p>
+    <div class="badge">✦ WEBSITE QUÀ TẶNG CÁ NHÂN HÓA</div>
+    <h1 id="hTitle">Tạo web quà tặng 3D<br/>kể câu chuyện của riêng bạn.</h1>
+    <p id="hSub">Trải nghiệm chuẩn <b>Happy Birthday VIP</b>: Chạm mở hộp quà → Bánh kem 3D & Pháo hoa → Phong bì thư bí mật → Lật từng trang thiệp & ảnh kỷ niệm.</p>
     <div class="hero-btns">
-      <button class="b-btn b-pink" id="btnStart" onclick="openEd(0)">🎁 Bắt đầu tạo quà</button>
-      <button class="b-btn" id="btnCat" onclick="jumpCat('all')">💌 Xem kho mẫu</button>
-    </div>
-    <div class="pills">
-      <div class="pill" id="p1">✅ Đồ họa 3D siêu mịn</div>
-      <div class="pill" id="p2">📖 Thiệp sách lật từng trang</div>
-      <div class="pill" id="p3">🔒 Khóa mật mã Cà Rốt</div>
-      <div class="pill" id="p4">💗 Tạo QR Trái Tim</div>
+      <button class="b-btn b-pink" id="btnStart" onclick="openEd(0)">🎂 Tạo Happy Birthday VIP</button>
+      <button class="b-btn" id="btnCat" onclick="jumpCat('all')">💌 Xem tất cả mẫu</button>
     </div>
   </section>
 
   <main class="wrap" id="catSec">
     <div class="tabs">
-      <button class="tab active" onclick="filterList('all', this)">⊞ Tất cả (12)</button>
-      <button class="tab" onclick="filterList('birthday', this)">🎂 Sinh Nhật</button>
-      <button class="tab" onclick="filterList('valentine', this)">💖 Valentine</button>
+      <button class="tab active" onclick="filterList('all', this)">⊞ Tất cả (8)</button>
+      <button class="tab" onclick="filterList('birthday', this)">🎂 Happy Birthday VIP</button>
+      <button class="tab" onclick="filterList('valentine', this)">💖 Valentine & 3D Text</button>
       <button class="tab" onclick="filterList('noel', this)">🎄 Giáng Sinh</button>
       <button class="tab" onclick="filterList('confess', this)">💌 Tỏ Tình</button>
-      <button class="tab" onclick="filterList('counter', this)">⏳ Đếm Ngày Yêu</button>
     </div>
     <div class="grid" id="grid"></div>
   </main>
@@ -150,16 +127,14 @@
     <div class="fg">
       <label>1. Chọn nhạc nền:</label>
       <select id="inMusic">
-        <option value="birthday">🎂 Happy Birthday</option>
+        <option value="birthday">🎂 Happy Birthday VIP</option>
         <option value="romantic">🎹 Piano Lãng Mạn</option>
         <option value="jingle">🔔 Giáng Sinh Jingle Bells</option>
         <option value="sweet">💕 Hộp Nhạc Tỏ Tình</option>
-        <option value="memory">⏳ Giai Điệu Kỷ Niệm</option>
       </select>
     </div>
-    <div class="fg"><label>2. Tên người nhận / Tiêu đề chính:</label><input type="text" id="inName" placeholder="VD: Happy Birthday Công Chúa..." /></div>
-    <div class="fg" id="dateField" style="display:none;"><label>Ngày bắt đầu yêu:</label><input type="date" id="inDate" value="2025-01-01" /></div>
-    <div class="fg"><label>3. Lời chúc Trang 1 (hoặc các câu bay 3D cách nhau dấu phẩy):</label><textarea id="inW1" rows="2" placeholder="Nhập lời chúc ngọt ngào..."></textarea></div>
+    <div class="fg"><label>2. Tên người nhận (VD: My Love, Buddy, Công Chúa...):</label><input type="text" id="inName" placeholder="VD: My Love" /></div>
+    <div class="fg"><label>3. Lời chúc Trang 1 (hoặc các câu bay 3D cách nhau dấu phẩy):</label><textarea id="inW1" rows="2" placeholder="Nhập lời chúc chính..."></textarea></div>
     <div class="fg"><label>4. Lời nhắn Trang 2 (Trang lật tiếp theo):</label><textarea id="inW2" rows="2" placeholder="Nhập lời nhắn trang tiếp theo..."></textarea></div>
     <div class="fg"><label>5. Chọn ảnh kỷ niệm (tối đa 4 ảnh):</label><input type="file" accept="image/*" multiple onchange="pickImgs(event)" /><div class="thumbs" id="thumbs"></div></div>
     <div class="fg" style="background:#fff5f8; padding:10px; border-radius:12px; border:1.5px dashed #f472b6;">
@@ -168,7 +143,6 @@
       <input type="text" id="inHint" placeholder="Gợi ý mật khẩu (VD: Ngày sinh của em - 6 số)" />
     </div>
     <button class="b-btn b-pink" style="width:100%; padding:12px;" onclick="buildLink()">Tạo Link Quà Tặng 🔗</button>
-
     <div id="resBox">
       <div style="display:flex; gap:6px; margin-bottom:10px;">
         <input type="text" id="outUrl" readonly style="flex:1; padding:8px; border:2px solid #16a34a; border-radius:10px; font-size:0.8rem; background:#f0fdf4;" />
@@ -201,55 +175,54 @@
     <p id="pHint" style="margin-top:12px; font-size:0.82rem; color:#64748b; font-weight:600;"></p>
   </div>
 
-  <div id="cover" onclick="startShow()">
-    <div style="font-size:4.8rem;">🎁</div>
-    <p style="font-family:Georgia,serif; font-style:italic; font-size:1.8rem; color:#f472b6; margin-top:10px;">Chạm vào hộp quà để mở...</p>
+  <div id="stepGift" onclick="goStepCake()">
+    <div class="gift-bounce">🎁</div>
+    <h2 style="font-family:Georgia,serif; font-style:italic; font-size:1.85rem; color:#f9a8d4; margin-top:14px;">Chạm vào hộp quà để nhận điều bất ngờ</h2>
+    <span style="font-size:0.82rem; color:#94a3b8; margin-top:6px;">(Chạm để mở quà & bật nhạc)</span>
   </div>
 
   <button class="snd" id="sndBtn" onclick="muteToggle()">🔊 Nhạc: Bật</button>
   <canvas id="space"></canvas>
 
-  <div class="hud">
-    <h2 id="gTitle"></h2>
-    <div class="timer-row" id="tRow">
-      <div class="t-box"><b id="td">0</b><span>Ngày</span></div>
-      <div class="t-box"><b id="th">0</b><span>Giờ</span></div>
-      <div class="t-box"><b id="tm">0</b><span>Phút</span></div>
-      <div class="t-box"><b id="ts">0</b><span>Giây</span></div>
-    </div>
-    <div class="conf-row" id="cRow">
-      <button class="b-btn b-pink" style="padding:8px 22px;" onclick="sayYes()">Đồng ý ❤️‍🔥</button>
-      <button class="b-btn" id="noRun" style="padding:8px 18px;" onmouseover="dodge()" ontouchstart="dodge()">Không nha 😜</button>
-    </div>
-    <button class="tap-btn" onclick="openBook()">📖 Chạm để mở thiệp lật từng trang →</button>
+  <div id="stepCake">
+    <div class="vip-h1" id="vipMainTitle">Happy Birthday!</div>
+    <div class="vip-sub" id="vipSubName">My Love</div>
+    <button class="btn-next-vip" onclick="goStepLetter()">Tiếp tục ➔</button>
   </div>
 
-  <div id="book" onclick="flipPage()">
-    <div class="page" id="pageBox">
-      <div id="pNum" style="font-size:0.75rem; font-weight:800; color:#db2777;">TRANG 1 / 3</div>
+  <div id="stepLetter" onclick="goStepBook()">
+    <div class="env-card">
+      <div style="font-size:4rem;">💌</div>
+      <div style="font-weight:800; color:#831843; font-size:1rem; margin-top:6px;">Thư Gửi Riêng Bạn</div>
+    </div>
+    <p style="color:#fde047; font-weight:700; margin-top:16px; font-size:1rem;">👆 Chạm vào phong bì để mở thiệp</p>
+  </div>
+
+  <div id="stepBook">
+    <div class="book-sheet" id="bookSheet">
+      <div id="bPageNum" style="font-size:0.75rem; font-weight:800; color:#db2777;">TRANG 1 / 3</div>
       <div>
-        <h3 id="pHead"></h3>
-        <p id="pBody" style="line-height:1.6; font-size:1rem;"></p>
-        <div class="page-imgs" id="pImgs"></div>
+        <h3 id="bHead"></h3>
+        <p id="bBody" style="line-height:1.65; font-size:1rem;"></p>
+        <div class="book-imgs" id="bImgs"></div>
       </div>
-      <div id="pFoot" style="font-size:0.82rem; font-weight:700; color:#ec4899;">👆 Chạm vào thiệp để lật trang tiếp →</div>
+      <div class="book-nav">
+        <button class="b-btn" style="padding:7px 14px; font-size:0.8rem;" onclick="closeBook()">Xem lại 3D</button>
+        <button class="b-btn b-pink" id="bNextBtn" style="padding:8px 18px; font-size:0.85rem;" onclick="nextBookPage()">Trang tiếp ➔</button>
+      </div>
     </div>
   </div>
 </div>
 <script>
   const items = new Array(
-    { id: "b1", cat: "birthday", tag: "Sinh Nhật", name: "Bánh Sinh Nhật 3D & Thiệp Lật", desc: "Bánh kem 2 tầng phát sáng lung linh + Thiệp sách lật từng trang.", shape: "cake", c1: "#ff4d94", c2: "#fde047", music: "birthday", w1: "Chúc mừng sinh nhật! Chúc tuổi mới luôn rạng rỡ, xinh đẹp và ngập tràn niềm vui!", w2: "Mọi điều ước hôm nay của bạn chắc chắn sẽ thành hiện thực. Luôn hạnh phúc nhé! 🎂✨" },
-    { id: "v0", cat: "valentine", tag: "Hot 3D", name: "Vũ Trụ Lời Yêu 3D", desc: "Không gian chữ yêu thương phát sáng & trái tim bay lơ lửng.", shape: "textSpace", c1: "#38bdf8", c2: "#ff2a55", music: "romantic", w1: "Em là tất cả của anh ❤️, Cảm ơn em đã đến bên anh 💌, Trái tim anh thuộc về em 💖, Em xinh nhất quả đất 🌸, Yêu em nhiều lắm 💕", w2: "Cảm ơn em đã xuất hiện và làm cuộc đời anh trở nên rực rỡ nhất!" },
-    { id: "v1", cat: "valentine", tag: "Valentine", name: "Trái Tim Dải Lụa 3D", desc: "Trái tim ánh sáng siêu mịn đập theo nhịp tim thật.", shape: "heart", c1: "#ff1e7a", c2: "#ffb3d1", music: "romantic", w1: "Giữa hàng tỷ vì sao trong vũ trụ này, gặp được em là điều kỳ diệu nhất.", w2: "Trái tim này mãi thuộc về em, hôm nay và mãi mãi về sau ❤️" },
-    { id: "v2", cat: "valentine", tag: "Kỷ Niệm", name: "Quả Cầu Pha Lê Ký Ức 3D", desc: "Khối cầu đa diện phát sáng xoay tròn cùng ảnh kỷ niệm.", shape: "planet", c1: "#a855f7", c2: "#38bdf8", music: "romantic", w1: "Mỗi bức ảnh là một mảnh ghép hạnh phúc mà chúng ta đã cùng nhau tạo nên.", w2: "Cảm ơn vì đã luôn nắm tay anh đi qua mọi vui buồn! 💖" },
-    { id: "n1", cat: "noel", tag: "Giáng Sinh", name: "Cây Thông Noel Xoắn Ốc 3D", desc: "Cây thông dải lụa vàng kim & ngôi sao đỉnh cây rực sáng.", shape: "tree", c1: "#10b981", c2: "#fde047", music: "jingle", w1: "Giáng sinh an lành nhé! Món quà tuyệt vời nhất mùa đông này là có bạn.", w2: "Chúc bạn một mùa lễ hội ấm áp, bình an và ngập tràn tiếng cười! 🎄❄️" },
-    { id: "n2", cat: "noel", tag: "Giáng Sinh", name: "Quả Cầu Tuyết Băng Giá 3D", desc: "Khối cầu tuyết trắng xanh lấp lánh giữa đêm đông.", shape: "planet", c1: "#38bdf8", c2: "#ffffff", music: "jingle", w1: "Chúc người thương một mùa Giáng sinh ngập tràn niềm vui và ấm áp.", w2: "Mọi điều ước đêm Giáng sinh của bạn chắc chắn sẽ thành hiện thực! ❄️🔮" },
-    { id: "c1", cat: "confess", tag: "Tỏ Tình", name: "Thiệp Tỏ Tình Nút Chạy Trốn", desc: "Nút Không đồng ý tự động chạy trốn + Thiệp lật từng trang.", shape: "heart", c1: "#ec4899", c2: "#fde047", music: "sweet", w1: "Anh thích em từ lâu rồi, hôm nay lấy hết can đảm để mở trang thư này gửi đến em...", w2: "Làm người yêu anh nhé? Cho phép anh được đồng hành cùng em suốt chặng đường tới! 💍" },
-    { id: "c2", cat: "confess", tag: "Tỏ Tình", name: "Lời Hứa Vĩnh Cửu 3D", desc: "Vòng nhẫn ánh sáng vàng kim bao quanh trái tim thủy chung.", shape: "heart", c1: "#fbbf24", c2: "#f472b6", music: "romantic", w1: "Cho phép anh được chăm sóc và đồng hành cùng em suốt quãng đời còn lại nhé?", w2: "Thế giới của anh từ nay chính thức mang tên em ❤️💍" },
-    { id: "t1", cat: "counter", tag: "Đếm Ngày Yêu", name: "Đồng Hồ Đếm Ngày Yêu 3D", desc: "Đếm chính xác từng ngày, giờ, phút, giây ngọt ngào bên nhau.", shape: "galaxy", c1: "#f59e0b", c2: "#38bdf8", music: "memory", w1: "Từng giây từng phút bên nhau đều là những ký ức lấp lánh nhất.", w2: "Cảm ơn vì đã luôn ở bên anh qua từng chặng đường yêu thương! ⏳💖" },
-    { id: "t2", cat: "counter", tag: "Đếm Ngày Yêu", name: "Dải Ngân Hà Thanh Xuân 3D", desc: "Vòng xoáy sao băng lưu giữ những khoảnh khắc đẹp nhất.", shape: "galaxy", c1: "#6366f1", c2: "#f472b6", music: "memory", w1: "Thanh xuân đẹp nhất của anh chính là có em ở bên cạnh.", w2: "Chúc tình yêu của chúng ta mãi bền chặt và rực rỡ như ngày đầu! 🌠" },
-    { id: "b2", cat: "birthday", tag: "Sinh Nhật", name: "Vũ Trụ Pháo Hoa Sinh Nhật", desc: "Ngân hà rực rỡ sắc màu chúc mừng ngày đặc biệt của bạn.", shape: "galaxy", c1: "#facc15", c2: "#ec4899", music: "birthday", w1: "Chúc bạn một tuổi mới rực rỡ thành công, bình an và vạn sự như ý!", w2: "Hôm nay là ngày của bạn, hãy tận hưởng thật trọn vẹn và vui vẻ nhé! 🎆🎂" },
-    { id: "m1", cat: "valentine", tag: "Trung Thu & Tết", name: "Mặt Trăng Tròn & Đèn Lồng 3D", desc: "Vầng trăng vàng rực rỡ tỏa sáng kèm thiệp chúc đoàn viên.", shape: "planet", c1: "#fbbf24", c2: "#ef4444", music: "romantic", w1: "Chúc gia đình và người thương một mùa đoàn viên thật ấm áp, bình an!", w2: "Chúc mọi ước mơ của bạn sẽ tỏa sáng rực rỡ như ánh trăng đêm rằm! 🌕🏮" }
+    { id: "vip1", cat: "birthday", tag: "Happy Birthday VIP", headText: "Happy Birthday!", name: "Happy Birthday VIP", desc: "Chạm hộp quà → Bánh sinh nhật 3D → Phong bì thư → Sách lật trang.", shape: "cake", c1: "#ff4d94", c2: "#fde047", music: "birthday", defSub: "My Love", w1: "Chúc mừng sinh nhật! Chúc tuổi mới của bạn luôn rạng rỡ, xinh đẹp và ngập tràn niềm vui!", w2: "Mọi điều ước hôm nay của bạn chắc chắn sẽ trở thành hiện thực. Luôn hạnh phúc nhé! 🎂✨" },
+    { id: "vip2", cat: "birthday", tag: "Birthday Buddy", headText: "Happy Birthday!", name: "Happy Birthday Buddy", desc: "Bánh kem ánh sao xanh & thiệp chúc mừng sinh nhật bạn thân.", shape: "cake", c1: "#38bdf8", c2: "#f472b6", music: "birthday", defSub: "Buddy", w1: "Chúc mừng sinh nhật người bạn tuyệt vời! Tuổi mới thật nhiều sức khỏe và thành công rực rỡ!", w2: "Cảm ơn vì đã luôn đồng hành cùng nhau qua mọi khoảnh khắc đáng nhớ! 🥳🎉" },
+    { id: "v0", cat: "valentine", tag: "Hot 3D", headText: "I Love You!", name: "Vũ Trụ Lời Yêu 3D", desc: "Không gian chữ yêu thương phát sáng & trái tim bay lơ lửng.", shape: "textSpace", c1: "#38bdf8", c2: "#ff2a55", music: "romantic", defSub: "My Universe", w1: "Em là tất cả của anh ❤️, Cảm ơn em đã đến bên anh 💌, Trái tim anh thuộc về em 💖, Em xinh nhất quả đất 🌸, Yêu em nhiều lắm 💕", w2: "Cảm ơn em đã xuất hiện và làm cuộc đời anh trở nên rực rỡ nhất!" },
+    { id: "v1", cat: "valentine", tag: "Valentine", headText: "My Heart For You", name: "Trái Tim Dải Lụa 3D", desc: "Trái tim ánh sáng siêu mịn đập theo nhịp tim thật + Thiệp lật.", shape: "heart", c1: "#ff1e7a", c2: "#ffb3d1", music: "romantic", defSub: "My Love", w1: "Giữa hàng tỷ vì sao trong vũ trụ này, gặp được em là điều kỳ diệu nhất.", w2: "Trái tim này mãi thuộc về em, hôm nay và mãi mãi về sau ❤️" },
+    { id: "n1", cat: "noel", tag: "Giáng Sinh", headText: "Merry Christmas!", name: "Cây Thông Noel 3D VIP", desc: "Cây thông xoắn ốc vàng kim & ngôi sao rực sáng + Phong bì thư.", shape: "tree", c1: "#10b981", c2: "#fde047", music: "jingle", defSub: "Warm Winter", w1: "Giáng sinh an lành nhé! Món quà tuyệt vời nhất mùa đông này là có bạn.", w2: "Chúc bạn một mùa lễ hội ấm áp, bình an và ngập tràn tiếng cười! 🎄❄️" },
+    { id: "c1", cat: "confess", tag: "Tỏ Tình", headText: "Be My Love?", name: "Thiệp Tỏ Tình Bí Mật", desc: "Mở hộp quà → Trái tim 3D → Phong bì thư tỏ tình lật từng trang.", shape: "heart", c1: "#ec4899", c2: "#fde047", music: "sweet", defSub: "My Crush", w1: "Anh thích em từ lâu rồi, hôm nay lấy hết can đảm để mở phong bì thư này gửi đến em...", w2: "Làm người yêu anh nhé? Cho phép anh được đồng hành cùng em suốt chặng đường tới! 💍" },
+    { id: "v2", cat: "valentine", tag: "Kỷ Niệm", headText: "Our Memories", name: "Quả Cầu Pha Lê Ký Ức", desc: "Khối cầu ánh sáng xoay tròn lưu giữ những khoảnh khắc đẹp.", shape: "planet", c1: "#a855f7", c2: "#38bdf8", music: "romantic", defSub: "Forever", w1: "Mỗi bức ảnh là một mảnh ghép hạnh phúc mà chúng ta đã cùng nhau tạo nên.", w2: "Cảm ơn vì đã luôn nắm tay anh đi qua mọi vui buồn! 💖" },
+    { id: "b3", cat: "birthday", tag: "Pháo Hoa", headText: "Happy Birthday!", name: "Vũ Trụ Pháo Hoa Sinh Nhật", desc: "Ngân hà rực rỡ sắc màu chúc mừng ngày đặc biệt của bạn.", shape: "galaxy", c1: "#facc15", c2: "#ec4899", music: "birthday", defSub: "Shine Bright", w1: "Chúc bạn một tuổi mới rực rỡ thành công, bình an và vạn sự như ý!", w2: "Hôm nay là ngày của bạn, hãy tận hưởng thật trọn vẹn và vui vẻ nhé! 🎆🎂" }
   );
 
   function paintCardArt(cv, it) {
@@ -260,18 +233,14 @@
     ctx.shadowBlur = 10; ctx.shadowColor = it.c1; ctx.fillStyle = it.c1;
     if (it.shape === "textSpace") {
       ctx.font = "bold 12px sans-serif"; ctx.fillStyle = "#bae6fd";
-      ctx.fillText("Em là tất cả của anh ❤️", 32, 52);
-      ctx.fillText("Cảm ơn em đã đến bên anh", 115, 92);
-      ctx.fillText("Trái tim anh thuộc về em", 28, 132);
+      ctx.fillText("Em là tất cả của anh ❤️", 32, 52); ctx.fillText("Cảm ơn em đã đến bên anh", 115, 92); ctx.fillText("Trái tim anh thuộc về em", 28, 132);
       return;
     }
     for (let i = 0; i < 160; i++) {
       const a = (i / 160) * Math.PI * 2;
       let px = w/2, py = h/2;
       if (it.shape === "heart") {
-        const r = 2.6;
-        px = w/2 + r * 16 * Math.pow(Math.sin(a), 3) * 0.7;
-        py = h/2 - r * (13*Math.cos(a) - 5*Math.cos(2*a) - 2*Math.cos(3*a)) * 0.7;
+        const r = 2.6; px = w/2 + r * 16 * Math.pow(Math.sin(a), 3) * 0.7; py = h/2 - r * (13*Math.cos(a) - 5*Math.cos(2*a) - 2*Math.cos(3*a)) * 0.7;
       } else if (it.shape === "tree") {
         const yOff = (i / 160) * 110 - 52, rad = ((yOff + 52) / 110) * 48;
         px = w/2 + Math.cos(i * 0.35) * rad; py = h/2 + yOff;
@@ -279,60 +248,47 @@
         const lyr = i < 100 ? 1 : 0, rad = lyr ? 48 : 32, yb = lyr ? 24 : -14;
         px = w/2 + Math.cos(a) * rad; py = h/2 + yb + Math.sin(a) * 13;
       } else {
-        const rad = 25 + (i % 4) * 10;
-        px = w/2 + Math.cos(a) * rad * 1.4; py = h/2 + Math.sin(a) * rad * 0.8;
+        const rad = 25 + (i % 4) * 10; px = w/2 + Math.cos(a) * rad * 1.4; py = h/2 + Math.sin(a) * rad * 0.8;
       }
       ctx.beginPath(); ctx.arc(px, py, 2, 0, Math.PI * 2); ctx.fill();
     }
   }
-  let curItem = items[0], imgs = new Array(), lang = "vi";
+  let curItem = items.at(0), imgs = new Array(), lang = "vi";
 
   function renderGrid(cat) {
-    const g = document.getElementById("grid");
-    g.innerHTML = "";
+    const g = document.getElementById("grid"); g.innerHTML = "";
     const list = cat === "all" ? items : items.filter(x => x.cat === cat);
     list.forEach(it => {
       const idx = items.indexOf(it);
-      const d = document.createElement("div");
-      d.className = "card";
-      d.onclick = () => openEd(idx);
-      d.innerHTML = '<div class="art"><span class="tag-l">' + it.tag + '</span><span class="tag-r">Miễn phí</span><canvas></canvas></div>' +
+      const d = document.createElement("div"); d.className = "card"; d.onclick = () => openEd(idx);
+      d.innerHTML = '<div class="art"><span class="tag-l">' + it.tag + '</span><span class="tag-r">VIP Free</span><canvas></canvas></div>' +
                     '<div class="c-body"><h3>' + it.name + '</h3><p>' + it.desc + '</p><button class="c-btn">Tạo quà mẫu này →</button></div>';
-      g.appendChild(d);
-      paintCardArt(d.querySelector("canvas"), it);
+      g.appendChild(d); paintCardArt(d.querySelector("canvas"), it);
     });
   }
   renderGrid("all");
 
-  function filterList(cat, btn) {
-    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
-    if (btn) btn.classList.add("active");
-    renderGrid(cat);
-  }
-  function jumpCat(cat) {
-    filterList(cat, document.querySelector(".tab"));
-    document.getElementById("catSec").scrollIntoView({ behavior: "smooth" });
-  }
+  function filterList(cat, btn) { document.querySelectorAll(".tab").forEach(b => b.classList.remove("active")); if (btn) btn.classList.add("active"); renderGrid(cat); }
+  function jumpCat(cat) { filterList(cat, document.querySelector(".tab")); document.getElementById("catSec").scrollIntoView({ behavior: "smooth" }); }
 
   function switchLang() {
     lang = lang === "vi" ? "en" : "vi";
     document.getElementById("lVi").className = lang === "vi" ? "lang-active" : "";
     document.getElementById("lEn").className = lang === "en" ? "lang-active" : "";
-    document.getElementById("hTitle").innerHTML = lang === "en" ? "Create a love website<br/>to tell your own story." : "Tạo web tỏ tình<br/>kể câu chuyện của riêng bạn.";
-    document.getElementById("btnStart").innerText = lang === "en" ? "🎁 Start Creating" : "🎁 Bắt đầu tạo quà";
-    document.getElementById("btnCat").innerText = lang === "en" ? "💌 Browse Templates" : "💌 Xem kho mẫu";
+    document.getElementById("hTitle").innerHTML = lang === "en" ? "Create a 3D gift website<br/>to tell your own story." : "Tạo web quà tặng 3D<br/>kể câu chuyện của riêng bạn.";
+    document.getElementById("btnStart").innerText = lang === "en" ? "🎂 Create Happy Birthday VIP" : "🎂 Tạo Happy Birthday VIP";
+    document.getElementById("btnCat").innerText = lang === "en" ? "💌 Browse All Templates" : "💌 Xem tất cả mẫu";
   }
 
   function openEd(idx) {
-    curItem = items[idx]; imgs = new Array();
+    curItem = items.at(idx); imgs = new Array();
     document.getElementById("thumbs").innerHTML = "";
     document.getElementById("mTitle").innerText = curItem.name;
     document.getElementById("inMusic").value = curItem.music;
+    document.getElementById("inName").placeholder = "VD: " + curItem.defSub;
     document.getElementById("inW1").placeholder = curItem.w1;
     document.getElementById("inW2").placeholder = curItem.w2;
-    document.getElementById("dateField").style.display = curItem.cat === "counter" ? "block" : "none";
-    document.getElementById("resBox").style.display = "none";
-    document.getElementById("qrBox").style.display = "none";
+    document.getElementById("resBox").style.display = "none"; document.getElementById("qrBox").style.display = "none";
     document.getElementById("modal").style.display = "flex";
   }
   function closeEd() { document.getElementById("modal").style.display = "none"; }
@@ -358,21 +314,12 @@
   }
 
   function buildLink() {
-    const u = new URL(window.location.href.split("?")[0]);
-    u.searchParams.set("id", curItem.id);
-    u.searchParams.set("m", document.getElementById("inMusic").value);
-    const n = document.getElementById("inName").value.trim();
-    const w1 = document.getElementById("inW1").value.trim();
-    const w2 = document.getElementById("inW2").value.trim();
-    const pw = document.getElementById("inPass").value.trim();
-    const ht = document.getElementById("inHint").value.trim();
-    const dt = document.getElementById("inDate").value;
-    if (n) u.searchParams.set("n", n);
-    if (w1) u.searchParams.set("w1", w1);
-    if (w2) u.searchParams.set("w2", w2);
-    if (pw) u.searchParams.set("pw", pw);
-    if (ht) u.searchParams.set("ht", ht);
-    if (curItem.cat === "counter" && dt) u.searchParams.set("dt", dt);
+    const u = new URL(window.location.href.split("?").at(0));
+    u.searchParams.set("id", curItem.id); u.searchParams.set("m", document.getElementById("inMusic").value);
+    const n = document.getElementById("inName").value.trim(), w1 = document.getElementById("inW1").value.trim(), w2 = document.getElementById("inW2").value.trim();
+    const pw = document.getElementById("inPass").value.trim(), ht = document.getElementById("inHint").value.trim();
+    if (n) u.searchParams.set("n", n); if (w1) u.searchParams.set("w1", w1); if (w2) u.searchParams.set("w2", w2);
+    if (pw) u.searchParams.set("pw", pw); if (ht) u.searchParams.set("ht", ht);
     if (imgs.length > 0) u.hash = "imgs=" + encodeURIComponent(JSON.stringify(imgs));
     document.getElementById("outUrl").value = u.toString();
     document.getElementById("resBox").style.display = "block";
@@ -382,10 +329,9 @@
 
   function makeQR() {
     const raw = document.getElementById("outUrl").value;
-    const text = raw.length > 800 ? raw.split("#")[0] : raw;
+    const text = raw.length > 800 ? raw.split("#").at(0) : raw;
     const cv = document.getElementById("qrCv"), ctx = cv.getContext("2d");
-    cv.width = 230; cv.height = 230;
-    document.getElementById("qrBox").style.display = "block";
+    cv.width = 230; cv.height = 230; document.getElementById("qrBox").style.display = "block";
     const im = new Image(); im.crossOrigin = "anonymous";
     im.onload = () => {
       ctx.fillStyle = "#fff5f8"; ctx.fillRect(0, 0, 230, 230);
@@ -408,8 +354,7 @@
     birthday: "523,523,587,523,698,659,523,523,587,523,784,698".split(",").map(Number),
     romantic: "523,659,784,1046,987,784,659,587,698,880,784,659".split(",").map(Number),
     jingle:   "659,659,659,659,659,659,659,784,523,587,659".split(",").map(Number),
-    sweet:    "587,740,880,740,659,784,987,784".split(",").map(Number),
-    memory:   "440,523,659,587,523,494,523,659".split(",").map(Number)
+    sweet:    "587,740,880,740,659,784,987,784".split(",").map(Number)
   };
 
   function playSnd() {
@@ -417,43 +362,49 @@
     if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
     const tr = tracks[qp.get("m") || "birthday"] || tracks.birthday;
     const o = actx.createOscillator(), g = actx.createGain();
-    o.frequency.value = tr[step++ % tr.length];
-    g.gain.setValueAtTime(0.07, actx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + 1);
+    o.frequency.value = tr.at(step++ % tr.length);
+    g.gain.setValueAtTime(0.07, actx.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + 1);
     o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + 1);
   }
-  function startShow() { document.getElementById("cover").style.display = "none"; if (!tmr) tmr = setInterval(playSnd, 520); }
   function muteToggle() { muted = !muted; document.getElementById("sndBtn").innerText = muted ? "🔇 Nhạc: Tắt" : "🔊 Nhạc: Bật"; }
-  function dodge() { const b = document.getElementById("noRun"); b.style.transform = "translate(" + ((Math.random()-0.5)*160) + "px," + ((Math.random()-0.5)*90) + "px)"; }
-  function sayYes() { document.getElementById("gTitle").innerText = "Yêu em mãi mãi ❤️💍"; document.getElementById("cRow").style.display = "none"; openBook(); }
+
+  function goStepCake() { document.getElementById("stepGift").style.display = "none"; document.getElementById("stepCake").style.display = "block"; if (!tmr) tmr = setInterval(playSnd, 520); }
+  function goStepLetter() { document.getElementById("stepCake").style.display = "none"; document.getElementById("stepLetter").style.display = "flex"; }
+  function goStepBook() { document.getElementById("stepLetter").style.display = "none"; bIdx = 0; renderBook(); document.getElementById("stepBook").style.display = "flex"; }
+  function closeBook() { document.getElementById("stepBook").style.display = "none"; document.getElementById("stepCake").style.display = "block"; }
+
+  let bIdx = 0, bookData = new Array();
+  function nextBookPage() {
+    bIdx++;
+    if (bIdx >= bookData.length) { closeBook(); return; }
+    const sh = document.getElementById("bookSheet"); sh.style.transform = "rotateY(90deg)";
+    setTimeout(() => { renderBook(); sh.style.transform = "rotateY(0deg)"; }, 180);
+  }
+  function renderBook() {
+    const p = bookData.at(bIdx);
+    document.getElementById("bPageNum").innerText = "TRANG " + (bIdx + 1) + " / " + bookData.length;
+    document.getElementById("bHead").innerText = p.h;
+    document.getElementById("bBody").innerText = p.b;
+    const box = document.getElementById("bImgs"); box.innerHTML = "";
+    if (p.imgs && p.imgs.length) p.imgs.forEach(s => { const im = document.createElement("img"); im.src = s; box.appendChild(im); });
+    document.getElementById("bNextBtn").innerText = bIdx < bookData.length - 1 ? "Trang tiếp ➔" : "Hoàn tất ✨";
+  }
 
   if (gid) {
-    const it = items.find(x => x.id === gid) || items[0];
+    const it = items.find(x => x.id === gid) || items.at(0);
     document.getElementById("home").style.display = "none";
     document.getElementById("stage").style.display = "block";
-    const title = qp.get("n") || it.name;
+    const subName = qp.get("n") || it.defSub;
     const w1 = qp.get("w1") || it.w1;
     const w2 = qp.get("w2") || it.w2;
-    document.getElementById("gTitle").innerText = title;
-
-    if (it.cat === "counter") {
-      document.getElementById("tRow").style.display = "flex";
-      const sd = new Date((qp.get("dt") || "2025-01-01") + "T00:00:00");
-      setInterval(() => {
-        const df = Math.max(0, new Date() - sd);
-        document.getElementById("td").innerText = Math.floor(df/86400000);
-        document.getElementById("th").innerText = Math.floor((df/3600000)%24);
-        document.getElementById("tm").innerText = Math.floor((df/60000)%60);
-        document.getElementById("ts").innerText = Math.floor((df/1000)%60);
-      }, 1000);
-    }
-    if (it.cat === "confess") document.getElementById("cRow").style.display = "flex";
+    document.getElementById("vipMainTitle").innerText = it.headText;
+    document.getElementById("vipSubName").innerText = subName;
 
     const pw = qp.get("pw") || "";
     let typed = "";
     if (pw) {
       document.getElementById("passBox").style.display = "flex";
-      document.getElementById("pTitle").innerText = title;
+      document.getElementById("pTitle").innerText = subName;
       document.getElementById("pHint").innerText = qp.get("ht") ? ("Gợi ý: " + qp.get("ht")) : "Mật khẩu 6 số";
     }
     window.kp = n => { if (typed.length < 6) { typed += n; updDots(); if (typed.length === 6) setTimeout(kchk, 200); } };
@@ -468,30 +419,11 @@
     if (window.location.hash.startsWith("#imgs=")) {
       try { loaded = JSON.parse(decodeURIComponent(window.location.hash.slice(6))); } catch (e) {}
     }
-
-    let pg = 0;
-    const bookPages = new Array(
-      { h: "💌 " + title, b: w1, img: false },
-      { h: "✨ Lời Nhắn Gửi", b: w2, img: false },
-      { h: "📸 Kỷ Niệm Đẹp", b: loaded.length ? "Những khoảnh khắc đáng nhớ:" : "Chúc bạn luôn hạnh phúc và tỏa sáng! ❤️", img: true }
+    bookData = new Array(
+      { h: "💌 Gửi " + subName, b: w1, imgs: null },
+      { h: "✨ Điều Ước & Lời Nhắn", b: w2, imgs: null },
+      { h: "📸 Kỷ Niệm Đẹp", b: loaded.length ? "Những khoảnh khắc rực rỡ nhất:" : "Chúc bạn luôn hạnh phúc và tỏa sáng mỗi ngày! ❤️", imgs: loaded }
     );
-    window.openBook = () => { pg = 0; showPg(); document.getElementById("book").style.display = "flex"; };
-    window.flipPage = () => {
-      pg++;
-      if (pg >= bookPages.length) { document.getElementById("book").style.display = "none"; return; }
-      const box = document.getElementById("pageBox");
-      box.style.transform = "rotateY(90deg)";
-      setTimeout(() => { showPg(); box.style.transform = "rotateY(0deg)"; }, 180);
-    };
-    function showPg() {
-      const p = bookPages[pg];
-      document.getElementById("pNum").innerText = "TRANG " + (pg + 1) + " / 3";
-      document.getElementById("pHead").innerText = p.h;
-      document.getElementById("pBody").innerText = p.b;
-      const box = document.getElementById("pImgs"); box.innerHTML = "";
-      if (p.img && loaded.length) loaded.forEach(s => { const im = document.createElement("img"); im.src = s; box.appendChild(im); });
-      document.getElementById("pFoot").innerText = pg < 2 ? "👆 Chạm vào thiệp để lật trang tiếp →" : "✨ Chạm để đóng thiệp & ngắm 3D";
-    }
 
     const cv = document.getElementById("space"), ctx = cv.getContext("2d");
     let W = cv.width = window.innerWidth, H = cv.height = window.innerHeight;
@@ -507,7 +439,7 @@
 
     if (it.shape === "textSpace") {
       const arr = w1.split(/[,|\n]+/).map(s => s.trim()).filter(Boolean);
-      const list = Array.from({length: 34}, (_, i) => ({ t: arr[i % arr.length], x: (Math.random()-0.5)*800, y: (Math.random()-0.5)*550, z: Math.random()*700-150 }));
+      const list = Array.from({length: 34}, (_, i) => ({ t: arr.at(i % arr.length), x: (Math.random()-0.5)*800, y: (Math.random()-0.5)*550, z: Math.random()*700-150 }));
       function loopT() {
         ctx.fillStyle = "#030008"; ctx.fillRect(0, 0, W, H);
         list.forEach(o => {
