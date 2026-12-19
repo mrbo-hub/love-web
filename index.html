@@ -3,147 +3,141 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>LoveLy Studio - Tạo Quà Tặng 3D</title>
+  <title>LoveLy 3D Studio - Quà Tặng Vũ Trụ</title>
   <link href="https://googleapis.com" rel="stylesheet">
-  <script src="https://cloudflare.com"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
-    body { background: #070510; color: #f8fafc; min-height: 100vh; overflow-x: hidden; }
-    
-    /* --- GIAO DIỆN TRANG CHỦ DASHBOARD --- */
-    #dashboardView { max-width: 960px; margin: 0 auto; padding: 28px 18px 60px; }
-    .hero-header { text-align: center; margin-bottom: 32px; }
-    .badge { display: inline-block; background: rgba(236, 72, 153, 0.15); border: 1px solid rgba(236, 72, 153, 0.4); color: #f472b6; padding: 5px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; margin-bottom: 10px; }
-    .hero-header h1 { font-size: 2rem; font-weight: 700; background: linear-gradient(90deg, #fff, #f472b6, #fbbf24); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
+    body { background: #06040f; color: #f8fafc; min-height: 100vh; overflow-x: hidden; }
+
+    /* DASHBOARD TRANG CHỦ */
+    #dashboardView { max-width: 980px; margin: 0 auto; padding: 28px 16px 60px; }
+    .hero-header { text-align: center; margin-bottom: 30px; }
+    .badge { display: inline-block; background: rgba(236, 72, 153, 0.15); border: 1px solid rgba(236, 72, 153, 0.45); color: #f472b6; padding: 5px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; margin-bottom: 10px; }
+    .hero-header h1 { font-size: 2.1rem; font-weight: 700; background: linear-gradient(90deg, #fff, #f472b6, #fde047); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
     .hero-header p { color: #94a3b8; font-size: 0.92rem; }
 
-    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
     .tpl-card {
-      background: #110e20; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px;
-      padding: 20px; transition: 0.25s; cursor: pointer; position: relative; overflow: hidden;
+      background: linear-gradient(145deg, #130f26, #0c091a); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 22px;
+      padding: 22px; transition: 0.25s; cursor: pointer;
     }
-    .tpl-card:hover { transform: translateY(-4px); border-color: #ec4899; box-shadow: 0 12px 30px rgba(236, 72, 153, 0.2); }
-    .tpl-icon { font-size: 2.5rem; margin-bottom: 12px; display: inline-block; }
-    .tpl-card h3 { font-size: 1.12rem; margin-bottom: 6px; color: #fff; }
-    .tpl-card p { font-size: 0.84rem; color: #94a3b8; line-height: 1.45; margin-bottom: 16px; }
-    .tpl-btn { width: 100%; padding: 10px; border-radius: 12px; border: none; background: rgba(255,255,255,0.07); color: #fff; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: 0.2s; }
+    .tpl-card:hover { transform: translateY(-5px); border-color: #ec4899; box-shadow: 0 14px 35px rgba(236, 72, 153, 0.25); }
+    .tpl-icon { font-size: 2.6rem; margin-bottom: 12px; display: inline-block; }
+    .tpl-card h3 { font-size: 1.15rem; margin-bottom: 6px; color: #fff; }
+    .tpl-card p { font-size: 0.85rem; color: #94a3b8; line-height: 1.45; margin-bottom: 16px; }
+    .tpl-btn { width: 100%; padding: 11px; border-radius: 12px; border: none; background: rgba(255,255,255,0.08); color: #fff; font-weight: 700; font-size: 0.86rem; cursor: pointer; }
     .tpl-card:hover .tpl-btn { background: linear-gradient(90deg, #ec4899, #f43f5e); }
 
-    /* --- TRÌNH TÙY CHỈNH & XUẤT LINK / QR --- */
+    /* MODAL TÙY CHỈNH */
     #builderModal {
-      position: fixed; inset: 0; z-index: 50; background: rgba(4, 3, 10, 0.85); backdrop-filter: blur(12px);
-      display: none; align-items: center; justify-content: center; padding: 16px;
+      position: fixed; inset: 0; z-index: 50; background: rgba(3, 2, 8, 0.88); backdrop-filter: blur(14px);
+      display: none; align-items: center; justify-content: center; padding: 14px;
     }
     .builder-box {
-      background: #131026; border: 1px solid rgba(255,255,255,0.12); border-radius: 24px;
-      width: 100%; max-width: 480px; max-height: 92vh; overflow-y: auto; padding: 24px;
+      background: #130f26; border: 1px solid rgba(244, 114, 182, 0.25); border-radius: 24px;
+      width: 100%; max-width: 490px; max-height: 92vh; overflow-y: auto; padding: 22px;
     }
-    .builder-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 12px; }
-    .builder-top h2 { font-size: 1.2rem; color: #f472b6; }
+    .builder-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 12px; }
+    .builder-top h2 { font-size: 1.22rem; color: #f472b6; }
     .close-x { background: rgba(255,255,255,0.1); border: none; color: #fff; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-weight: bold; }
-    .form-group { margin-bottom: 14px; }
+    .form-group { margin-bottom: 13px; }
     .form-group label { display: block; font-size: 0.82rem; color: #cbd5e1; margin-bottom: 5px; font-weight: 600; }
     .form-group input, .form-group textarea {
-      width: 100%; padding: 11px 14px; border-radius: 12px; background: #090714;
-      border: 1px solid rgba(255,255,255,0.15); color: #fff; font-size: 0.9rem;
+      width: 100%; padding: 10px 13px; border-radius: 12px; background: #080612;
+      border: 1px solid rgba(255,255,255,0.16); color: #fff; font-size: 0.88rem;
     }
-    .form-group input:focus, .form-group textarea:focus { outline: none; border-color: #ec4899; }
+    .photo-preview-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .photo-preview-row img { width: 52px; height: 52px; object-fit: cover; border-radius: 10px; border: 1px solid #f472b6; }
     .btn-primary {
       width: 100%; padding: 13px; border-radius: 14px; border: none;
       background: linear-gradient(90deg, #ec4899, #f43f5e); color: #fff; font-weight: 700; font-size: 0.95rem; cursor: pointer;
     }
     .btn-secondary {
-      width: 100%; padding: 11px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2);
-      background: rgba(255,255,255,0.06); color: #fff; font-weight: 600; font-size: 0.88rem; cursor: pointer; margin-top: 8px;
+      flex: 1; padding: 11px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.06); color: #fff; font-weight: 600; font-size: 0.85rem; cursor: pointer;
     }
 
-    /* Khu vực kết quả Link -> QR */
-    #linkStep { display: none; margin-top: 18px; padding-top: 18px; border-top: 1px dashed rgba(255,255,255,0.18); }
+    /* KẾT QUẢ LINK & QR */
+    #linkStep { display: none; margin-top: 16px; padding-top: 16px; border-top: 1px dashed rgba(255,255,255,0.2); }
     .link-bar { display: flex; gap: 8px; margin: 8px 0 12px; }
-    .link-bar input { flex: 1; padding: 10px; border-radius: 10px; background: #090714; border: 1px solid #22c55e; color: #4ade80; font-size: 0.82rem; }
+    .link-bar input { flex: 1; padding: 10px; border-radius: 10px; background: #080612; border: 1px solid #22c55e; color: #4ade80; font-size: 0.8rem; }
     .btn-copy { padding: 0 14px; border-radius: 10px; border: none; background: #22c55e; color: #052e16; font-weight: 700; cursor: pointer; }
-    #qrSection { display: none; text-align: center; margin-top: 14px; background: #090714; padding: 16px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1); }
-    #qrCanvasBox { background: #fff; padding: 12px; border-radius: 12px; display: inline-block; margin-bottom: 10px; }
+    #qrSection { display: none; text-align: center; margin-top: 14px; background: #080612; padding: 16px; border-radius: 16px; border: 1px solid rgba(244, 114, 182, 0.3); }
+    #qrImg { width: 180px; height: 180px; border-radius: 12px; background: #fff; padding: 8px; margin-bottom: 10px; }
 
-    /* --- GIAO DIỆN QUÀ TẶNG 3D (KHI MỞ LINK) --- */
+    /* MÀN HÌNH QUÀ TẶNG 3D */
     #giftView { display: none; position: fixed; inset: 0; background: #030008; overflow: hidden; }
     canvas#space { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; }
     #introCover {
-      position: fixed; inset: 0; z-index: 30; background: radial-gradient(circle, #1e0836 0%, #030008 100%);
+      position: fixed; inset: 0; z-index: 30; background: radial-gradient(circle, #22093d 0%, #030008 100%);
       display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: 0.7s;
     }
-    .gift-emoji { font-size: 5rem; animation: bounce 1.4s infinite; filter: drop-shadow(0 0 25px #ec4899); }
-    @keyframes bounce { 0%,100%{transform:scale(1)} 50%{transform:scale(1.15)} }
-    .gift-hud { position: fixed; bottom: 28px; left: 0; right: 0; z-index: 10; text-align: center; padding: 0 20px; pointer-events: none; }
-    .gift-avatar { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 3px solid #f472b6; box-shadow: 0 0 25px #ec4899; margin-bottom: 10px; display: none; }
-    .gift-title { font-family: 'Dancing Script', cursive; font-size: 2.4rem; color: #fde047; text-shadow: 0 0 18px rgba(253, 224, 71, 0.75); margin-bottom: 6px; }
-    .gift-msg { font-size: 1rem; color: #fff; max-width: 500px; margin: 0 auto; line-height: 1.55; text-shadow: 0 2px 10px #000; }
-    .timer-grid { display: none; justify-content: center; gap: 10px; margin-top: 14px; }
-    .t-card { background: rgba(236, 72, 153, 0.2); backdrop-filter: blur(8px); border: 1px solid rgba(244, 114, 182, 0.4); padding: 8px 14px; border-radius: 12px; }
-    .t-card b { display: block; font-size: 1.2rem; color: #f472b6; }
-    .t-card span { font-size: 0.7rem; color: #cbd5e1; }
-    .confess-btns { display: none; justify-content: center; gap: 14px; margin-top: 16px; pointer-events: auto; position: relative; height: 42px; }
+    .gift-emoji { font-size: 5rem; animation: bounce 1.4s infinite; filter: drop-shadow(0 0 30px #ec4899); }
+    @keyframes bounce { 0%,100%{transform:scale(1)} 50%{transform:scale(1.16)} }
+    .gift-hud { position: fixed; bottom: 24px; left: 0; right: 0; z-index: 10; text-align: center; padding: 0 18px; pointer-events: none; }
+    .gift-title { font-family: 'Dancing Script', cursive; font-size: 2.5rem; color: #fde047; text-shadow: 0 0 20px rgba(253, 224, 71, 0.85), 0 0 35px #ec4899; margin-bottom: 6px; }
+    .gift-msg { font-size: 1rem; color: #fff; max-width: 520px; margin: 0 auto; line-height: 1.55; text-shadow: 0 2px 12px #000; }
+    .timer-grid { display: none; justify-content: center; gap: 10px; margin-top: 12px; }
+    .t-card { background: rgba(236, 72, 153, 0.22); backdrop-filter: blur(8px); border: 1px solid rgba(244, 114, 182, 0.45); padding: 7px 13px; border-radius: 12px; }
+    .t-card b { display: block; font-size: 1.15rem; color: #f472b6; }
+    .t-card span { font-size: 0.68rem; color: #cbd5e1; }
+    .confess-btns { display: none; justify-content: center; gap: 14px; margin-top: 14px; pointer-events: auto; position: relative; height: 42px; }
     .btn-yes { background: #ec4899; color: #fff; border: none; padding: 10px 26px; border-radius: 999px; font-weight: 700; cursor: pointer; box-shadow: 0 0 20px #ec4899; }
     .btn-no { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.25); padding: 10px 22px; border-radius: 999px; cursor: pointer; transition: 0.12s; }
-    .sound-pill { position: fixed; top: 16px; right: 16px; z-index: 20; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 8px 14px; border-radius: 999px; font-size: 0.8rem; cursor: pointer; }
+    .sound-pill { position: fixed; top: 16px; right: 16px; z-index: 20; background: rgba(255,255,255,0.1); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 8px 14px; border-radius: 999px; font-size: 0.8rem; cursor: pointer; }
   </style>
 </head>
 <body>
 
-<!-- 1. TRANG CHỦ STUDIO CHỌN MẪU -->
+<!-- TRANG CHỦ STUDIO -->
 <div id="dashboardView">
   <div class="hero-header">
-    <span class="badge">✨ LoveLy Web App Studio</span>
-    <h1>Tạo Website Quà Tặng 3D</h1>
-    <p>Chọn mẫu bên dưới → Tùy chỉnh lời chúc & ảnh → Xuất Link và tạo Mã QR gửi người ấy</p>
+    <span class="badge">✨ LoveLy 3D Web App</span>
+    <h1>Tạo Website Quà Tặng Vũ Trụ</h1>
+    <p>Chọn mẫu → Tùy chỉnh lời chúc & tải ảnh từ máy → Xuất Link → Tạo Mã QR</p>
   </div>
 
   <div class="cards-grid">
-    <div class="tpl-card" onclick="openBuilder('valentine', '💖 Valentine Trái Tim 3D')">
+    <div class="tpl-card" onclick="openBuilder('valentine', '💖 Valentine Trái Tim Đập 3D')">
       <span class="tpl-icon">💖</span>
       <h3>Valentine & Tình Yêu</h3>
-      <p>Trái tim 3D ghép từ hàng ngàn hạt ánh sáng xoay tròn giữa dải ngân hà lấp lánh.</p>
+      <p>Trái tim 3D đập theo nhịp tim thật, kèm vòng chữ 3D và ảnh kỷ niệm bay quanh.</p>
       <button class="tpl-btn">Tùy chỉnh mẫu này →</button>
     </div>
-
-    <div class="tpl-card" onclick="openBuilder('noel', '🎄 Giáng Sinh An Lành')">
+    <div class="tpl-card" onclick="openBuilder('noel', '🎄 Giáng Sinh An Lành 3D')">
       <span class="tpl-icon">🎄</span>
-      <h3>Giáng Sinh (Noel 3D)</h3>
-      <p>Cây thông Noel 3D phát sáng với ngôi sao đỉnh cây và hiệu ứng tuyết rơi lãng mạn.</p>
+      <h3>Giáng Sinh (Noel)</h3>
+      <p>Cây thông Noel 3D phát sáng lấp lánh, tuyết rơi và khung ảnh kỷ niệm xoay vòng.</p>
       <button class="tpl-btn">Tùy chỉnh mẫu này →</button>
     </div>
-
     <div class="tpl-card" onclick="openBuilder('confess', '💌 Tỏ Tình Bí Mật')">
       <span class="tpl-icon">💌</span>
       <h3>Tỏ Tình (Nút Chạy Trốn)</h3>
-      <p>Gửi lời tỏ tình kèm nút "Không đồng ý" tự động chạy trốn khi người ấy bấm vào.</p>
+      <p>Trái tim 3D rực rỡ kèm nút "Không đồng ý" tự động chạy trốn cực dễ thương.</p>
       <button class="tpl-btn">Tùy chỉnh mẫu này →</button>
     </div>
-
-    <div class="tpl-card" onclick="openBuilder('counter', '⏳ Kỷ Niệm & Đếm Ngày Yêu')">
+    <div class="tpl-card" onclick="openBuilder('counter', '⏳ Đếm Ngày Yêu Ngân Hà')">
       <span class="tpl-icon">⏳</span>
-      <h3>Đếm Ngày Yêu</h3>
-      <p>Vòng xoáy ngân hà thời gian đếm chính xác từng ngày, giờ, phút, giây bên nhau.</p>
+      <h3>Kỷ Niệm & Đếm Ngày Yêu</h3>
+      <p>Dải ngân hà xoáy tròn cùng đồng hồ đếm từng giây bên nhau và ảnh đôi lứa.</p>
       <button class="tpl-btn">Tùy chỉnh mẫu này →</button>
     </div>
-
-    <div class="tpl-card" onclick="openBuilder('birthday', '🎂 Chúc Mừng Sinh Nhật')">
+    <div class="tpl-card" onclick="openBuilder('birthday', '🎂 Chúc Mừng Sinh Nhật 3D')">
       <span class="tpl-icon">🎂</span>
       <h3>Chúc Mừng Sinh Nhật</h3>
-      <p>Bánh kem 2 tầng 3D rực sáng ánh nến kèm giai điệu hộp nhạc chúc mừng sinh nhật.</p>
+      <p>Bánh kem 2 tầng 3D rực sáng ánh nến kèm nhạc hộp nhạc chúc mừng sinh nhật.</p>
       <button class="tpl-btn">Tùy chỉnh mẫu này →</button>
     </div>
-
-    <div class="tpl-card" onclick="openBuilder('midautumn', '🏮 Đêm Hội Trăng Rằm')">
+    <div class="tpl-card" onclick="openBuilder('midautumn', '🏮 Đêm Hội Trăng Rằm 3D')">
       <span class="tpl-icon">🏮</span>
       <h3>Tết Trung Thu</h3>
-      <p>Mặt trăng tròn 3D tỏa sáng cùng vòng quỹ đạo lồng đèn ấm áp đêm rằm.</p>
+      <p>Mặt trăng tròn 3D tỏa sáng cùng vòng đèn lồng và lời chúc đoàn viên.</p>
       <button class="tpl-btn">Tùy chỉnh mẫu này →</button>
     </div>
   </div>
 </div>
 
-<!-- 2. MODAL TÙY CHỈNH -> XUẤT LINK -> TẠO QR -->
+<!-- MODAL TÙY CHỈNH -->
 <div id="builderModal">
   <div class="builder-box">
     <div class="builder-top">
@@ -152,8 +146,13 @@
     </div>
 
     <div class="form-group">
-      <label>Tiêu đề hiển thị (Tên người nhận):</label>
-      <input type="text" id="fName" placeholder="Ví dụ: Gửi Công Chúa Của Anh..." />
+      <label>1. Tiêu đề chính (Tên người nhận):</label>
+      <input type="text" id="fName" placeholder="VD: Gửi Công Chúa Của Anh..." />
+    </div>
+
+    <div class="form-group">
+      <label>2. Chữ bay vòng quanh khối 3D (viết ngắn gọn):</label>
+      <input type="text" id="fOrbit" placeholder="VD: I LOVE YOU FOREVER • MÃI BÊN NHAU" />
     </div>
 
     <div class="form-group" id="dateFieldGroup" style="display:none;">
@@ -162,80 +161,82 @@
     </div>
 
     <div class="form-group">
-      <label>Lời chúc của bạn:</label>
-      <textarea id="fWish" rows="3" placeholder="Nhập lời chúc ngọt ngào muốn gửi..."></textarea>
+      <label>3. Lời chúc ngọt ngào:</label>
+      <textarea id="fWish" rows="3" placeholder="Nhập lời chúc của bạn..."></textarea>
     </div>
 
     <div class="form-group">
-      <label>Link ảnh kỷ niệm (không bắt buộc):</label>
-      <input type="url" id="fPhoto" placeholder="Dán link ảnh (.jpg / .png)..." />
+      <label>4. Chèn ảnh kỷ niệm bay quanh khối 3D (Chọn tối đa 4 ảnh từ máy):</label>
+      <input type="file" id="fFiles" accept="image/*" multiple onchange="handleImageUpload(event)" />
+      <div class="photo-preview-row" id="previewRow"></div>
     </div>
 
-    <button class="btn-primary" onclick="buildGiftLink()">1. Tạo Link Quà Tặng 🔗</button>
+    <button class="btn-primary" onclick="buildGiftLink()">Tạo Link Quà Tặng 🔗</button>
 
-    <!-- Bước xuất Link xong mới hiện nút Tạo QR -->
     <div id="linkStep">
-      <label style="font-size:0.82rem; color:#4ade80; font-weight:600;">✅ Link quà tặng của bạn đã sẵn sàng:</label>
+      <label style="font-size:0.82rem; color:#4ade80; font-weight:700;">✅ Link quà tặng đã sẵn sàng:</label>
       <div class="link-bar">
         <input type="text" id="finalLinkInput" readonly />
         <button class="btn-copy" onclick="copyFinalLink()">Copy</button>
       </div>
       <div style="display:flex; gap:8px;">
-        <button class="btn-secondary" style="margin-top:0;" onclick="previewGift()">👁️ Xem trước</button>
-        <button class="btn-secondary" style="margin-top:0; border-color:#f472b6; color:#f472b6;" onclick="generateQR()">2. Tạo Mã QR 📲</button>
+        <button class="btn-secondary" onclick="previewGift()">👁️ Xem trước</button>
+        <button class="btn-secondary" style="border-color:#ec4899; color:#f472b6;" onclick="generateQR()">📲 Tạo Mã QR</button>
       </div>
 
       <div id="qrSection">
-        <div id="qrCanvasBox"></div>
-        <p style="font-size:0.8rem; color:#94a3b8;">Chụp màn hình hoặc nhấn giữ mã QR để lưu ảnh gửi người ấy</p>
+        <img id="qrImg" src="" alt="QR Code" />
+        <br />
+        <button class="btn-secondary" style="width:auto; padding:8px 18px; background:#ec4899; border:none;" onclick="downloadQR()">⬇️ Tải ảnh QR về máy</button>
       </div>
     </div>
   </div>
 </div>
-<!-- 3. GIAO DIỆN HIỂN THỊ KHI NGƯỜI NHẬN MỞ LINK -->
+
+<!-- MÀN HÌNH QUÀ TẶNG 3D -->
 <div id="giftView">
   <div id="introCover" onclick="revealGift()">
     <div class="gift-emoji">🎁</div>
-    <p style="font-family:'Dancing Script',cursive; font-size:1.9rem; color:#f472b6; margin-top:14px;">Bạn nhận được một món quà bí mật...</p>
-    <span style="font-size:0.8rem; color:#94a3b8; margin-top:6px;">(Chạm vào hộp quà để mở)</span>
+    <p style="font-family:'Dancing Script',cursive; font-size:2rem; color:#f472b6; margin-top:14px;">Bạn nhận được một món quà bí mật...</p>
+    <span style="font-size:0.82rem; color:#94a3b8; margin-top:6px;">(Chạm vào hộp quà để mở)</span>
   </div>
 
   <button class="sound-pill" id="soundBtn" onclick="toggleSound()">🔊 Nhạc: Bật</button>
   <canvas id="space"></canvas>
 
   <div class="gift-hud">
-    <img id="gAvatar" class="gift-avatar" src="" alt="Avatar" />
     <div class="gift-title" id="gTitle">Happy Valentine's Day</div>
     <div class="gift-msg" id="gMsg">Cảm ơn vì đã xuất hiện trong cuộc đời anh!</div>
-
     <div class="timer-grid" id="gTimer">
       <div class="t-card"><b id="td">0</b><span>Ngày</span></div>
       <div class="t-card"><b id="th">0</b><span>Giờ</span></div>
       <div class="t-card"><b id="tm">0</b><span>Phút</span></div>
       <div class="t-card"><b id="ts">0</b><span>Giây</span></div>
     </div>
-
     <div class="confess-btns" id="gConfess">
       <button class="btn-yes" onclick="acceptConfess()">Đồng ý ❤️‍🔥</button>
       <button class="btn-no" id="noRunBtn" onmouseover="moveNoBtn()" ontouchstart="moveNoBtn()">Không nha 😜</button>
     </div>
   </div>
 </div>
-
 <script>
   const defaults = {
-    valentine: { title: "Happy Valentine's Day", wish: "Giữa hàng tỷ vì sao trong vũ trụ này, gặp được em là điều kỳ diệu nhất của anh.", c1: "#ff3385", c2: "#ff99cc" },
-    noel:      { title: "Merry Christmas", wish: "Giáng sinh an lành nhé! Món quà tuyệt vời nhất mùa đông năm nay chính là có bạn ở bên.", c1: "#22c55e", c2: "#facc15" },
-    confess:   { title: "Làm Người Yêu Anh Nhé?", wish: "Trái tim này đã lỡ nhịp vì em từ lâu rồi. Bấm 'Đồng ý' để mở khóa vũ trụ của đôi mình nhé!", c1: "#ff4d94", c2: "#ffffff" },
-    counter:   { title: "Hành Trình Yêu Thương", wish: "Từng giây từng phút bên nhau đều là những ký ức lấp lánh nhất.", c1: "#f59e0b", c2: "#38bdf8" },
-    birthday:  { title: "Happy Birthday To You", wish: "Chúc mừng sinh nhật! Chúc tuổi mới luôn rạng rỡ, bình an và mọi điều ước đều thành hiện thực!", c1: "#38bdf8", c2: "#f472b6" },
-    midautumn: { title: "Đêm Hội Trăng Rằm", wish: "Trung thu trăng sáng như gương, chúc người thương một mùa đoàn viên ấm áp và ngọt ngào!", c1: "#fbbf24", c2: "#f97316" }
+    valentine: { title: "Happy Valentine's Day", orbit: "I LOVE YOU FOREVER • MY UNIVERSE • ", wish: "Giữa hàng tỷ vì sao trong vũ trụ này, gặp được em là điều kỳ diệu nhất của anh.", c1: "#ff1e7a", c2: "#ff85b3" },
+    noel:      { title: "Merry Christmas", orbit: "MERRY CHRISTMAS • WARM WINTER • ", wish: "Giáng sinh an lành nhé! Món quà tuyệt vời nhất mùa đông năm nay chính là có bạn ở bên.", c1: "#22c55e", c2: "#fde047" },
+    confess:   { title: "Làm Người Yêu Anh Nhé?", orbit: "BE MY LOVE • FOREVER TOGETHER • ", wish: "Trái tim này đã lỡ nhịp vì em từ lâu rồi. Bấm 'Đồng ý' để mở khóa vũ trụ của đôi mình nhé!", c1: "#ff2a85", c2: "#ffffff" },
+    counter:   { title: "Hành Trình Yêu Thương", orbit: "OUR LOVE STORY • EVERY SECOND WITH YOU • ", wish: "Từng giây từng phút bên nhau đều là những ký ức lấp lánh nhất.", c1: "#f59e0b", c2: "#38bdf8" },
+    birthday:  { title: "Happy Birthday To You", orbit: "HAPPY BIRTHDAY • MAKE A WISH • ", wish: "Chúc mừng sinh nhật! Chúc tuổi mới luôn rạng rỡ, bình an và mọi điều ước đều thành hiện thực!", c1: "#38bdf8", c2: "#f472b6" },
+    midautumn: { title: "Đêm Hội Trăng Rằm", orbit: "HAPPY MID-AUTUMN • FULL MOON • ", wish: "Trung thu trăng sáng như gương, chúc người thương một mùa đoàn viên ấm áp và ngọt ngào!", c1: "#fbbf24", c2: "#f97316" }
   };
 
   let selectedTpl = "valentine";
+  let uploadedImages = [];
 
   function openBuilder(tplKey, label) {
     selectedTpl = tplKey;
+    uploadedImages = [];
+    document.getElementById("previewRow").innerHTML = "";
+    document.getElementById("fFiles").value = "";
     document.getElementById("builderTitle").innerText = label;
     document.getElementById("dateFieldGroup").style.display = (tplKey === "counter") ? "block" : "none";
     document.getElementById("fWish").placeholder = defaults[tplKey].wish;
@@ -244,8 +245,37 @@
     document.getElementById("builderModal").style.display = "flex";
   }
 
-  function closeBuilder() {
-    document.getElementById("builderModal").style.display = "none";
+  function closeBuilder() { document.getElementById("builderModal").style.display = "none"; }
+
+  // Nén ảnh siêu nhẹ (110x110px) để nhúng trực tiếp vào link URL mà không cần server
+  function handleImageUpload(e) {
+    const files = Array.from(e.target.files).slice(0, 4);
+    uploadedImages = [];
+    const row = document.getElementById("previewRow");
+    row.innerHTML = "";
+
+    files.forEach(file => {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement("canvas");
+          c.width = 110; c.height = 110;
+          const ctx = c.getContext("2d");
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2, sy = (img.height - minSide) / 2;
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, 110, 110);
+          const dataUrl = c.toDataURL("image/jpeg", 0.55);
+          uploadedImages.push(dataUrl);
+
+          const thumb = document.createElement("img");
+          thumb.src = dataUrl;
+          row.appendChild(thumb);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
   }
 
   function buildGiftLink() {
@@ -253,14 +283,18 @@
     const url = new URL(baseUrl);
     url.searchParams.set("gift", selectedTpl);
     const name = document.getElementById("fName").value.trim();
+    const orbit = document.getElementById("fOrbit").value.trim();
     const wish = document.getElementById("fWish").value.trim();
-    const photo = document.getElementById("fPhoto").value.trim();
     const date = document.getElementById("fDate").value;
 
     if (name) url.searchParams.set("n", name);
+    if (orbit) url.searchParams.set("o", orbit + " • ");
     if (wish) url.searchParams.set("w", wish);
-    if (photo) url.searchParams.set("p", photo);
     if (selectedTpl === "counter" && date) url.searchParams.set("d", date);
+    if (uploadedImages.length > 0) {
+      // Lưu ảnh vào hash (#imgs=...) để URL không bị lỗi độ dài tham số
+      url.hash = "imgs=" + encodeURIComponent(JSON.stringify(uploadedImages));
+    }
 
     document.getElementById("finalLinkInput").value = url.toString();
     document.getElementById("linkStep").style.display = "block";
@@ -271,21 +305,33 @@
     const inp = document.getElementById("finalLinkInput");
     inp.select();
     navigator.clipboard.writeText(inp.value);
-    alert("Đã sao chép đường link! Bạn có thể gửi ngay hoặc bấm Tạo Mã QR bên dưới.");
+    alert("Đã sao chép đường link!");
   }
 
-  function previewGift() {
-    window.open(document.getElementById("finalLinkInput").value, "_blank");
-  }
+  function previewGift() { window.open(document.getElementById("finalLinkInput").value, "_blank"); }
 
   function generateQR() {
-    const link = document.getElementById("finalLinkInput").value;
-    const box = document.getElementById("qrCanvasBox");
-    box.innerHTML = "";
-    new QRCode(box, { text: link, width: 170, height: 170 });
+    // Nếu có ảnh trong hash quá dài cho mã QR, tạo mã QR trỏ tới link gọn kèm lời chúc
+    const rawUrl = document.getElementById("finalLinkInput").value;
+    const qrTarget = rawUrl.length > 900 ? rawUrl.split("#")[0] : rawUrl;
+    const qrApi = "https://qrserver.com" + encodeURIComponent(qrTarget);
+    document.getElementById("qrImg").src = qrApi;
     document.getElementById("qrSection").style.display = "block";
   }
-  // Kiểm tra nếu URL có tham số ?gift=... thì bật thẳng giao diện Quà tặng 3D
+
+  async function downloadQR() {
+    const imgUrl = document.getElementById("qrImg").src;
+    try {
+      const res = await fetch(imgUrl);
+      const blob = await res.blob();
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "ma-qr-qua-tang.png";
+      a.click();
+    } catch {
+      window.open(imgUrl, "_blank");
+    }
+  }
   const query = new URLSearchParams(window.location.search);
   const giftMode = query.get("gift");
 
@@ -325,10 +371,16 @@
     const info = defaults[giftMode];
     document.getElementById("gTitle").innerText = query.get("n") || info.title;
     document.getElementById("gMsg").innerText = query.get("w") || info.wish;
-    if (query.get("p")) {
-      const av = document.getElementById("gAvatar");
-      av.src = query.get("p"); av.style.display = "inline-block";
+    const orbitText = (query.get("o") || info.orbit).toUpperCase();
+
+    const loadedPhotos = [];
+    if (window.location.hash.startsWith("#imgs=")) {
+      try {
+        const arr = JSON.parse(decodeURIComponent(window.location.hash.slice(6)));
+        arr.forEach(src => { const im = new Image(); im.src = src; loadedPhotos.push(im); });
+      } catch {}
     }
+
     if (giftMode === "counter") {
       document.getElementById("gTimer").style.display = "flex";
       const sDate = new Date((query.get("d") || "2025-01-01") + "T00:00:00");
@@ -342,56 +394,104 @@
     }
     if (giftMode === "confess") document.getElementById("gConfess").style.display = "flex";
 
-    // Khởi chạy Canvas 3D
     const canvas = document.getElementById("space"), ctx = canvas.getContext("2d");
     let W = canvas.width = window.innerWidth, H = canvas.height = window.innerHeight;
     window.addEventListener("resize", () => { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; });
 
     const pts = [], ringPts = [], stars = [];
-    for (let i = 0; i < 1600; i++) {
-      let x = 0, y = 0, z = 0, col = Math.random() > 0.25 ? info.c1 : info.c2;
+    for (let i = 0; i < 2400; i++) {
+      let x = 0, y = 0, z = 0, col = Math.random() > 0.3 ? info.c1 : info.c2;
       if (giftMode === "valentine" || giftMode === "confess") {
-        const t = Math.random()*Math.PI*2, u = Math.acos(2*Math.random()-1), r = Math.cbrt(Math.random())*7.2;
-        x = r*16*Math.pow(Math.sin(t),3)*Math.sin(u);
-        y = -r*(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*Math.sin(u);
-        z = r*8*Math.cos(u);
+        const t = Math.random() * Math.PI * 2, v = Math.random() * 2 - 1, r = Math.pow(Math.random(), 0.35) * 8.2, s = Math.sqrt(1 - v * v);
+        x = r * 16 * Math.pow(Math.sin(t), 3) * s;
+        y = -r * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * s;
+        z = r * 9 * v;
       } else if (giftMode === "noel") {
-        if (i < 90) { const r = Math.random()*16, a = Math.random()*Math.PI*2, b = Math.random()*Math.PI; x = r*Math.sin(b)*Math.cos(a); y = -125+r*Math.cos(b); z = r*Math.sin(b)*Math.sin(a); col = "#fef08a"; }
-        else { const h = Math.random()*220-110, maxR = ((h+110)/220)*105, sp = h*0.12+(Math.random()-0.5)*0.8, rad = maxR*(0.25+0.75*Math.random()); x = Math.cos(sp)*rad; y = h; z = Math.sin(sp)*rad; if(Math.random()<0.18) col="#ff3366"; }
+        if (i < 120) { const r = Math.random()*18, a = Math.random()*Math.PI*2, b = Math.random()*Math.PI; x = r*Math.sin(b)*Math.cos(a); y = -135+r*Math.cos(b); z = r*Math.sin(b)*Math.sin(a); col = "#fef08a"; }
+        else { const h = Math.random()*230-115, maxR = ((h+115)/230)*115, sp = h*0.13+(Math.random()-0.5)*0.7, rad = maxR*(0.2+0.8*Math.random()); x = Math.cos(sp)*rad; y = h; z = Math.sin(sp)*rad; if(Math.random()<0.2) col="#ff2a85"; }
       } else if (giftMode === "counter") {
-        const dist = Math.random()*145, angle = dist*0.05+(i%2)*Math.PI;
-        x = Math.cos(angle)*dist; y = (Math.random()-0.5)*(35-dist*0.18); z = Math.sin(angle)*dist;
+        const dist = Math.random()*155, angle = dist*0.055+(i%2)*Math.PI;
+        x = Math.cos(angle)*dist; y = (Math.random()-0.5)*(35-dist*0.16); z = Math.sin(angle)*dist;
       } else if (giftMode === "birthday") {
         const ang = Math.random()*Math.PI*2;
-        if (i < 850) { const r = Math.sqrt(Math.random())*95; x = Math.cos(ang)*r; z = Math.sin(ang)*r; y = 30+Math.random()*50; }
-        else if (i < 1450) { const r = Math.sqrt(Math.random())*62; x = Math.cos(ang)*r; z = Math.sin(ang)*r; y = -20+Math.random()*50; }
-        else { x = (Math.random()-0.5)*8; z = (Math.random()-0.5)*8; y = -75+Math.random()*55; col = "#fde047"; }
+        if (i < 1300) { const r = Math.sqrt(Math.random())*100; x = Math.cos(ang)*r; z = Math.sin(ang)*r; y = 30+Math.random()*55; }
+        else if (i < 2150) { const r = Math.sqrt(Math.random())*65; x = Math.cos(ang)*r; z = Math.sin(ang)*r; y = -25+Math.random()*55; }
+        else { x = (Math.random()-0.5)*9; z = (Math.random()-0.5)*9; y = -80+Math.random()*55; col = "#fde047"; }
       } else if (giftMode === "midautumn") {
-        const th = Math.random()*2*Math.PI, ph = Math.acos(2*Math.random()-1), r = i<1250 ? 82*Math.cbrt(Math.random()) : 135;
+        const th = Math.random()*2*Math.PI, ph = Math.acos(2*Math.random()-1), r = i<1900 ? 88*Math.cbrt(Math.random()) : 145;
         x = r*Math.sin(ph)*Math.cos(th); y = r*Math.sin(ph)*Math.sin(th); z = r*Math.cos(ph);
       }
-      pts.push({ x, y, z, col, sz: Math.random()*2.2+0.8 });
+      pts.push({ x, y, z, col, sz: Math.random()*2.6 + 0.9 });
     }
-    for (let i = 0; i < 650; i++) { const r = 110+Math.random()*160, th = Math.random()*Math.PI*2; ringPts.push({ x: Math.cos(th)*r, y: 115+(Math.random()-0.5)*8, z: Math.sin(th)*r, sz: Math.random()*1.8+0.6 }); }
-    for (let i = 0; i < 200; i++) stars.push({ x: Math.random()*2000, y: Math.random()*2000, r: Math.random()*1.5+0.4, sp: Math.random()*0.5+0.2 });
-
-    let rotY = 0, rotX = 0, vY = 0.012, vX = 0, drag = false, lx = 0, ly = 0;
+    for (let i = 0; i < 700; i++) { const r = 120+Math.random()*160, th = Math.random()*Math.PI*2; ringPts.push({ x: Math.cos(th)*r, y: 125+(Math.random()-0.5)*8, z: Math.sin(th)*r, sz: Math.random()*2+0.7 }); }
+    for (let i = 0; i < 180; i++) stars.push({ x: Math.random()*2000, y: Math.random()*2000, r: Math.random()*1.6+0.4, sp: Math.random()*0.5+0.2 });
+    let rotY = 0, rotX = 0, vY = 0.011, vX = 0, drag = false, lx = 0, ly = 0, beat = 0;
     window.addEventListener("pointerdown", e => { drag = true; lx = e.clientX; ly = e.clientY; });
     window.addEventListener("pointermove", e => { if(!drag) return; vY = (e.clientX-lx)*0.006; vX = (e.clientY-ly)*0.006; lx = e.clientX; ly = e.clientY; });
     window.addEventListener("pointerup", () => { drag = false; });
 
     function draw() {
       ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = "rgba(255,255,255,0.65)";
+      ctx.fillStyle = "rgba(255,255,255,0.7)";
       for (let s of stars) { s.y += (giftMode === "noel" ? s.sp*2.5 : -s.sp); if(s.y<0) s.y=H; if(s.y>H) s.y=0; ctx.beginPath(); ctx.arc(s.x%W, s.y%H, s.r, 0, Math.PI*2); ctx.fill(); }
-      rotY += vY; rotX += vX;
-      if (!drag) { vY += (0.012-vY)*0.05; vX *= 0.92; }
-      const cx = W/2, cy = H*0.42, cosY = Math.cos(rotY), sinY = Math.sin(rotY), cosX = Math.cos(rotX), sinX = Math.sin(rotX), fov = 420;
+
+      rotY += vY; rotX += vX; beat += 0.07;
+      if (!drag) { vY += (0.011-vY)*0.05; vX *= 0.92; }
+
+      const pulse = (giftMode === "valentine" || giftMode === "confess") ? (1 + 0.07 * Math.pow(Math.sin(beat), 4)) : 1;
+      const cx = W/2, cy = H*0.41, cosY = Math.cos(rotY), sinY = Math.sin(rotY), cosX = Math.cos(rotX), sinX = Math.sin(rotX), fov = 440;
+
       ctx.globalCompositeOperation = "lighter";
       ctx.fillStyle = info.c2;
-      for (let rp of ringPts) { const rx = rp.x*cosY - rp.z*sinY, rz = rp.z*cosY + rp.x*sinY, sc = fov/(fov+rz+260); if(sc>0){ ctx.globalAlpha = Math.min(0.85, sc*0.7); ctx.beginPath(); ctx.arc(cx+rx*sc, cy+rp.y*sc, rp.sz*sc, 0, Math.PI*2); ctx.fill(); } }
-      for (let p of pts) { const x1 = p.x*cosY - p.z*sinY, z1 = p.z*cosY + p.x*sinY, y2 = p.y*cosX - z1*sinX, z2 = z1*cosX + p.y*sinX, sc = fov/(fov+z2+260); if(sc>0){ ctx.fillStyle = p.col; ctx.globalAlpha = Math.min(1, sc*0.95); ctx.beginPath(); ctx.arc(cx+x1*sc, cy+y2*sc, p.sz*sc, 0, Math.PI*2); ctx.fill(); } }
-      ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1;
+      for (let rp of ringPts) {
+        const rx = rp.x*cosY - rp.z*sinY, rz = rp.z*cosY + rp.x*sinY, sc = fov/(fov+rz+270);
+        if(sc>0){ ctx.globalAlpha = Math.min(0.85, sc*0.7); ctx.beginPath(); ctx.arc(cx+rx*sc, cy+rp.y*sc, rp.sz*sc, 0, Math.PI*2); ctx.fill(); }
+      }
+
+      for (let p of pts) {
+        const px = p.x * pulse, py = p.y * pulse, pz = p.z * pulse;
+        const x1 = px*cosY - pz*sinY, z1 = pz*cosY + px*sinY, y2 = py*cosX - z1*sinX, z2 = z1*cosX + py*sinX, sc = fov/(fov+z2+270);
+        if(sc>0){
+          ctx.fillStyle = p.col; ctx.globalAlpha = Math.min(1, sc*0.95);
+          ctx.beginPath(); ctx.arc(cx+x1*sc, cy+y2*sc, p.sz*sc, 0, Math.PI*2); ctx.fill();
+        }
+      }
+
+      ctx.font = "bold 14px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillStyle = "#fde047";
+      const chars = orbitText.repeat(2).split("");
+      const orbitR = 165;
+      chars.forEach((ch, idx) => {
+        const ang = rotY * 1.4 + (idx / chars.length) * Math.PI * 2;
+        const ox = Math.cos(ang) * orbitR, oz = Math.sin(ang) * orbitR, oy = 45 + Math.sin(ang * 2) * 12;
+        const sc = fov / (fov + oz + 270);
+        if (sc > 0 && oz < 110) {
+          ctx.globalAlpha = Math.max(0.15, Math.min(1, sc * 0.9));
+          ctx.fillText(ch, cx + ox * sc, cy + oy * sc);
+        }
+      });
+
+      ctx.globalCompositeOperation = "source-over";
+      ctx.globalAlpha = 1;
+
+      if (loadedPhotos.length > 0) {
+        loadedPhotos.forEach((im, idx) => {
+          if (!im.complete) return;
+          const ang = -rotY * 1.2 + (idx / loadedPhotos.length) * Math.PI * 2;
+          const pr = 145, px = Math.cos(ang) * pr, pz = Math.sin(ang) * pr, py = -25 + Math.cos(ang * 2) * 18;
+          const sc = fov / (fov + pz + 270);
+          if (sc > 0) {
+            const size = 54 * sc;
+            const sx = cx + px * sc - size / 2, sy = cy + py * sc - size / 2;
+            ctx.save();
+            ctx.beginPath(); ctx.arc(sx + size/2, sy + size/2, size/2, 0, Math.PI * 2); ctx.closePath(); ctx.clip();
+            ctx.drawImage(im, sx, sy, size, size);
+            ctx.restore();
+            ctx.strokeStyle = "#f472b6"; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.arc(sx + size/2, sy + size/2, size/2, 0, Math.PI * 2); ctx.stroke();
+          }
+        });
+      }
       requestAnimationFrame(draw);
     }
     draw();
