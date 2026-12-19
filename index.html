@@ -65,10 +65,10 @@
     #stepGift { position: fixed; inset: 0; z-index: 40; background: radial-gradient(circle, #2a0845 0%, #05010d 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; text-align: center; padding: 20px; }
     .gift-bounce { font-size: 5.5rem; filter: drop-shadow(0 0 30px #ec4899); animation: bounceGift 1.5s infinite; }
     @keyframes bounceGift { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-14px) scale(1.06)} }
-    #stepCake { position: fixed; bottom: 28px; left: 0; right: 0; z-index: 15; text-align: center; padding: 0 16px; display: none; }
+    #stepCake { position: fixed; bottom: 26px; left: 0; right: 0; z-index: 15; text-align: center; padding: 0 16px; display: none; }
     .vip-h1 { font-family: Georgia, serif; font-style: italic; font-size: 2.5rem; color: #fde047; text-shadow: 0 0 20px rgba(253,224,71,0.9), 0 0 35px #ec4899; }
     .vip-sub { font-size: 1.25rem; font-weight: 700; color: #f9a8d4; margin-bottom: 14px; }
-    .btn-next-vip { background: linear-gradient(90deg, #ec4899, #f43f5e); color: #fff; border: 2px solid #fff; padding: 12px 30px; border-radius: 999px; font-size: 1rem; font-weight: 800; cursor: pointer; box-shadow: 0 0 25px rgba(236,72,153,0.8); }
+    .btn-next-vip { background: linear-gradient(90deg, #ec4899, #f43f5e); color: #fff; border: 2px solid #fff; padding: 12px 28px; border-radius: 999px; font-size: 0.98rem; font-weight: 800; cursor: pointer; box-shadow: 0 0 25px rgba(236,72,153,0.8); margin: 4px; }
     #stepLetter { position: fixed; inset: 0; z-index: 22; background: rgba(4, 1, 10, 0.72); backdrop-filter: blur(6px); display: none; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; text-align: center; }
     .env-card { width: 260px; height: 170px; background: linear-gradient(135deg, #fbcfe8, #f472b6); border: 3px solid #fde047; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 0 40px rgba(244, 114, 182, 0.7); animation: bounceGift 1.6s infinite; }
     #stepBook { position: fixed; inset: 0; z-index: 30; background: rgba(4, 1, 10, 0.8); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 16px; }
@@ -87,8 +87,8 @@
     <nav class="nav-menu">
       <span onclick="jumpCat('all')">Sản phẩm</span>
       <span onclick="jumpCat('birthday')">Happy Birthday VIP</span>
+      <span onclick="jumpCat('noel')">Merry Christmas VIP</span>
       <span onclick="jumpCat('valentine')">Tỏ tình</span>
-      <span onclick="jumpCat('noel')">Giáng sinh</span>
     </nav>
     <div class="nav-right">
       <div class="lang-box" onclick="switchLang()"><span id="lVi" class="lang-active">VI</span><span id="lEn">EN</span></div>
@@ -99,7 +99,7 @@
   <section class="hero">
     <div class="badge">✦ WEBSITE QUÀ TẶNG CÁ NHÂN HÓA</div>
     <h1 id="hTitle">Tạo web quà tặng 3D<br/>kể câu chuyện của riêng bạn.</h1>
-    <p id="hSub">Trải nghiệm chuẩn <b>Happy Birthday VIP</b>: Chạm mở hộp quà → Bánh kem 3D & Pháo hoa → Phong bì thư bí mật → Lật từng trang thiệp & ảnh kỷ niệm.</p>
+    <p id="hSub">Trải nghiệm chuẩn <b>Happy Birthday VIP</b>: Mở hộp quà → Bánh kem 3D rơi từng tầng & Thổi nến ước nguyện → Phong bì thư → Lật từng trang thiệp & ảnh kỷ niệm.</p>
     <div class="hero-btns">
       <button class="b-btn b-pink" id="btnStart" onclick="openEd(0)">🎂 Tạo Happy Birthday VIP</button>
       <button class="b-btn" id="btnCat" onclick="jumpCat('all')">💌 Xem tất cả mẫu</button>
@@ -110,8 +110,8 @@
     <div class="tabs">
       <button class="tab active" onclick="filterList('all', this)">⊞ Tất cả (8)</button>
       <button class="tab" onclick="filterList('birthday', this)">🎂 Happy Birthday VIP</button>
+      <button class="tab" onclick="filterList('noel', this)">🎄 Merry Christmas VIP</button>
       <button class="tab" onclick="filterList('valentine', this)">💖 Valentine & 3D Text</button>
-      <button class="tab" onclick="filterList('noel', this)">🎄 Giáng Sinh</button>
       <button class="tab" onclick="filterList('confess', this)">💌 Tỏ Tình</button>
     </div>
     <div class="grid" id="grid"></div>
@@ -128,8 +128,8 @@
       <label>1. Chọn nhạc nền:</label>
       <select id="inMusic">
         <option value="birthday">🎂 Happy Birthday VIP</option>
-        <option value="romantic">🎹 Piano Lãng Mạn</option>
         <option value="jingle">🔔 Giáng Sinh Jingle Bells</option>
+        <option value="romantic">🎹 Piano Lãng Mạn</option>
         <option value="sweet">💕 Hộp Nhạc Tỏ Tình</option>
       </select>
     </div>
@@ -187,7 +187,10 @@
   <div id="stepCake">
     <div class="vip-h1" id="vipMainTitle">Happy Birthday!</div>
     <div class="vip-sub" id="vipSubName">My Love</div>
-    <button class="btn-next-vip" onclick="goStepLetter()">Tiếp tục ➔</button>
+    <div id="cakeActions">
+      <button class="btn-next-vip" id="btnBlow" style="display:none; background:linear-gradient(90deg,#f59e0b,#ec4899);" onclick="blowCandles()">🕯️ Thổi nến ước nguyện</button>
+      <button class="btn-next-vip" id="btnGoLetter" style="display:none;" onclick="goStepLetter()">Mở phong bì thư ➔</button>
+    </div>
   </div>
 
   <div id="stepLetter" onclick="goStepBook()">
@@ -215,11 +218,11 @@
 </div>
 <script>
   const items = new Array(
-    { id: "vip1", cat: "birthday", tag: "Happy Birthday VIP", headText: "Happy Birthday!", name: "Happy Birthday VIP", desc: "Chạm hộp quà → Bánh sinh nhật 3D → Phong bì thư → Sách lật trang.", shape: "cake", c1: "#ff4d94", c2: "#fde047", music: "birthday", defSub: "My Love", w1: "Chúc mừng sinh nhật! Chúc tuổi mới của bạn luôn rạng rỡ, xinh đẹp và ngập tràn niềm vui!", w2: "Mọi điều ước hôm nay của bạn chắc chắn sẽ trở thành hiện thực. Luôn hạnh phúc nhé! 🎂✨" },
-    { id: "vip2", cat: "birthday", tag: "Birthday Buddy", headText: "Happy Birthday!", name: "Happy Birthday Buddy", desc: "Bánh kem ánh sao xanh & thiệp chúc mừng sinh nhật bạn thân.", shape: "cake", c1: "#38bdf8", c2: "#f472b6", music: "birthday", defSub: "Buddy", w1: "Chúc mừng sinh nhật người bạn tuyệt vời! Tuổi mới thật nhiều sức khỏe và thành công rực rỡ!", w2: "Cảm ơn vì đã luôn đồng hành cùng nhau qua mọi khoảnh khắc đáng nhớ! 🥳🎉" },
+    { id: "vip1", cat: "birthday", tag: "Happy Birthday VIP", headText: "Happy Birthday!", name: "Happy Birthday VIP", desc: "Hộp quà → Bánh kem 3D rơi từng tầng → Thổi nến → Thư lật trang.", shape: "cake", c1: "#ff4d94", c2: "#fde047", music: "birthday", defSub: "My Love", w1: "Chúc mừng sinh nhật! Chúc tuổi mới của bạn luôn rạng rỡ, xinh đẹp và ngập tràn niềm vui!", w2: "Mọi điều ước hôm nay của bạn chắc chắn sẽ trở thành hiện thực. Luôn hạnh phúc nhé! 🎂✨" },
+    { id: "xmasVip", cat: "noel", tag: "Merry Christmas VIP", headText: "Merry Christmas!", name: "Merry Christmas Santa & Canopy", desc: "Ông già Noel chào đón + Nút Sẵn sàng + Cây thông 3D & Thiệp chúc.", shape: "tree", c1: "#22c55e", c2: "#fde047", music: "jingle", defSub: "WE WISH YOU A Merry Christmas", w1: "Giáng sinh an lành nhé! Chúc bạn một mùa Noel ấm áp, hạnh phúc và ngập tràn tiếng cười bên người thân yêu!", w2: "Cảm ơn vì đã luôn đồng hành cùng nhau. Mọi điều ước đêm Giáng sinh của bạn sẽ thành hiện thực! 🎅🎄✨" },
+    { id: "vip2", cat: "birthday", tag: "Birthday Buddy", headText: "Happy Birthday!", name: "Happy Birthday Buddy", desc: "Bánh kem ánh sao xanh rơi từng tầng & thiệp chúc mừng bạn thân.", shape: "cake", c1: "#38bdf8", c2: "#f472b6", music: "birthday", defSub: "Buddy", w1: "Chúc mừng sinh nhật người bạn tuyệt vời! Tuổi mới thật nhiều sức khỏe và thành công rực rỡ!", w2: "Cảm ơn vì đã luôn đồng hành cùng nhau qua mọi khoảnh khắc đáng nhớ! 🥳🎉" },
     { id: "v0", cat: "valentine", tag: "Hot 3D", headText: "I Love You!", name: "Vũ Trụ Lời Yêu 3D", desc: "Không gian chữ yêu thương phát sáng & trái tim bay lơ lửng.", shape: "textSpace", c1: "#38bdf8", c2: "#ff2a55", music: "romantic", defSub: "My Universe", w1: "Em là tất cả của anh ❤️, Cảm ơn em đã đến bên anh 💌, Trái tim anh thuộc về em 💖, Em xinh nhất quả đất 🌸, Yêu em nhiều lắm 💕", w2: "Cảm ơn em đã xuất hiện và làm cuộc đời anh trở nên rực rỡ nhất!" },
     { id: "v1", cat: "valentine", tag: "Valentine", headText: "My Heart For You", name: "Trái Tim Dải Lụa 3D", desc: "Trái tim ánh sáng siêu mịn đập theo nhịp tim thật + Thiệp lật.", shape: "heart", c1: "#ff1e7a", c2: "#ffb3d1", music: "romantic", defSub: "My Love", w1: "Giữa hàng tỷ vì sao trong vũ trụ này, gặp được em là điều kỳ diệu nhất.", w2: "Trái tim này mãi thuộc về em, hôm nay và mãi mãi về sau ❤️" },
-    { id: "n1", cat: "noel", tag: "Giáng Sinh", headText: "Merry Christmas!", name: "Cây Thông Noel 3D VIP", desc: "Cây thông xoắn ốc vàng kim & ngôi sao rực sáng + Phong bì thư.", shape: "tree", c1: "#10b981", c2: "#fde047", music: "jingle", defSub: "Warm Winter", w1: "Giáng sinh an lành nhé! Món quà tuyệt vời nhất mùa đông này là có bạn.", w2: "Chúc bạn một mùa lễ hội ấm áp, bình an và ngập tràn tiếng cười! 🎄❄️" },
     { id: "c1", cat: "confess", tag: "Tỏ Tình", headText: "Be My Love?", name: "Thiệp Tỏ Tình Bí Mật", desc: "Mở hộp quà → Trái tim 3D → Phong bì thư tỏ tình lật từng trang.", shape: "heart", c1: "#ec4899", c2: "#fde047", music: "sweet", defSub: "My Crush", w1: "Anh thích em từ lâu rồi, hôm nay lấy hết can đảm để mở phong bì thư này gửi đến em...", w2: "Làm người yêu anh nhé? Cho phép anh được đồng hành cùng em suốt chặng đường tới! 💍" },
     { id: "v2", cat: "valentine", tag: "Kỷ Niệm", headText: "Our Memories", name: "Quả Cầu Pha Lê Ký Ức", desc: "Khối cầu ánh sáng xoay tròn lưu giữ những khoảnh khắc đẹp.", shape: "planet", c1: "#a855f7", c2: "#38bdf8", music: "romantic", defSub: "Forever", w1: "Mỗi bức ảnh là một mảnh ghép hạnh phúc mà chúng ta đã cùng nhau tạo nên.", w2: "Cảm ơn vì đã luôn nắm tay anh đi qua mọi vui buồn! 💖" },
     { id: "b3", cat: "birthday", tag: "Pháo Hoa", headText: "Happy Birthday!", name: "Vũ Trụ Pháo Hoa Sinh Nhật", desc: "Ngân hà rực rỡ sắc màu chúc mừng ngày đặc biệt của bạn.", shape: "galaxy", c1: "#facc15", c2: "#ec4899", music: "birthday", defSub: "Shine Bright", w1: "Chúc bạn một tuổi mới rực rỡ thành công, bình an và vạn sự như ý!", w2: "Hôm nay là ngày của bạn, hãy tận hưởng thật trọn vẹn và vui vẻ nhé! 🎆🎂" }
@@ -348,7 +351,7 @@
   function saveQR() { const a = document.createElement("a"); a.download = "kultlovegift-qr.png"; a.href = document.getElementById("qrCv").toDataURL("image/png"); a.click(); }
   const qp = new URLSearchParams(window.location.search);
   const gid = qp.get("id");
-  let actx = null, tmr = null, step = 0, muted = false;
+  let actx = null, tmr = null, step = 0, muted = false, cakeStarted = false, candlesLit = true;
 
   const tracks = {
     birthday: "523,523,587,523,698,659,523,523,587,523,784,698".split(",").map(Number),
@@ -368,7 +371,17 @@
   }
   function muteToggle() { muted = !muted; document.getElementById("sndBtn").innerText = muted ? "🔇 Nhạc: Tắt" : "🔊 Nhạc: Bật"; }
 
-  function goStepCake() { document.getElementById("stepGift").style.display = "none"; document.getElementById("stepCake").style.display = "block"; if (!tmr) tmr = setInterval(playSnd, 520); }
+  function goStepCake() {
+    document.getElementById("stepGift").style.display = "none";
+    document.getElementById("stepCake").style.display = "block";
+    cakeStarted = true;
+    if (!tmr) tmr = setInterval(playSnd, 520);
+  }
+  function blowCandles() {
+    candlesLit = false;
+    document.getElementById("btnBlow").style.display = "none";
+    document.getElementById("vipSubName").innerText = "✨ Điều ước đã được gửi lên bầu trời sao! ✨";
+  }
   function goStepLetter() { document.getElementById("stepCake").style.display = "none"; document.getElementById("stepLetter").style.display = "flex"; }
   function goStepBook() { document.getElementById("stepLetter").style.display = "none"; bIdx = 0; renderBook(); document.getElementById("stepBook").style.display = "flex"; }
   function closeBook() { document.getElementById("stepBook").style.display = "none"; document.getElementById("stepCake").style.display = "block"; }
@@ -400,6 +413,18 @@
     document.getElementById("vipMainTitle").innerText = it.headText;
     document.getElementById("vipSubName").innerText = subName;
 
+    if (it.id === "xmasVip" || it.cat === "noel") {
+      document.getElementById("stepGift").innerHTML =
+        '<div style="font-size:1.1rem; font-weight:800; color:#fde047; letter-spacing:1px; margin-bottom:8px;">WE WISH YOU A</div>' +
+        '<div style="font-family:Georgia,serif; font-style:italic; font-size:2.6rem; color:#fff; text-shadow:0 0 20px #ef4444; margin-bottom:14px;">Merry Christmas</div>' +
+        '<div class="gift-bounce">🎅🎁</div>' +
+        '<p style="color:#fce7f3; font-size:1.05rem; margin:16px 0 22px;">Hãy nhấn <b>Sẵn sàng</b> để khám phá <i>món quà Giáng sinh</i> bất ngờ!</p>' +
+        '<button class="btn-next-vip" style="background:linear-gradient(90deg,#ef4444,#dc2626); border-color:#fde047;">Sẵn sàng 🎄</button>';
+    }
+
+    if (it.shape === "cake") document.getElementById("btnBlow").style.display = "inline-block";
+    document.getElementById("btnGoLetter").style.display = "inline-block";
+
     const pw = qp.get("pw") || "";
     let typed = "";
     if (pw) {
@@ -424,7 +449,6 @@
       { h: "✨ Điều Ước & Lời Nhắn", b: w2, imgs: null },
       { h: "📸 Kỷ Niệm Đẹp", b: loaded.length ? "Những khoảnh khắc rực rỡ nhất:" : "Chúc bạn luôn hạnh phúc và tỏa sáng mỗi ngày! ❤️", imgs: loaded }
     );
-
     const cv = document.getElementById("space"), ctx = cv.getContext("2d");
     let W = cv.width = window.innerWidth, H = cv.height = window.innerHeight;
     window.addEventListener("resize", () => { W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; });
@@ -435,7 +459,7 @@
       gr.addColorStop(0, "#fff"); gr.addColorStop(0.35, col); gr.addColorStop(1, "rgba(0,0,0,0)");
       g.fillStyle = gr; g.fillRect(0, 0, 24, 24); return c;
     }
-    const s1 = makeGlow(it.c1), s2 = makeGlow(it.c2);
+    const s1 = makeGlow(it.c1), s2 = makeGlow(it.c2), sFire = makeGlow("#ffaa00");
 
     if (it.shape === "textSpace") {
       const arr = w1.split(/[,|\n]+/).map(s => s.trim()).filter(Boolean);
@@ -452,18 +476,38 @@
       loopT();
     } else {
       const pts = new Array();
-      for (let i = 0; i < 2600; i++) {
-        let x = 0, y = 0, z = 0, sp = i % 3 === 0 ? s2 : s1;
+      for (let i = 0; i < 2800; i++) {
+        let x = 0, y = 0, z = 0, sp = i % 3 === 0 ? s2 : s1, part = 1, isFlame = false;
         if (it.shape === "cake") {
-          const a = (i / 2600) * Math.PI * 28;
-          if (i < 1400) { const r = Math.sqrt(Math.random())*102; x = Math.cos(a)*r; z = Math.sin(a)*r; y = 25 + Math.random()*52; }
-          else if (i < 2250) { const r = Math.sqrt(Math.random())*66; x = Math.cos(a)*r; z = Math.sin(a)*r; y = -25 + Math.random()*50; }
-          else { const ca = (i%5)/5 * Math.PI*2; x = Math.cos(ca)*32; z = Math.sin(ca)*32; y = -72 + Math.random()*46; sp = s2; }
+          const a = (i / 2800) * Math.PI * 36;
+          if (i < 1300) {
+            part = 1;
+            const r = i % 4 === 0 ? 106 : Math.sqrt(Math.random()) * 104;
+            x = Math.cos(a) * r; z = Math.sin(a) * r; y = 30 + (i % 48);
+          } else if (i < 2250) {
+            part = 2;
+            const r = i % 4 === 0 ? 68 : Math.sqrt(Math.random()) * 66;
+            x = Math.cos(a) * r; z = Math.sin(a) * r; y = -20 + (i % 48);
+          } else if (i < 2650) {
+            part = 3;
+            const ca = (i % 5) / 5 * Math.PI * 2;
+            x = Math.cos(ca) * 32 + (Math.random() - 0.5) * 3;
+            z = Math.sin(ca) * 32 + (Math.random() - 0.5) * 3;
+            y = -62 + Math.random() * 42;
+            sp = s2;
+          } else {
+            part = 3; isFlame = true;
+            const ca = (i % 5) / 5 * Math.PI * 2;
+            x = Math.cos(ca) * 32 + (Math.random() - 0.5) * 4;
+            z = Math.sin(ca) * 32 + (Math.random() - 0.5) * 4;
+            y = -76 + Math.random() * 12;
+            sp = sFire;
+          }
         } else if (it.shape === "heart") {
           const t = Math.random()*Math.PI*2, v = Math.random()*2-1, r = Math.pow(Math.random(),0.3)*8.2, s = Math.sqrt(1-v*v);
           x = r*16*Math.pow(Math.sin(t),3)*s; y = -r*(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*s; z = r*8.5*v;
         } else if (it.shape === "tree") {
-          const h = (i/2600)*235 - 115, mr = ((h+115)/235)*112, ang = h*0.14 + (i%3)*2.1;
+          const h = (i/2800)*235 - 115, mr = ((h+115)/235)*112, ang = h*0.14 + (i%3)*2.1;
           x = Math.cos(ang)*mr; y = h; z = Math.sin(ang)*mr;
         } else if (it.shape === "galaxy") {
           const d = Math.random()*155, a = d*0.055 + (i%2)*Math.PI;
@@ -472,9 +516,10 @@
           const th = Math.random()*Math.PI*2, ph = Math.acos(2*Math.random()-1), r = 92*Math.cbrt(Math.random());
           x = r*Math.sin(ph)*Math.cos(th); y = r*Math.sin(ph)*Math.sin(th); z = r*Math.cos(ph);
         }
-        pts.push({ x, y, z, sp, sz: Math.random()*7.5 + 5 });
+        pts.push({ x, y, z, sp, part, isFlame, sz: isFlame ? 11 : (Math.random()*7 + 5) });
       }
-      let ry = 0, bt = 0, dg = false, lx = 0;
+
+      let ry = 0, bt = 0, dg = false, lx = 0, fallT = 0;
       window.addEventListener("pointerdown", e => { dg = true; lx = e.clientX; });
       window.addEventListener("pointermove", e => { if (dg) { ry += (e.clientX - lx) * 0.008; lx = e.clientX; } });
       window.addEventListener("pointerup", () => { dg = false; });
@@ -483,13 +528,32 @@
         ctx.fillStyle = "rgba(3,0,8,0.35)"; ctx.fillRect(0, 0, W, H);
         if (!dg) ry += 0.012;
         bt += 0.07;
+        if (cakeStarted && fallT < 180) fallT += 1.4;
+
+        const drop1 = Math.max(0, (55 - fallT) * 7);
+        const drop2 = Math.max(0, (110 - fallT) * 7);
+        const drop3 = Math.max(0, (165 - fallT) * 7);
+
         const pl = it.shape === "heart" ? (1 + 0.06 * Math.pow(Math.sin(bt), 4)) : 1;
         const cy = Math.cos(ry), sy = Math.sin(ry);
         ctx.globalCompositeOperation = "lighter";
+
         for (let p of pts) {
-          const px = p.x*pl, py = p.y*pl, pz = p.z*pl;
-          const x1 = px*cy - pz*sy, z1 = pz*cy + px*sy, sc = 440 / (440 + z1 + 260);
-          if (sc > 0) { const s = p.sz * sc; ctx.drawImage(p.sp, W/2 + x1*sc - s/2, H*0.41 + py*sc - s/2, s, s); }
+          if (p.isFlame && !candlesLit) continue;
+          let yOffset = 0;
+          if (it.shape === "cake") {
+            if (p.part === 1) yOffset = -drop1;
+            else if (p.part === 2) yOffset = -drop2;
+            else yOffset = -drop3;
+          }
+          const px = p.x * pl;
+          const py = (p.y + yOffset) * pl + (p.isFlame ? Math.sin(bt * 3 + p.x) * 2.5 : 0);
+          const pz = p.z * pl;
+          const x1 = px * cy - pz * sy, z1 = pz * cy + px * sy, sc = 440 / (440 + z1 + 260);
+          if (sc > 0) {
+            const s = p.sz * sc;
+            ctx.drawImage(p.sp, W/2 + x1*sc - s/2, H*0.41 + py*sc - s/2, s, s);
+          }
         }
         ctx.globalCompositeOperation = "source-over";
         requestAnimationFrame(loop3);
