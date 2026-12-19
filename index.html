@@ -112,31 +112,34 @@
   <header class="navbar">
     <div class="logo" onclick="scrollToCatalog('all')"><div class="logo-icon">💝</div><span>Kultlovegift</span></div>
     <nav class="nav-links">
-      <span onclick="scrollToCatalog('all')">Sản phẩm</span>
-      <span onclick="scrollToCatalog('valentine')">Ý tưởng quà tặng</span>
-      <span onclick="scrollToCatalog('confess')">Tỏ tình</span>
-      <span onclick="scrollToCatalog('noel')">Giáng sinh</span>
+      <span id="nav1" onclick="scrollToCatalog('all')">Sản phẩm</span>
+      <span id="nav2" onclick="scrollToCatalog('valentine')">Ý tưởng quà tặng</span>
+      <span id="nav3" onclick="scrollToCatalog('confess')">Tỏ tình</span>
+      <span id="nav4" onclick="scrollToCatalog('noel')">Giáng sinh</span>
     </nav>
     <div class="nav-actions">
-      <div class="lang-pill"><span class="lang-vi">VI</span><span>EN</span></div>
-      <button class="brutal-btn btn-login" onclick="openEditor(templates[0])">Tạo nhanh</button>
-      <button class="brutal-btn btn-signup" onclick="scrollToCatalog('all')">Kho mẫu</button>
+      <div class="lang-pill" style="cursor:pointer;">
+        <span class="lang-vi" id="btnVI" onclick="setLang('vi')">VI</span>
+        <span id="btnEN" onclick="setLang('en')" style="padding:3px 7px;border-radius:999px;">EN</span>
+      </div>
+      <button class="brutal-btn btn-login" id="btnQuick" onclick="openEditor(templates[0])">Tạo nhanh</button>
+      <button class="brutal-btn btn-signup" id="btnLib" onclick="scrollToCatalog('all')">Kho mẫu</button>
     </div>
   </header>
 
   <section class="hero">
-    <div class="top-badge">✦ WEBSITE QUÀ TẶNG CÁ NHÂN HÓA</div>
-    <h1>Tạo web tỏ tình<br/>kể câu chuyện của riêng bạn.</h1>
-    <p>Biến ảnh kỷ niệm, lời muốn nói và bài nhạc của bạn thành <b>quà tặng online</b> với Valentine Messenger, Galaxy 3D, Giáng sinh, thiệp sinh nhật hoặc thư tình; sau đó gửi bằng link riêng hay <b>QR trái tim</b>.</p>
+    <div class="top-badge" id="heroBadge">✦ WEBSITE QUÀ TẶNG CÁ NHÂN HÓA</div>
+    <h1 id="heroTitle">Tạo web tỏ tình<br/>kể câu chuyện của riêng bạn.</h1>
+    <p id="heroSub">Biến ảnh kỷ niệm, lời muốn nói và bài nhạc của bạn thành <b>quà tặng online</b> với Valentine Messenger, Galaxy 3D, Giáng sinh, thiệp sinh nhật hoặc thư tình; sau đó gửi bằng link riêng hay <b>QR trái tim</b>.</p>
     <div class="hero-cta">
-      <button class="brutal-btn btn-start" onclick="openEditor(templates[0])">🎁 Bắt đầu tạo quà</button>
-      <button class="brutal-btn btn-catalog" onclick="scrollToCatalog('all')">💌 Xem kho mẫu</button>
+      <button class="brutal-btn btn-start" id="btnStart" onclick="openEditor(templates[0])">🎁 Bắt đầu tạo quà</button>
+      <button class="brutal-btn btn-catalog" id="btnCat" onclick="scrollToCatalog('all')">💌 Xem kho mẫu</button>
     </div>
     <div class="feature-pills">
-      <div class="f-pill">✅ Có mẫu miễn phí</div>
-      <div class="f-pill">🔒 Khóa mật mã kỷ niệm</div>
-      <div class="f-pill">🩷 Không cần lập trình</div>
-      <div class="f-pill">🎁 18 mẫu nghệ thuật</div>
+      <div class="f-pill" id="fp1">✅ Có mẫu miễn phí</div>
+      <div class="f-pill" id="fp2">🔒 Khóa mật mã kỷ niệm</div>
+      <div class="f-pill" id="fp3">🩷 Không cần lập trình</div>
+      <div class="f-pill" id="fp4">🎁 18 mẫu nghệ thuật</div>
     </div>
   </section>
 
@@ -523,6 +526,46 @@
     }
     loop();
   }
+  let curLang = "vi";
+  const i18n = {
+    vi: {
+      nav: ["Sản phẩm", "Ý tưởng quà tặng", "Tỏ tình", "Giáng sinh"],
+      quick: "Tạo nhanh", lib: "Kho mẫu", badge: "✦ WEBSITE QUÀ TẶNG CÁ NHÂN HÓA",
+      title: "Tạo web tỏ tình<br/>kể câu chuyện của riêng bạn.",
+      sub: "Biến ảnh kỷ niệm, lời muốn nói và bài nhạc của bạn thành <b>quà tặng online</b> với Valentine Messenger, Galaxy 3D, Giáng sinh, thiệp sinh nhật hoặc thư tình; sau đó gửi bằng link riêng hay <b>QR trái tim</b>.",
+      start: "🎁 Bắt đầu tạo quà", cat: "💌 Xem kho mẫu",
+      fp: ["✅ Có mẫu miễn phí", "🔒 Khóa mật mã kỷ niệm", "🩷 Không cần lập trình", "🎁 18 mẫu nghệ thuật"],
+      cardBtn: "Tạo quà mẫu này →", createBtn: "Tạo Link Quà Tặng 🔗"
+    },
+    en: {
+      nav: ["Products", "Gift Ideas", "Confession", "Christmas"],
+      quick: "Quick Create", lib: "Templates", badge: "✦ PERSONALIZED GIFT WEBSITE",
+      title: "Create a love website<br/>to tell your own story.",
+      sub: "Turn your photos, heartfelt words, and music into an <b>online gift</b> with Valentine Messenger, 3D Galaxy, Christmas, or Birthday cards; then share via private link or <b>Heart QR</b>.",
+      start: "🎁 Start Creating", cat: "💌 Browse Templates",
+      fp: ["✅ Free templates", "🔒 Passcode lock", "🩷 No coding needed", "🎁 18 artistic themes"],
+      cardBtn: "Use this template →", createBtn: "Generate Gift Link 🔗"
+    }
+  };
+
+  window.setLang = function(lang) {
+    curLang = lang;
+    const d = i18n[lang];
+    document.getElementById("btnVI").className = lang === "vi" ? "lang-vi" : "";
+    document.getElementById("btnEN").className = lang === "en" ? "lang-vi" : "";
+    ["nav1","nav2","nav3","nav4"].forEach((id, i) => document.getElementById(id).innerText = d.nav[i]);
+    document.getElementById("btnQuick").innerText = d.quick;
+    document.getElementById("btnLib").innerText = d.lib;
+    document.getElementById("heroBadge").innerText = d.badge;
+    document.getElementById("heroTitle").innerHTML = d.title;
+    document.getElementById("heroSub").innerHTML = d.sub;
+    document.getElementById("btnStart").innerText = d.start;
+    document.getElementById("btnCat").innerText = d.cat;
+    ["fp1","fp2","fp3","fp4"].forEach((id, i) => document.getElementById(id).innerText = d.fp[i]);
+    document.querySelectorAll(".card-btn").forEach(b => b.innerText = d.cardBtn);
+    document.querySelector(".btn-create").innerText = d.createBtn;
+  };
+  
 </script>
 </body>
 </html>
