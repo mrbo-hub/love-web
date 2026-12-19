@@ -3,14 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Universe of Love - DevPan Style</title>
+  <title>Universe of Love 3D</title>
   <link href="https://googleapis.com" rel="stylesheet">
-  <script src="https://cloudflare.com"></script>
   <script src="https://cloudflare.com"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
-    body { background: #030008; color: #fff; font-family: 'Quicksand', sans-serif; overflow: hidden; width: 100vw; height: 100vh; }
-    #webgl { position: fixed; inset: 0; z-index: 1; }
+    body { background: radial-gradient(circle at center, #140524 0%, #030008 100%); color: #fff; font-family: 'Quicksand', sans-serif; overflow: hidden; width: 100vw; height: 100vh; }
+    canvas#space { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; }
     #introScreen {
       position: fixed; inset: 0; z-index: 50;
       background: radial-gradient(circle at center, #1a062b 0%, #030008 100%);
@@ -21,8 +20,8 @@
     .intro-text { margin-top: 16px; font-family: 'Dancing Script', cursive; font-size: 1.8rem; color: #ff85b3; text-shadow: 0 0 15px rgba(255, 77, 148, 0.8); }
     .top-bar { position: fixed; top: 14px; left: 14px; right: 14px; z-index: 20; display: flex; justify-content: space-between; pointer-events: none; }
     .pill-btn {
-      pointer-events: auto; background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.18); color: #fff; padding: 8px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+      pointer-events: auto; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2); color: #fff; padding: 8px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
     }
     .theme-dock {
       position: fixed; top: 58px; left: 50%; transform: translateX(-50%); z-index: 20;
@@ -30,7 +29,7 @@
     }
     .theme-dock::-webkit-scrollbar { display: none; }
     .dock-item {
-      background: rgba(15, 10, 30, 0.55); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(15, 10, 30, 0.6); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.15);
       color: #e2e8f0; padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; white-space: nowrap; cursor: pointer;
     }
     .dock-item.active { background: linear-gradient(90deg, #ff4d94, #ff758c); color: #fff; border-color: transparent; box-shadow: 0 0 15px rgba(255, 77, 148, 0.7); }
@@ -43,12 +42,12 @@
     .title-script { font-family: 'Dancing Script', cursive; font-size: 2.2rem; color: #ffd166; text-shadow: 0 0 15px rgba(255, 209, 102, 0.8); margin-bottom: 6px; }
     .wish-glow { font-size: 0.98rem; line-height: 1.55; color: #fff; max-width: 480px; margin: 0 auto; text-shadow: 0 2px 10px #000; }
     .counter-row { display: none; justify-content: center; gap: 10px; margin-top: 12px; pointer-events: auto; }
-    .c-box { background: rgba(255, 77, 148, 0.15); backdrop-filter: blur(6px); border: 1px solid rgba(255, 133, 179, 0.4); padding: 6px 12px; border-radius: 12px; }
+    .c-box { background: rgba(255, 77, 148, 0.18); backdrop-filter: blur(6px); border: 1px solid rgba(255, 133, 179, 0.4); padding: 6px 12px; border-radius: 12px; }
     .c-box b { display: block; font-size: 1.15rem; color: #ff85b3; }
     .c-box span { font-size: 0.68rem; color: #cbd5e1; }
     .confess-row { display: none; justify-content: center; gap: 14px; margin-top: 14px; pointer-events: auto; position: relative; height: 40px; }
     .btn-love { background: linear-gradient(90deg, #ff4d94, #ff758c); border: none; color: #fff; padding: 9px 24px; border-radius: 999px; font-weight: 700; cursor: pointer; box-shadow: 0 0 20px rgba(255, 77, 148, 0.8); }
-    .btn-dodge { background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255,255,255,0.2); color: #cbd5e1; padding: 9px 20px; border-radius: 999px; cursor: pointer; transition: 0.12s; }
+    .btn-dodge { background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255,255,255,0.25); color: #cbd5e1; padding: 9px 20px; border-radius: 999px; cursor: pointer; transition: 0.12s; }
     #creatorModal { position: fixed; inset: 0; z-index: 40; background: rgba(3, 0, 8, 0.88); backdrop-filter: blur(15px); display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal-card { background: #120824; border: 1px solid rgba(255, 117, 140, 0.35); border-radius: 22px; width: 100%; max-width: 420px; padding: 20px; max-height: 90vh; overflow-y: auto; text-align: left; }
     .modal-card h3 { font-family: 'Dancing Script', cursive; font-size: 1.7rem; color: #ff85b3; text-align: center; margin-bottom: 10px; }
@@ -63,7 +62,7 @@
   <div class="gift-pulse">🎁</div>
   <div class="intro-text">Chạm để mở món quà bí mật...</div>
 </div>
-<div id="webgl"></div>
+<canvas id="space"></canvas>
 
 <div class="top-bar">
   <button class="pill-btn" onclick="openModal()">✨ Tạo Link / QR</button>
@@ -81,7 +80,7 @@
 
 <div class="overlay-content">
   <img id="avatarImg" class="avatar-ring" src="" alt="Memory" />
-  <div class="title-script" id="titleText">Gửi Người Thương</div>
+  <div class="title-script" id="titleText">Happy Valentine's Day</div>
   <div class="wish-glow" id="wishText">Giữa hàng tỷ vì sao trong vũ trụ này, gặp được em là điều kỳ diệu nhất của anh.</div>
   <div class="counter-row" id="counterRow">
     <div class="c-box"><b id="d">0</b><span>Ngày</span></div>
@@ -126,12 +125,12 @@
 </div>
 <script>
   const themeData = {
-    valentine: { title: "Happy Valentine's Day", wish: "Giữa hàng tỷ vì sao trong vũ trụ này, gặp được em là điều kỳ diệu nhất của anh.", color: 0xff3385, ring: 0xff99cc },
-    noel:      { title: "Merry Christmas", wish: "Giáng sinh an lành nhé! Món quà tuyệt vời nhất mùa đông này chính là có bạn ở bên.", color: 0x22c55e, ring: 0xfacc15 },
-    confess:   { title: "Làm Người Yêu Anh Nhé?", wish: "Trái tim này đã lỡ nhịp vì em từ lâu rồi. Bấm 'Đồng ý' để mở khóa vũ trụ của đôi mình nhé!", color: 0xff4d94, ring: 0xffffff },
-    counter:   { title: "Hành Trình Yêu Thương", wish: "Từng giây từng phút bên nhau đều là những ký ức lấp lánh nhất.", color: 0xf59e0b, ring: 0x38bdf8 },
-    birthday:  { title: "Happy Birthday To You", wish: "Chúc mừng sinh nhật! Chúc tuổi mới luôn rạng rỡ, bình an và mọi điều ước đều thành hiện thực!", color: 0x38bdf8, ring: 0xf472b6 },
-    midautumn: { title: "Đêm Hội Trăng Rằm", wish: "Trung thu trăng sáng như gương, chúc người thương một mùa đoàn viên ấm áp và ngọt ngào!", color: 0xfbbf24, ring: 0xf97316 }
+    valentine: { title: "Happy Valentine's Day", wish: "Giữa hàng tỷ vì sao trong vũ trụ này, gặp được em là điều kỳ diệu nhất của anh.", c1: "#ff3385", c2: "#ff99cc" },
+    noel:      { title: "Merry Christmas", wish: "Giáng sinh an lành nhé! Món quà tuyệt vời nhất mùa đông này chính là có bạn ở bên.", c1: "#22c55e", c2: "#facc15" },
+    confess:   { title: "Làm Người Yêu Anh Nhé?", wish: "Trái tim này đã lỡ nhịp vì em từ lâu rồi. Bấm 'Đồng ý' để mở khóa vũ trụ của đôi mình nhé!", c1: "#ff4d94", c2: "#ffffff" },
+    counter:   { title: "Hành Trình Yêu Thương", wish: "Từng giây từng phút bên nhau đều là những ký ức lấp lánh nhất.", c1: "#f59e0b", c2: "#38bdf8" },
+    birthday:  { title: "Happy Birthday To You", wish: "Chúc mừng sinh nhật! Chúc tuổi mới luôn rạng rỡ, bình an và mọi điều ước đều thành hiện thực!", c1: "#38bdf8", c2: "#f472b6" },
+    midautumn: { title: "Đêm Hội Trăng Rằm", wish: "Trung thu trăng sáng như gương, chúc người thương một mùa đoàn viên ấm áp và ngọt ngào!", c1: "#fbbf24", c2: "#f97316" }
   };
 
   const urlParams = new URLSearchParams(window.location.search);
@@ -143,9 +142,7 @@
     const img = document.getElementById("avatarImg");
     img.src = urlParams.get("photo"); img.style.display = "inline-block";
   }
-  if (urlParams.has("wish") || urlParams.has("name")) document.getElementById("themeDock").style.opacity = "0.65";
 
-  // Nhạc nền hộp nhạc Piano tích hợp sẵn (không bao giờ lỗi mạng)
   let actx = null, musicLoop = null, step = 0, isMuted = false;
   const notes = [523.25, 659.25, 783.99, 1046.5, 987.77, 783.99, 659.25, 587.33, 698.46, 880, 783.99, 659.25];
   function playChime() {
@@ -167,93 +164,101 @@
     document.getElementById("musicToggle").innerText = isMuted ? "🔇 Nhạc: Tắt" : "🔊 Nhạc: Bật";
   }
 
-  const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x030008, 0.018);
-  const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-  camera.position.set(0, 3, 26);
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  document.getElementById("webgl").appendChild(renderer.domElement);
+  const canvas = document.getElementById("space");
+  const ctx = canvas.getContext("2d");
+  let W, H;
+  function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+  window.addEventListener("resize", resize);
+  resize();
 
-  const c = document.createElement("canvas"); c.width = 64; c.height = 64;
-  const ctx = c.getContext("2d"), grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-  grad.addColorStop(0, "rgba(255,255,255,1)"); grad.addColorStop(0.3, "rgba(255,255,255,0.8)"); grad.addColorStop(1, "rgba(0,0,0,0)");
-  ctx.fillStyle = grad; ctx.fillRect(0, 0, 64, 64);
-  const glowTex = new THREE.CanvasTexture(c);
-
-  const PARTICLE_COUNT = 2500;
-  const geo = new THREE.BufferGeometry();
-  const positions = new Float32Array(PARTICLE_COUNT * 3), targetPositions = new Float32Array(PARTICLE_COUNT * 3), colors = new Float32Array(PARTICLE_COUNT * 3);
-  for (let i = 0; i < PARTICLE_COUNT * 3; i++) positions[i] = (Math.random() - 0.5) * 40;
-  geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-  geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-  const mainPoints = new THREE.Points(geo, new THREE.PointsMaterial({ size: 0.48, map: glowTex, vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
-  mainPoints.position.y = 2.5; scene.add(mainPoints);
-
-  const ringGeo = new THREE.BufferGeometry(), ringPos = new Float32Array(1200 * 3);
-  for (let i = 0; i < 1200; i++) {
-    const r = 7 + Math.random() * 14, th = Math.random() * Math.PI * 2;
-    ringPos[i * 3] = Math.cos(th) * r; ringPos[i * 3 + 1] = -6.5 + (Math.random() - 0.5) * 0.6; ringPos[i * 3 + 2] = Math.sin(th) * r;
+  const COUNT = 1600, pts = [], ringPts = [], stars = [];
+  for (let i = 0; i < COUNT; i++) pts.push({ x: (Math.random()-0.5)*300, y: (Math.random()-0.5)*300, z: (Math.random()-0.5)*300, tx: 0, ty: 0, tz: 0, col: "#ff3385", sz: Math.random()*2.2 + 0.8 });
+  for (let i = 0; i < 650; i++) {
+    const r = 110 + Math.random() * 160, th = Math.random() * Math.PI * 2;
+    ringPts.push({ x: Math.cos(th)*r, y: 115 + (Math.random()-0.5)*8, z: Math.sin(th)*r, sz: Math.random()*1.8 + 0.6 });
   }
-  ringGeo.setAttribute("position", new THREE.BufferAttribute(ringPos, 3));
-  const ringMat = new THREE.PointsMaterial({ size: 0.32, map: glowTex, color: 0xff99cc, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
-  const galaxyRing = new THREE.Points(ringGeo, ringMat); scene.add(galaxyRing);
-  function updateTargetShape(type) {
-    const cMain = new THREE.Color(themeData[type].color), cAccent = new THREE.Color(themeData[type].ring);
-    ringMat.color.setHex(themeData[type].ring);
-    for (let i = 0; i < PARTICLE_COUNT; i++) {
-      let x = 0, y = 0, z = 0;
-      const col = Math.random() > 0.25 ? cMain.clone() : cAccent.clone();
+  for (let i = 0; i < 200; i++) stars.push({ x: Math.random()*2000, y: Math.random()*2000, r: Math.random()*1.5 + 0.4, sp: Math.random()*0.5 + 0.2 });
+
+  function setShape(type) {
+    const d = themeData[type];
+    for (let i = 0; i < COUNT; i++) {
+      let x = 0, y = 0, z = 0, col = Math.random() > 0.25 ? d.c1 : d.c2;
       if (type === "valentine" || type === "confess") {
-        const t = Math.random() * Math.PI * 2, u = Math.acos(2 * Math.random() - 1), r = Math.cbrt(Math.random()) * 0.45;
+        const t = Math.random() * Math.PI * 2, u = Math.acos(2 * Math.random() - 1), r = Math.cbrt(Math.random()) * 7.2;
         x = r * 16 * Math.pow(Math.sin(t), 3) * Math.sin(u);
-        y = r * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * Math.sin(u);
+        y = -r * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * Math.sin(u);
         z = r * 8 * Math.cos(u);
       } else if (type === "noel") {
-        if (i < 120) {
-          const r = Math.random() * 1.1, a = Math.random() * Math.PI * 2, b = Math.random() * Math.PI;
-          x = r * Math.sin(b) * Math.cos(a); y = 7.5 + r * Math.cos(b); z = r * Math.sin(b) * Math.sin(a); col.setHex(0xfef08a);
+        if (i < 90) {
+          const r = Math.random() * 16, a = Math.random() * Math.PI * 2, b = Math.random() * Math.PI;
+          x = r * Math.sin(b) * Math.cos(a); y = -125 + r * Math.cos(b); z = r * Math.sin(b) * Math.sin(a); col = "#fef08a";
         } else {
-          const h = Math.random() * 14 - 7, maxR = ((7 - h) / 14) * 6.2, sp = h * 1.6 + (Math.random() - 0.5) * 1.2, rad = maxR * (0.3 + 0.7 * Math.random());
-          x = Math.cos(sp) * rad; y = h; z = Math.sin(sp) * rad; if (Math.random() < 0.15) col.setHex(0xff3366);
+          const h = Math.random() * 220 - 110, maxR = ((h + 110) / 220) * 105, sp = h * 0.12 + (Math.random() - 0.5) * 0.8, rad = maxR * (0.25 + 0.75 * Math.random());
+          x = Math.cos(sp) * rad; y = h; z = Math.sin(sp) * rad; if (Math.random() < 0.18) col = "#ff3366";
         }
       } else if (type === "counter") {
-        const dist = Math.random() * 9.5, angle = dist * 0.75 + (i % 2) * Math.PI;
-        x = Math.cos(angle) * dist; y = (Math.random() - 0.5) * (2.5 - dist * 0.2); z = Math.sin(angle) * dist;
+        const dist = Math.random() * 145, angle = dist * 0.05 + (i % 2) * Math.PI;
+        x = Math.cos(angle) * dist; y = (Math.random() - 0.5) * (35 - dist * 0.18); z = Math.sin(angle) * dist;
       } else if (type === "birthday") {
         const ang = Math.random() * Math.PI * 2;
-        if (i < 1300) { const r = Math.sqrt(Math.random()) * 6; x = Math.cos(ang) * r; z = Math.sin(ang) * r; y = -4 + Math.random() * 3.5; }
-        else if (i < 2250) { const r = Math.sqrt(Math.random()) * 4; x = Math.cos(ang) * r; z = Math.sin(ang) * r; y = -0.5 + Math.random() * 3; }
-        else { x = (Math.random() - 0.5) * 0.5; z = (Math.random() - 0.5) * 0.5; y = 2.5 + Math.random() * 3.2; col.setHex(0xfde047); }
+        if (i < 850) { const r = Math.sqrt(Math.random()) * 95; x = Math.cos(ang) * r; z = Math.sin(ang) * r; y = 30 + Math.random() * 50; }
+        else if (i < 1450) { const r = Math.sqrt(Math.random()) * 62; x = Math.cos(ang) * r; z = Math.sin(ang) * r; y = -20 + Math.random() * 50; }
+        else { x = (Math.random() - 0.5) * 8; z = (Math.random() - 0.5) * 8; y = -75 + Math.random() * 55; col = "#fde047"; }
       } else if (type === "midautumn") {
-        const th = Math.random() * 2 * Math.PI, ph = Math.acos(2 * Math.random() - 1), r = i < 2000 ? 5.2 * Math.cbrt(Math.random()) : 8.5;
+        const th = Math.random() * 2 * Math.PI, ph = Math.acos(2 * Math.random() - 1), r = i < 1250 ? 82 * Math.cbrt(Math.random()) : 135;
         x = r * Math.sin(ph) * Math.cos(th); y = r * Math.sin(ph) * Math.sin(th); z = r * Math.cos(ph);
       }
-      targetPositions[i * 3] = x; targetPositions[i * 3 + 1] = y; targetPositions[i * 3 + 2] = z;
-      colors[i * 3] = col.r; colors[i * 3 + 1] = col.g; colors[i * 3 + 2] = col.b;
+      pts[i].tx = x; pts[i].ty = y; pts[i].tz = z; pts[i].col = col;
     }
-    geo.attributes.color.needsUpdate = true;
   }
-
-  let isDragging = false, prevX = 0, prevY = 0, rotVelX = 0, rotVelY = 0.006;
-  window.addEventListener("pointerdown", e => { isDragging = true; prevX = e.clientX; prevY = e.clientY; });
+  let rotY = 0, rotX = 0, vY = 0.012, vX = 0, dragging = false, lx = 0, ly = 0;
+  window.addEventListener("pointerdown", e => { dragging = true; lx = e.clientX; ly = e.clientY; });
   window.addEventListener("pointermove", e => {
-    if (!isDragging) return;
-    rotVelY = (e.clientX - prevX) * 0.005; rotVelX = (e.clientY - prevY) * 0.005;
-    prevX = e.clientX; prevY = e.clientY;
+    if (!dragging) return;
+    vY = (e.clientX - lx) * 0.006; vX = (e.clientY - ly) * 0.006;
+    lx = e.clientX; ly = e.clientY;
   });
-  window.addEventListener("pointerup", () => { isDragging = false; });
+  window.addEventListener("pointerup", () => { dragging = false; });
 
-  function animate() {
-    requestAnimationFrame(animate);
-    const posArr = geo.attributes.position.array;
-    for (let i = 0; i < PARTICLE_COUNT * 3; i++) posArr[i] += (targetPositions[i] - posArr[i]) * 0.06;
-    geo.attributes.position.needsUpdate = true;
-    mainPoints.rotation.y += rotVelY; mainPoints.rotation.x += rotVelX;
-    if (!isDragging) { rotVelY += (0.006 - rotVelY) * 0.05; rotVelX *= 0.92; }
-    galaxyRing.rotation.y -= 0.004;
-    renderer.render(scene, camera);
+  function render() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "rgba(255,255,255,0.65)";
+    for (let s of stars) {
+      s.y += (currentT === "noel" ? s.sp * 2.5 : -s.sp);
+      if (s.y < 0) s.y = H; if (s.y > H) s.y = 0;
+      ctx.beginPath(); ctx.arc(s.x % W, s.y % H, s.r, 0, Math.PI * 2); ctx.fill();
+    }
+
+    rotY += vY; rotX += vX;
+    if (!dragging) { vY += (0.012 - vY) * 0.05; vX *= 0.92; }
+
+    const cx = W / 2, cy = H * 0.42;
+    const cosY = Math.cos(rotY), sinY = Math.sin(rotY), cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+    const fov = 420;
+
+    ctx.globalCompositeOperation = "lighter";
+    ctx.fillStyle = themeData[currentT].c2;
+    for (let rp of ringPts) {
+      const rx = rp.x * cosY - rp.z * sinY, rz = rp.z * cosY + rp.x * sinY, sc = fov / (fov + rz + 260);
+      if (sc > 0) {
+        ctx.globalAlpha = Math.min(0.85, sc * 0.7);
+        ctx.beginPath(); ctx.arc(cx + rx * sc, cy + rp.y * sc, rp.sz * sc, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    for (let p of pts) {
+      p.x += (p.tx - p.x) * 0.07; p.y += (p.ty - p.y) * 0.07; p.z += (p.tz - p.z) * 0.07;
+      const x1 = p.x * cosY - p.z * sinY, z1 = p.z * cosY + p.x * sinY;
+      const y2 = p.y * cosX - z1 * sinX, z2 = z1 * cosX + p.y * sinX;
+      const sc = fov / (fov + z2 + 260);
+      if (sc > 0) {
+        ctx.fillStyle = p.col; ctx.globalAlpha = Math.min(1, sc * 0.95);
+        ctx.beginPath(); ctx.arc(cx + x1 * sc, cy + y2 * sc, p.sz * sc, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    ctx.globalCompositeOperation = "source-over";
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(render);
   }
 
   function switchTheme(t) {
@@ -263,7 +268,7 @@
     document.getElementById("wishText").innerText = customWish || themeData[t].wish;
     document.getElementById("counterRow").style.display = (t === "counter") ? "flex" : "none";
     document.getElementById("confessRow").style.display = (t === "confess") ? "flex" : "none";
-    updateTargetShape(t);
+    setShape(t);
   }
   function dodge() { const b = document.getElementById("dodgeBtn"); b.style.transform = `translate(${(Math.random()-0.5)*180}px, ${(Math.random()-0.5)*100}px)`; }
   function sayYes() { document.getElementById("wishText").innerText = "Tuyệt vời! Từ nay vũ trụ của anh chính thức mang tên em ❤️💍"; document.getElementById("confessRow").style.display = "none"; }
@@ -291,8 +296,10 @@
     new QRCode(document.getElementById("qrBox"), { text: finalStr, width: 140, height: 140 });
   }
   function copyUrl() { const inp = document.getElementById("outUrl"); inp.select(); navigator.clipboard.writeText(inp.value); alert("Đã sao chép link!"); }
-  window.addEventListener("resize", () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); });
-  switchTheme(currentT); animate();
+
+  switchTheme(currentT);
+  render();
 </script>
 </body>
 </html>
+
