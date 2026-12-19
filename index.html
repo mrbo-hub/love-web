@@ -185,7 +185,8 @@
       </div>
 
       <div id="qrSection">
-        <img id="qrImg" src="" alt="QR Code" />
+    <canvas id="qrCanvas" style="background:#fff; padding:10px; border-radius:12px; margin-bottom:10px;"></canvas>
+    >
         <br />
         <button class="btn-secondary" style="width:auto; padding:8px 18px; background:#ec4899; border:none;" onclick="downloadQR()">⬇️ Tải ảnh QR về máy</button>
       </div>
@@ -311,27 +312,34 @@
   function previewGift() { window.open(document.getElementById("finalLinkInput").value, "_blank"); }
 
   function generateQR() {
-    // Nếu có ảnh trong hash quá dài cho mã QR, tạo mã QR trỏ tới link gọn kèm lời chúc
     const rawUrl = document.getElementById("finalLinkInput").value;
     const qrTarget = rawUrl.length > 900 ? rawUrl.split("#")[0] : rawUrl;
-    const qrApi = "https://qrserver.com" + encodeURIComponent(qrTarget);
-    document.getElementById("qrImg").src = qrApi;
-    document.getElementById("qrSection").style.display = "block";
+    const canvas = document.getElementById("qrCanvas");
+    const ctx = canvas.getContext("2d");
+    const size = 200;
+    canvas.width = size;
+    canvas.height = size;
+
+    // Tạo mã QR trực tiếp bằng API ảnh có hỗ trợ CORS (crossOrigin) để tải về máy không bị chặn
+    const img = new Image();
+    img.crossOrigin = "Anonymous";
+    img.onload = function () {
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, size, size);
+      ctx.drawImage(img, 0, 0, size, size);
+      document.getElementById("qrSection").style.display = "block";
+    };
+    img.src = "https://qrserver.com" + encodeURIComponent(qrTarget);
   }
 
-  async function downloadQR() {
-    const imgUrl = document.getElementById("qrImg").src;
-    try {
-      const res = await fetch(imgUrl);
-      const blob = await res.blob();
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "ma-qr-qua-tang.png";
-      a.click();
-    } catch {
-      window.open(imgUrl, "_blank");
-    }
+  function downloadQR() {
+    const canvas = document.getElementById("qrCanvas");
+    const link = document.createElement("a");
+    link.download = "ma-qr-qua-tang.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
   }
+
   const query = new URLSearchParams(window.location.search);
   const giftMode = query.get("gift");
 
