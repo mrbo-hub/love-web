@@ -3,95 +3,151 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Kultlovegift - Quà Tặng 3D & Thiệp Lật Trang</title>
+  <title>Kultlovegift - Tạo Web Quà Tặng Cá Nhân Hóa</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: #fff5f8; color: #1e1b2e; min-height: 100vh; }
-    .btn { border: 2px solid #1e1b2e; box-shadow: 0 4px 0 #1e1b2e; border-radius: 999px; font-weight: 800; cursor: pointer; padding: 10px 20px; background: #fff; }
-    .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #1e1b2e; }
-    .btn-pink { background: #f472b6; }
-    .nav { max-width: 1100px; margin: 0 auto; padding: 16px; display: flex; justify-content: space-between; align-items: center; }
-    .logo { font-weight: 900; font-size: 1.3rem; display: flex; align-items: center; gap: 8px; }
-    .hero { text-align: center; max-width: 760px; margin: 20px auto 30px; padding: 0 16px; }
-    .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 900; color: #db2777; margin-bottom: 12px; }
-    .hero p { color: #475569; margin-bottom: 20px; line-height: 1.5; }
-    .cats { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; padding: 0 12px; }
-    .cat { border: 2px solid #1e1b2e; box-shadow: 0 3px 0 #1e1b2e; border-radius: 999px; padding: 7px 14px; font-weight: 700; font-size: 0.85rem; background: #fff; cursor: pointer; }
-    .cat.active { background: #f472b6; }
-    .grid { max-width: 1100px; margin: 0 auto; padding: 0 16px 60px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
-    .card { background: #fff; border: 2px solid #1e1b2e; box-shadow: 0 6px 0 #1e1b2e; border-radius: 20px; overflow: hidden; cursor: pointer; }
-    .card-art { height: 150px; background: radial-gradient(circle, #3b072e, #090212); display: flex; align-items: center; justify-content: center; font-size: 3.5rem; border-bottom: 2px solid #1e1b2e; }
-    .card-body { padding: 14px; }
-    .card-body h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 4px; }
-    .card-body p { font-size: 0.83rem; color: #64748b; margin-bottom: 12px; }
-    .card-btn { width: 100%; padding: 9px; border: 2px solid #1e1b2e; border-radius: 12px; background: #fce7f3; font-weight: 800; cursor: pointer; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    body {
+      background-color: #fff5f8;
+      background-image: linear-gradient(to right, rgba(244, 114, 182, 0.14) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(244, 114, 182, 0.14) 1px, transparent 1px);
+      background-size: 36px 36px;
+      color: #1e1b2e;
+      min-height: 100vh;
+    }
+    .b-btn { border: 2px solid #1e1b2e; box-shadow: 0 4px 0 #1e1b2e; border-radius: 999px; font-weight: 800; cursor: pointer; transition: 0.12s; background: #fff; color: #1e1b2e; }
+    .b-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #1e1b2e; }
+    .b-pink { background: linear-gradient(90deg, #f9a8d4, #f472b6); }
 
-    /* MODAL */
-    #modal { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.7); display: none; align-items: center; justify-content: center; padding: 14px; }
-    .m-box { background: #fff; border: 3px solid #1e1b2e; box-shadow: 0 8px 0 #1e1b2e; border-radius: 22px; width: 100%; max-width: 450px; max-height: 90vh; overflow-y: auto; padding: 20px; }
-    .fg { margin-bottom: 10px; }
-    .fg label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px; }
-    .fg input, .fg textarea, .fg select { width: 100%; padding: 9px 11px; border: 2px solid #cbd5e1; border-radius: 10px; font-size: 0.9rem; }
-    .thumbs { display: flex; gap: 6px; margin-top: 6px; }
-    .thumbs img { width: 45px; height: 45px; object-fit: cover; border-radius: 8px; border: 1.5px solid #1e1b2e; }
+    /* NAVBAR */
+    .nav { max-width: 1140px; margin: 0 auto; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.25rem; cursor: pointer; }
+    .logo-box { width: 38px; height: 38px; border-radius: 12px; background: #fbcfe8; border: 2px solid #1e1b2e; box-shadow: 0 3px 0 #1e1b2e; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+    .nav-menu { display: flex; gap: 20px; font-size: 0.9rem; font-weight: 700; color: #334155; }
+    .nav-menu span { cursor: pointer; }
+    .nav-menu span:hover { color: #db2777; }
+    .nav-right { display: flex; align-items: center; gap: 8px; }
+    .lang-box { display: flex; background: #fff; border: 1.5px solid #cbd5e1; padding: 3px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; cursor: pointer; }
+    .lang-box span { padding: 4px 9px; border-radius: 999px; }
+    .lang-active { background: #ec4899; color: #fff; }
+
+    /* HERO */
+    .hero { text-align: center; max-width: 800px; margin: 20px auto 34px; padding: 0 16px; }
+    .badge { display: inline-block; background: #fff; border: 1.5px solid #e2e8f0; padding: 6px 16px; border-radius: 999px; font-size: 0.75rem; font-weight: 800; color: #64748b; margin-bottom: 16px; letter-spacing: 0.6px; }
+    .hero h1 { font-size: clamp(2.1rem, 5vw, 3.5rem); font-weight: 900; line-height: 1.15; background: linear-gradient(135deg, #1e1b2e 15%, #9333ea 65%, #db2777 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 16px; }
+    .hero p { font-size: 1rem; color: #475569; line-height: 1.6; max-width: 620px; margin: 0 auto 24px; }
+    .hero p b { color: #db2777; }
+    .hero-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+    .hero-btns button { padding: 13px 26px; font-size: 0.98rem; }
+    .pills { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .pill { background: #fff; border: 2px solid #1e1b2e; box-shadow: 0 3px 0 #1e1b2e; padding: 6px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+
+    /* KHO MẪU */
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 10px 20px 80px; }
+    .tabs { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 26px; }
+    .tab { border: 2px solid #1e1b2e; box-shadow: 0 3px 0 #1e1b2e; border-radius: 999px; padding: 8px 16px; font-size: 0.84rem; font-weight: 800; background: #fff; cursor: pointer; }
+    .tab.active { background: #f472b6; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 22px; }
+    .card { background: #fff; border: 2px solid #1e1b2e; box-shadow: 0 6px 0 #1e1b2e; border-radius: 22px; overflow: hidden; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 11px 0 #1e1b2e; }
+    .art { height: 165px; position: relative; border-bottom: 2px solid #1e1b2e; background: #0d061a; }
+    .art canvas { width: 100%; height: 100%; display: block; }
+    .tag-l { position: absolute; top: 10px; left: 10px; background: #fff; border: 1.5px solid #1e1b2e; padding: 3px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; }
+    .tag-r { position: absolute; top: 10px; right: 10px; background: #fef08a; border: 1.5px solid #1e1b2e; padding: 3px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; }
+    .c-body { padding: 16px; }
+    .c-body h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 5px; }
+    .c-body p { font-size: 0.84rem; color: #64748b; line-height: 1.45; margin-bottom: 14px; }
+    .c-btn { width: 100%; padding: 10px; border: 2px solid #1e1b2e; border-radius: 12px; background: #fce7f3; font-weight: 800; font-size: 0.85rem; cursor: pointer; }
+    .card:hover .c-btn { background: #f472b6; }
+
+    /* MODAL & SÂN KHẤU 3D */
+    #modal { position: fixed; inset: 0; z-index: 60; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 14px; }
+    .m-box { background: #fff; border: 3px solid #1e1b2e; box-shadow: 0 10px 0 #1e1b2e; border-radius: 24px; width: 100%; max-width: 470px; max-height: 92vh; overflow-y: auto; padding: 22px; }
+    .fg { margin-bottom: 11px; }
+    .fg label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px; color: #334155; }
+    .fg input, .fg textarea, .fg select { width: 100%; padding: 10px 12px; border: 2px solid #cbd5e1; border-radius: 12px; font-size: 0.88rem; background: #f8fafc; }
+    .thumbs { display: flex; gap: 8px; margin-top: 8px; }
+    .thumbs img { width: 48px; height: 48px; object-fit: cover; border-radius: 10px; border: 2px solid #1e1b2e; }
     #resBox { display: none; margin-top: 14px; padding-top: 14px; border-top: 2px dashed #cbd5e1; }
-    #qrBox { display: none; text-align: center; margin-top: 12px; }
+    #qrBox { display: none; text-align: center; margin-top: 12px; background: #fff5f8; padding: 14px; border-radius: 16px; border: 2px solid #1e1b2e; }
 
-    /* SÂN KHẤU 3D + MẬT KHẨU + THIỆP SÁCH */
     #stage { display: none; position: fixed; inset: 0; background: #030008; color: #fff; overflow: hidden; }
     canvas#space { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; }
-    #passBox { position: fixed; inset: 0; z-index: 40; background: linear-gradient(180deg, #fce7f3, #f9a8d4); color: #1e1b2e; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 16px; }
+    #passBox { position: fixed; inset: 0; z-index: 45; background: linear-gradient(180deg, #fce7f3, #f9a8d4); color: #1e1b2e; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 16px; }
     .dots { display: flex; gap: 8px; margin: 14px 0; }
-    .dot { width: 40px; height: 40px; background: #fff; border: 2px solid #ec4899; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
-    .pad { display: grid; grid-template-columns: repeat(3, 64px); gap: 8px; background: rgba(255,255,255,0.8); padding: 14px; border-radius: 20px; }
-    .key { height: 50px; border: none; border-radius: 14px; background: #fff; font-size: 1.2rem; font-weight: 800; cursor: pointer; box-shadow: 0 3px 0 #fbcfe8; }
-    #cover { position: fixed; inset: 0; z-index: 30; background: radial-gradient(circle, #2a0845, #030008); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; }
+    .dot { width: 42px; height: 42px; background: #fff; border: 2px solid #ec4899; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.35rem; }
+    .pad { display: grid; grid-template-columns: repeat(3, 66px); gap: 9px; background: rgba(255,255,255,0.85); padding: 15px; border-radius: 22px; box-shadow: 0 10px 25px rgba(219,39,119,0.2); }
+    .key { height: 52px; border: none; border-radius: 15px; background: #fff; font-size: 1.2rem; font-weight: 800; cursor: pointer; box-shadow: 0 3px 0 #fbcfe8; }
+    #cover { position: fixed; inset: 0; z-index: 35; background: radial-gradient(circle, #2a0845, #030008); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; }
     .hud { position: fixed; bottom: 26px; left: 0; right: 0; z-index: 10; text-align: center; padding: 0 16px; }
-    .hud h2 { font-family: Georgia, serif; font-style: italic; font-size: 2.2rem; color: #fde047; text-shadow: 0 0 20px #ec4899; margin-bottom: 10px; }
-    .tap-btn { background: rgba(255,255,255,0.2); border: 1.5px solid #fff; color: #fff; padding: 10px 22px; border-radius: 999px; font-weight: 700; cursor: pointer; }
-    #book { position: fixed; inset: 0; z-index: 25; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; padding: 16px; }
-    .page { background: linear-gradient(145deg, #fff, #ffe4ee); color: #1e1b2e; border: 3px solid #ec4899; border-radius: 22px; width: 100%; max-width: 380px; min-height: 400px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; text-align: center; cursor: pointer; }
-    .page h3 { font-family: Georgia, serif; font-style: italic; font-size: 1.7rem; color: #be185d; margin: 10px 0; }
+    .hud h2 { font-family: Georgia, serif; font-style: italic; font-size: 2.3rem; color: #fde047; text-shadow: 0 0 20px #ec4899; margin-bottom: 10px; }
+    .tap-btn { background: rgba(255,255,255,0.18); backdrop-filter: blur(8px); border: 1.5px solid #fff; color: #fff; padding: 11px 24px; border-radius: 999px; font-weight: 700; cursor: pointer; }
+    #book { position: fixed; inset: 0; z-index: 25; background: rgba(0,0,0,0.75); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .page { background: linear-gradient(145deg, #fff, #ffe4ee); color: #1e1b2e; border: 3px solid #ec4899; border-radius: 24px; width: 100%; max-width: 390px; min-height: 410px; padding: 26px 22px; display: flex; flex-direction: column; justify-content: space-between; text-align: center; cursor: pointer; transition: transform 0.25s; }
+    .page h3 { font-family: Georgia, serif; font-style: italic; font-size: 1.75rem; color: #be185d; margin: 10px 0; }
     .page-imgs { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
     .page-imgs img { width: 105px; height: 105px; object-fit: cover; border-radius: 12px; border: 3px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
-    .snd { position: fixed; top: 14px; right: 14px; z-index: 28; background: rgba(255,255,255,0.15); color: #fff; border: 1px solid #fff; padding: 7px 14px; border-radius: 999px; cursor: pointer; }
+    .snd { position: fixed; top: 14px; right: 14px; z-index: 28; background: rgba(255,255,255,0.15); color: #fff; border: 1px solid #fff; padding: 7px 14px; border-radius: 999px; cursor: pointer; font-size: 0.8rem; }
   </style>
 </head>
 <body>
 <div id="home">
-  <div class="nav">
-    <div class="logo">💝 Kultlovegift</div>
-    <div style="display:flex; gap:8px;">
-      <button class="btn" id="langBtn" onclick="toggleLang()">VI / EN</button>
-      <button class="btn btn-pink" onclick="openEd(0)">🎁 Tạo quà</button>
+  <header class="nav">
+    <div class="logo" onclick="filterList('all', document.querySelector('.tab'))">
+      <div class="logo-box">💝</div><span>Kultlovegift</span>
     </div>
-  </div>
+    <nav class="nav-menu">
+      <span id="m1" onclick="jumpCat('all')">Sản phẩm</span>
+      <span id="m2" onclick="jumpCat('birthday')">Sinh nhật</span>
+      <span id="m3" onclick="jumpCat('valentine')">Tỏ tình</span>
+      <span id="m4" onclick="jumpCat('noel')">Giáng sinh</span>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-box" onclick="switchLang()">
+        <span id="lVi" class="lang-active">VI</span>
+        <span id="lEn">EN</span>
+      </div>
+      <button class="b-btn" style="padding:8px 16px; font-size:0.84rem;" id="btnQuick" onclick="openEd(0)">Tạo nhanh</button>
+      <button class="b-btn b-pink" style="padding:8px 16px; font-size:0.84rem;" id="btnLib" onclick="jumpCat('all')">Kho mẫu</button>
+    </div>
+  </header>
 
-  <div class="hero">
-    <h1 id="hTitle">Tạo web tỏ tình kể câu chuyện của riêng bạn.</h1>
-    <p id="hSub">Bánh sinh nhật 3D, Trái tim ánh sáng, Vũ trụ lời yêu & Thiệp sách lật từng trang kèm khóa mật mã Cà Rốt.</p>
-    <button class="btn btn-pink" onclick="openEd(0)">✨ Bắt đầu tạo ngay</button>
-  </div>
+  <section class="hero">
+    <div class="badge" id="hBadge">✦ WEBSITE QUÀ TẶNG CÁ NHÂN HÓA</div>
+    <h1 id="hTitle">Tạo web tỏ tình<br/>kể câu chuyện của riêng bạn.</h1>
+    <p id="hSub">Biến ảnh kỷ niệm, lời muốn nói và bài nhạc của bạn thành <b>quà tặng online</b> với Bánh kem 3D, Vũ trụ lời yêu, Giáng sinh hoặc Thiệp sách lật từng trang; sau đó gửi bằng link riêng hay <b>QR trái tim</b>.</p>
+    <div class="hero-btns">
+      <button class="b-btn b-pink" id="btnStart" onclick="openEd(0)">🎁 Bắt đầu tạo quà</button>
+      <button class="b-btn" id="btnCat" onclick="jumpCat('all')">💌 Xem kho mẫu</button>
+    </div>
+    <div class="pills">
+      <div class="pill" id="p1">✅ Đồ họa 3D siêu mịn</div>
+      <div class="pill" id="p2">📖 Thiệp sách lật từng trang</div>
+      <div class="pill" id="p3">🔒 Khóa mật mã Cà Rốt</div>
+      <div class="pill" id="p4">💗 Tạo QR Trái Tim</div>
+    </div>
+  </section>
 
-  <div class="cats">
-    <button class="cat active" onclick="filterList('all', this)">⊞ Tất cả (6)</button>
-    <button class="cat" onclick="filterList('birthday', this)">🎂 Sinh Nhật</button>
-    <button class="cat" onclick="filterList('valentine', this)">💖 Valentine</button>
-    <button class="cat" onclick="filterList('noel', this)">🎄 Giáng Sinh</button>
-    <button class="cat" onclick="filterList('confess', this)">💌 Tỏ Tình</button>
-  </div>
-
-  <div class="grid" id="grid"></div>
+  <main class="wrap" id="catSec">
+    <div class="tabs">
+      <button class="tab active" onclick="filterList('all', this)">⊞ Tất cả (6)</button>
+      <button class="tab" onclick="filterList('birthday', this)">🎂 Sinh Nhật</button>
+      <button class="tab" onclick="filterList('valentine', this)">💖 Valentine</button>
+      <button class="tab" onclick="filterList('noel', this)">🎄 Giáng Sinh</button>
+      <button class="tab" onclick="filterList('confess', this)">💌 Tỏ Tình</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </main>
 </div>
 
+<!-- MODAL TÙY CHỈNH -->
 <div id="modal">
   <div class="m-box">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-      <h3 id="mTitle" style="color:#db2777;">Tùy chỉnh quà</h3>
-      <button class="btn" style="padding:4px 10px;" onclick="closeEd()">✕</button>
+      <h3 id="mTitle" style="color:#db2777; font-size:1.15rem;">Tùy chỉnh quà tặng</h3>
+      <button class="b-btn" style="padding:4px 10px;" onclick="closeEd()">✕</button>
     </div>
     <div class="fg">
-      <label>1. Nhạc nền:</label>
+      <label>1. Chọn nhạc nền:</label>
       <select id="inMusic">
         <option value="birthday">🎂 Happy Birthday</option>
         <option value="romantic">🎹 Piano Lãng Mạn</option>
@@ -99,39 +155,40 @@
         <option value="sweet">💕 Hộp Nhạc Tỏ Tình</option>
       </select>
     </div>
-    <div class="fg"><label>2. Tên người nhận / Tiêu đề:</label><input type="text" id="inName" placeholder="VD: Happy Birthday Công Chúa..." /></div>
-    <div class="fg"><label>3. Lời chúc Trang 1 (hoặc câu bay 3D ngăn cách bằng dấu phẩy):</label><textarea id="inW1" rows="2" placeholder="Nhập lời chúc..."></textarea></div>
-    <div class="fg"><label>4. Lời nhắn Trang 2:</label><textarea id="inW2" rows="2" placeholder="Nhập lời nhắn trang tiếp theo..."></textarea></div>
+    <div class="fg"><label>2. Tên người nhận / Tiêu đề chính:</label><input type="text" id="inName" placeholder="VD: Happy Birthday Công Chúa..." /></div>
+    <div class="fg"><label>3. Lời chúc Trang 1 (hoặc các câu bay 3D cách nhau dấu phẩy):</label><textarea id="inW1" rows="2" placeholder="Nhập lời chúc ngọt ngào..."></textarea></div>
+    <div class="fg"><label>4. Lời nhắn Trang 2 (Trang lật tiếp theo):</label><textarea id="inW2" rows="2" placeholder="Nhập lời nhắn trang tiếp theo..."></textarea></div>
     <div class="fg"><label>5. Chọn ảnh kỷ niệm (tối đa 4 ảnh):</label><input type="file" accept="image/*" multiple onchange="pickImgs(event)" /><div class="thumbs" id="thumbs"></div></div>
     <div class="fg" style="background:#fff5f8; padding:10px; border-radius:12px; border:1.5px dashed #f472b6;">
-      <label>🔒 Mật khẩu 6 số (bỏ trống nếu không khóa):</label>
+      <label>🔒 Khóa mật khẩu 6 số (bỏ trống nếu không khóa):</label>
       <input type="text" id="inPass" maxlength="6" placeholder="VD: 140225" style="margin-bottom:6px;" />
-      <input type="text" id="inHint" placeholder="Gợi ý (VD: Ngày sinh của em - 6 số)" />
+      <input type="text" id="inHint" placeholder="Gợi ý mật khẩu (VD: Ngày sinh của em - 6 số)" />
     </div>
-    <button class="btn btn-pink" style="width:100%;" onclick="buildLink()">Tạo Link Quà Tặng 🔗</button>
+    <button class="b-btn b-pink" style="width:100%; padding:12px;" onclick="buildLink()">Tạo Link Quà Tặng 🔗</button>
 
     <div id="resBox">
       <div style="display:flex; gap:6px; margin-bottom:10px;">
-        <input type="text" id="outUrl" readonly style="flex:1; padding:8px; border:2px solid #16a34a; border-radius:10px; font-size:0.8rem;" />
-        <button class="btn" style="padding:8px 12px; background:#bbf7d0;" onclick="copyUrl()">Copy</button>
+        <input type="text" id="outUrl" readonly style="flex:1; padding:8px; border:2px solid #16a34a; border-radius:10px; font-size:0.8rem; background:#f0fdf4;" />
+        <button class="b-btn" style="padding:8px 14px; background:#bbf7d0;" onclick="copyUrl()">Copy</button>
       </div>
       <div style="display:flex; gap:8px;">
-        <button class="btn" style="flex:1;" onclick="openPrev()">👁️ Xem trước</button>
-        <button class="btn btn-pink" style="flex:1;" onclick="makeQR()">💗 Tạo QR</button>
+        <button class="b-btn" style="flex:1; padding:9px;" onclick="openPrev()">👁️ Xem trước</button>
+        <button class="b-btn b-pink" style="flex:1; padding:9px;" onclick="makeQR()">💗 Tạo QR Trái Tim</button>
       </div>
       <div id="qrBox">
         <canvas id="qrCv" style="border:2px solid #1e1b2e; border-radius:14px; margin-bottom:8px;"></canvas><br/>
-        <button class="btn btn-pink" onclick="saveQR()">⬇️ Tải ảnh QR về máy</button>
+        <button class="b-btn b-pink" style="padding:8px 16px;" onclick="saveQR()">⬇️ Tải ảnh QR về máy</button>
       </div>
     </div>
   </div>
 </div>
 
+<!-- SÂN KHẤU XEM QUÀ 3D -->
 <div id="stage">
   <div id="passBox">
-    <div style="font-size:2.5rem;">🐰🔒</div>
+    <div style="font-size:2.6rem;">🐰🔒</div>
     <h2 id="pTitle" style="color:#db2777; margin:6px 0;">Đảo của Thỏ ngố</h2>
-    <p id="pMsg" style="font-size:0.85rem; color:#475569;">Nhập 6 số bí mật để mở quà...</p>
+    <p id="pMsg" style="font-size:0.85rem; color:#475569; font-weight:600;">Nhập 6 số bí mật để mở quà...</p>
     <div class="dots" id="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
     <div class="pad">
       <button class="key" onclick="kp('1')">1</button><button class="key" onclick="kp('2')">2</button><button class="key" onclick="kp('3')">3</button>
@@ -139,7 +196,7 @@
       <button class="key" onclick="kp('7')">7</button><button class="key" onclick="kp('8')">8</button><button class="key" onclick="kp('9')">9</button>
       <button class="key" onclick="kdel()">⌫</button><button class="key" onclick="kp('0')">0</button><button class="key" style="background:#ec4899;color:#fff;" onclick="kchk()">🥕</button>
     </div>
-    <p id="pHint" style="margin-top:12px; font-size:0.82rem; color:#64748b;"></p>
+    <p id="pHint" style="margin-top:12px; font-size:0.82rem; color:#64748b; font-weight:600;"></p>
   </div>
 
   <div id="cover" onclick="startShow()">
@@ -156,26 +213,60 @@
   </div>
 
   <div id="book" onclick="flipPage()">
-    <div class="page">
+    <div class="page" id="pageBox">
       <div id="pNum" style="font-size:0.75rem; font-weight:800; color:#db2777;">TRANG 1 / 3</div>
       <div>
         <h3 id="pHead"></h3>
         <p id="pBody" style="line-height:1.6; font-size:1rem;"></p>
         <div class="page-imgs" id="pImgs"></div>
       </div>
-      <div id="pFoot" style="font-size:0.82rem; font-weight:700; color:#ec4899;">👆 Chạm để lật trang tiếp →</div>
+      <div id="pFoot" style="font-size:0.82rem; font-weight:700; color:#ec4899;">👆 Chạm vào thiệp để lật trang tiếp →</div>
     </div>
   </div>
 </div>
 <script>
   const items = [
-    { id: "b1", cat: "birthday", icon: "🎂", name: "Bánh Sinh Nhật 3D & Thiệp Lật", desc: "Bánh kem 2 tầng phát sáng lung linh + Thiệp sách lật từng trang.", shape: "cake", c1: "#ff4d94", c2: "#fde047", music: "birthday", w1: "Chúc mừng sinh nhật! Chúc tuổi mới luôn rạng rỡ, xinh đẹp và ngập tràn niềm vui!", w2: "Mọi điều ước hôm nay của bạn chắc chắn sẽ thành hiện thực. Luôn hạnh phúc nhé! 🎂✨" },
-    { id: "v0", cat: "valentine", icon: "✨", name: "Vũ Trụ Lời Yêu 3D", desc: "Không gian chữ yêu thương phát sáng & trái tim bay lơ lửng.", shape: "textSpace", c1: "#38bdf8", c2: "#ff2a55", music: "romantic", w1: "Em là tất cả của anh ❤️, Cảm ơn em đã đến bên anh 💌, Trái tim anh thuộc về em 💖, Em xinh nhất quả đất 🌸, Yêu em nhiều lắm 💕", w2: "Cảm ơn em đã xuất hiện và làm cuộc đời anh trở nên rực rỡ nhất!" },
-    { id: "v1", cat: "valentine", icon: "💖", name: "Trái Tim Ánh Sáng 3D", desc: "Trái tim dải lụa ánh sáng siêu mịn đập theo nhịp tim thật.", shape: "heart", c1: "#ff1e7a", c2: "#ffb3d1", music: "romantic", w1: "Giữa hàng tỷ vì sao trong vũ trụ này, gặp được em là điều kỳ diệu nhất.", w2: "Trái tim này mãi thuộc về em, hôm nay và mãi mãi về sau ❤️" },
-    { id: "n1", cat: "noel", icon: "🎄", name: "Cây Thông Noel 3D", desc: "Cây thông xoắn ốc vàng kim & ngôi sao rực sáng.", shape: "tree", c1: "#10b981", c2: "#fde047", music: "jingle", w1: "Giáng sinh an lành nhé! Món quà tuyệt vời nhất mùa đông này là có bạn.", w2: "Chúc bạn một mùa lễ hội ấm áp, bình an và ngập tràn tiếng cười! 🎄❄️" },
-    { id: "c1", cat: "confess", icon: "💌", name: "Thiệp Tỏ Tình Lật Trang", desc: "Trái tim pha lê kèm cuốn thiệp tỏ tình lật từng trang ngọt ngào.", shape: "heart", c1: "#ec4899", c2: "#fde047", music: "sweet", w1: "Anh thích em từ lâu rồi, hôm nay lấy hết can đảm để mở trang thư này gửi đến em...", w2: "Làm người yêu anh nhé? Cho phép anh được đồng hành cùng em suốt chặng đường tới! 💍" },
-    { id: "v2", cat: "valentine", icon: "🪐", name: "Hành Tinh Kỷ Niệm 3D", desc: "Quả cầu ánh sáng xoay tròn lưu giữ những khoảnh khắc đẹp.", shape: "planet", c1: "#a855f7", c2: "#38bdf8", music: "romantic", w1: "Từng giây từng phút bên nhau đều là những ký ức lấp lánh nhất.", w2: "Cảm ơn vì đã luôn nắm tay anh đi qua mọi vui buồn! 💖" }
+    { id: "b1", cat: "birthday", tag: "Sinh Nhật", name: "Bánh Sinh Nhật 3D & Thiệp Lật", desc: "Bánh kem 2 tầng phát sáng lung linh + Thiệp sách lật từng trang.", shape: "cake", c1: "#ff4d94", c2: "#fde047", music: "birthday", w1: "Chúc mừng sinh nhật! Chúc tuổi mới luôn rạng rỡ, xinh đẹp và ngập tràn niềm vui!", w2: "Mọi điều ước hôm nay của bạn chắc chắn sẽ thành hiện thực. Luôn hạnh phúc nhé! 🎂✨" },
+    { id: "v0", cat: "valentine", tag: "Hot 3D", name: "Vũ Trụ Lời Yêu 3D", desc: "Không gian chữ yêu thương phát sáng & trái tim bay lơ lửng.", shape: "textSpace", c1: "#38bdf8", c2: "#ff2a55", music: "romantic", w1: "Em là tất cả của anh ❤️, Cảm ơn em đã đến bên anh 💌, Trái tim anh thuộc về em 💖, Em xinh nhất quả đất 🌸, Yêu em nhiều lắm 💕", w2: "Cảm ơn em đã xuất hiện và làm cuộc đời anh trở nên rực rỡ nhất!" },
+    { id: "v1", cat: "valentine", tag: "Valentine", name: "Trái Tim Ánh Sáng 3D", desc: "Trái tim dải lụa ánh sáng siêu mịn đập theo nhịp tim thật.", shape: "heart", c1: "#ff1e7a", c2: "#ffb3d1", music: "romantic", w1: "Giữa hàng tỷ vì sao trong vũ trụ này, gặp được em là điều kỳ diệu nhất.", w2: "Trái tim này mãi thuộc về em, hôm nay và mãi mãi về sau ❤️" },
+    { id: "n1", cat: "noel", tag: "Giáng Sinh", name: "Cây Thông Noel 3D", desc: "Cây thông xoắn ốc vàng kim & ngôi sao rực sáng.", shape: "tree", c1: "#10b981", c2: "#fde047", music: "jingle", w1: "Giáng sinh an lành nhé! Món quà tuyệt vời nhất mùa đông này là có bạn.", w2: "Chúc bạn một mùa lễ hội ấm áp, bình an và ngập tràn tiếng cười! 🎄❄️" },
+    { id: "c1", cat: "confess", tag: "Tỏ Tình", name: "Thiệp Tỏ Tình Lật Trang", desc: "Trái tim pha lê kèm cuốn thiệp tỏ tình lật từng trang ngọt ngào.", shape: "heart", c1: "#ec4899", c2: "#fde047", music: "sweet", w1: "Anh thích em từ lâu rồi, hôm nay lấy hết can đảm để mở trang thư này gửi đến em...", w2: "Làm người yêu anh nhé? Cho phép anh được đồng hành cùng em suốt chặng đường tới! 💍" },
+    { id: "v2", cat: "valentine", tag: "Kỷ Niệm", name: "Hành Tinh Kỷ Niệm 3D", desc: "Quả cầu ánh sáng xoay tròn lưu giữ những khoảnh khắc đẹp.", shape: "planet", c1: "#a855f7", c2: "#38bdf8", music: "romantic", w1: "Từng giây từng phút bên nhau đều là những ký ức lấp lánh nhất.", w2: "Cảm ơn vì đã luôn nắm tay anh đi qua mọi vui buồn! 💖" }
   ];
+
+  function paintCardArt(cv, it) {
+    const ctx = cv.getContext("2d"), w = cv.width = 300, h = cv.height = 165;
+    const gr = ctx.createRadialGradient(w/2, h/2, 10, w/2, h/2, 160);
+    gr.addColorStop(0, "#380b36"); gr.addColorStop(1, "#090214");
+    ctx.fillStyle = gr; ctx.fillRect(0, 0, w, h);
+    ctx.shadowBlur = 10; ctx.shadowColor = it.c1; ctx.fillStyle = it.c1;
+    if (it.shape === "textSpace") {
+      ctx.font = "bold 12px sans-serif"; ctx.fillStyle = "#bae6fd";
+      ctx.fillText("Em là tất cả của anh ❤️", 32, 52);
+      ctx.fillText("Cảm ơn em đã đến bên anh", 115, 92);
+      ctx.fillText("Trái tim anh thuộc về em", 28, 132);
+      return;
+    }
+    for (let i = 0; i < 160; i++) {
+      const a = (i / 160) * Math.PI * 2;
+      let px = w/2, py = h/2;
+      if (it.shape === "heart") {
+        const r = 2.6;
+        px = w/2 + r * 16 * Math.pow(Math.sin(a), 3) * 0.7;
+        py = h/2 - r * (13*Math.cos(a) - 5*Math.cos(2*a) - 2*Math.cos(3*a)) * 0.7;
+      } else if (it.shape === "tree") {
+        const yOff = (i / 160) * 110 - 52, rad = ((yOff + 52) / 110) * 48;
+        px = w/2 + Math.cos(i * 0.35) * rad; py = h/2 + yOff;
+      } else if (it.shape === "cake") {
+        const lyr = i < 100 ? 1 : 0, rad = lyr ? 48 : 32, yb = lyr ? 24 : -14;
+        px = w/2 + Math.cos(a) * rad; py = h/2 + yb + Math.sin(a) * 13;
+      } else {
+        const rad = 25 + (i % 4) * 10;
+        px = w/2 + Math.cos(a) * rad * 1.4; py = h/2 + Math.sin(a) * rad * 0.8;
+      }
+      ctx.beginPath(); ctx.arc(px, py, 2, 0, Math.PI * 2); ctx.fill();
+    }
+  }
 
   let curItem = items[0], imgs = [], lang = "vi";
 
@@ -188,28 +279,37 @@
       const d = document.createElement("div");
       d.className = "card";
       d.onclick = () => openEd(idx);
-      d.innerHTML = '<div class="card-art">' + it.icon + '</div><div class="card-body"><h3>' + it.name + '</h3><p>' + it.desc + '</p><button class="card-btn">Tạo quà mẫu này →</button></div>';
+      d.innerHTML = '<div class="art"><span class="tag-l">' + it.tag + '</span><span class="tag-r">Miễn phí</span><canvas></canvas></div>' +
+                    '<div class="c-body"><h3>' + it.name + '</h3><p>' + it.desc + '</p><button class="c-btn">Tạo quà mẫu này →</button></div>';
       g.appendChild(d);
+      paintCardArt(d.querySelector("canvas"), it);
     });
   }
   renderGrid("all");
 
   function filterList(cat, btn) {
-    document.querySelectorAll(".cat").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
+    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
     renderGrid(cat);
   }
+  function jumpCat(cat) {
+    filterList(cat, document.querySelector(".tab"));
+    document.getElementById("catSec").scrollIntoView({ behavior: "smooth" });
+  }
 
-  function toggleLang() {
+  function switchLang() {
     lang = lang === "vi" ? "en" : "vi";
-    document.getElementById("hTitle").innerText = lang === "en" ? "Create a love website to tell your own story." : "Tạo web tỏ tình kể câu chuyện của riêng bạn.";
-    document.getElementById("hSub").innerText = lang === "en" ? "3D Birthday Cake, Glowing Heart, Love Text Space & Flipbook Card." : "Bánh sinh nhật 3D, Trái tim ánh sáng, Vũ trụ lời yêu & Thiệp sách lật từng trang kèm khóa mật mã Cà Rốt.";
+    document.getElementById("lVi").className = lang === "vi" ? "lang-active" : "";
+    document.getElementById("lEn").className = lang === "en" ? "lang-active" : "";
+    document.getElementById("hTitle").innerHTML = lang === "en" ? "Create a love website<br/>to tell your own story." : "Tạo web tỏ tình<br/>kể câu chuyện của riêng bạn.";
+    document.getElementById("btnStart").innerText = lang === "en" ? "🎁 Start Creating" : "🎁 Bắt đầu tạo quà";
+    document.getElementById("btnCat").innerText = lang === "en" ? "💌 Browse Templates" : "💌 Xem kho mẫu";
   }
 
   function openEd(idx) {
     curItem = items[idx]; imgs = [];
     document.getElementById("thumbs").innerHTML = "";
-    document.getElementById("mTitle").innerText = curItem.icon + " " + curItem.name;
+    document.getElementById("mTitle").innerText = curItem.name;
     document.getElementById("inMusic").value = curItem.music;
     document.getElementById("inW1").placeholder = curItem.w1;
     document.getElementById("inW2").placeholder = curItem.w2;
@@ -264,29 +364,41 @@
     const raw = document.getElementById("outUrl").value;
     const text = raw.length > 800 ? raw.split("#")[0] : raw;
     const cv = document.getElementById("qrCv"), ctx = cv.getContext("2d");
-    cv.width = 220; cv.height = 220;
+    cv.width = 230; cv.height = 230;
     document.getElementById("qrBox").style.display = "block";
     const im = new Image(); im.crossOrigin = "anonymous";
-    im.onload = () => { ctx.fillStyle = "#fff"; ctx.fillRect(0,0,220,220); ctx.drawImage(im, 10, 10, 200, 200); };
-    im.src = "https://" + "quickchart.io" + "/qr?size=200&dark=db2777&text=" + encodeURIComponent(text);
+    im.onload = () => {
+      ctx.fillStyle = "#fff5f8"; ctx.fillRect(0, 0, 230, 230);
+      ctx.save(); ctx.translate(115, 112); ctx.scale(6.4, 6.4); ctx.beginPath();
+      for (let t = 0; t <= Math.PI * 2; t += 0.05) {
+        const x = 16 * Math.pow(Math.sin(t), 3), y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+        t === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.closePath(); ctx.fillStyle = "#fff"; ctx.fill(); ctx.lineWidth = 0.5; ctx.strokeStyle = "#ec4899"; ctx.stroke(); ctx.restore();
+      ctx.drawImage(im, 58, 54, 114, 114);
+    };
+    im.src = "https://" + "quickchart.io" + "/qr?size=160&margin=1&dark=db2777&text=" + encodeURIComponent(text);
   }
   function saveQR() { const a = document.createElement("a"); a.download = "kultlovegift-qr.png"; a.href = document.getElementById("qrCv").toDataURL("image/png"); a.click(); }
   const qp = new URLSearchParams(window.location.search);
   const gid = qp.get("id");
   let actx = null, tmr = null, step = 0, muted = false;
+
   const tracks = {
     birthday:,
     romantic:,
     jingle:,
     sweet:    [587, 740, 880, 740, 659, 784, 987, 784]
   };
+
   function playSnd() {
     if (muted) return;
     if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
     const tr = tracks[qp.get("m") || "birthday"] || tracks.birthday;
     const o = actx.createOscillator(), g = actx.createGain();
     o.frequency.value = tr[step++ % tr.length];
-    g.gain.setValueAtTime(0.07, actx.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + 1);
+    g.gain.setValueAtTime(0.07, actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + 1);
     o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + 1);
   }
   function startShow() { document.getElementById("cover").style.display = "none"; if (!tmr) tmr = setInterval(playSnd, 520); }
@@ -328,7 +440,13 @@
       { h: "📸 Kỷ Niệm Đẹp", b: loaded.length ? "Những khoảnh khắc đáng nhớ:" : "Chúc bạn luôn hạnh phúc và tỏa sáng! ❤️", img: true }
     ];
     window.openBook = () => { pg = 0; showPg(); document.getElementById("book").style.display = "flex"; };
-    window.flipPage = () => { pg++; if (pg >= bookPages.length) document.getElementById("book").style.display = "none"; else showPg(); };
+    window.flipPage = () => {
+      pg++;
+      if (pg >= bookPages.length) { document.getElementById("book").style.display = "none"; return; }
+      const box = document.getElementById("pageBox");
+      box.style.transform = "rotateY(90deg)";
+      setTimeout(() => { showPg(); box.style.transform = "rotateY(0deg)"; }, 180);
+    };
     function showPg() {
       const p = bookPages[pg];
       document.getElementById("pNum").innerText = "TRANG " + (pg + 1) + " / 3";
@@ -345,9 +463,9 @@
 
     function makeGlow(col) {
       const c = document.createElement("canvas"); c.width = 24; c.height = 24;
-      const g = c.getContext("2d"), gr = g.createRadialGradient(12,12,0,12,12,12);
+      const g = c.getContext("2d"), gr = g.createRadialGradient(12, 12, 0, 12, 12, 12);
       gr.addColorStop(0, "#fff"); gr.addColorStop(0.35, col); gr.addColorStop(1, "rgba(0,0,0,0)");
-      g.fillStyle = gr; g.fillRect(0,0,24,24); return c;
+      g.fillStyle = gr; g.fillRect(0, 0, 24, 24); return c;
     }
     const s1 = makeGlow(it.c1), s2 = makeGlow(it.c2);
 
@@ -355,7 +473,7 @@
       const arr = w1.split(/[,|\n]+/).map(s => s.trim()).filter(Boolean);
       const list = Array.from({length: 32}, (_, i) => ({ t: arr[i % arr.length], x: (Math.random()-0.5)*800, y: (Math.random()-0.5)*550, z: Math.random()*700-150 }));
       function loopT() {
-        ctx.fillStyle = "#030008"; ctx.fillRect(0,0,W,H);
+        ctx.fillStyle = "#030008"; ctx.fillRect(0, 0, W, H);
         list.forEach(o => {
           o.z -= 1.6; if (o.z < -220) o.z = 650;
           const sc = 360 / (360 + o.z + 220);
@@ -387,7 +505,7 @@
       }
       let ry = 0, bt = 0;
       function loop3() {
-        ctx.fillStyle = "rgba(3,0,8,0.35)"; ctx.fillRect(0,0,W,H);
+        ctx.fillStyle = "rgba(3,0,8,0.35)"; ctx.fillRect(0, 0, W, H);
         ry += 0.012; bt += 0.07;
         const pl = it.shape === "heart" ? (1 + 0.06 * Math.pow(Math.sin(bt), 4)) : 1;
         const cy = Math.cos(ry), sy = Math.sin(ry);
