@@ -3,72 +3,61 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>HeartGift - Tạo Web Quà Tặng Cá Nhân Hóa</title>
+  <title>Kultlovegift - Kể Câu Chuyện Của Riêng Bạn</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
     body {
-      background-color: #fff5f8;
-      background-image: linear-gradient(to right, rgba(244, 114, 182, 0.14) 1px, transparent 1px),
-                        linear-gradient(to bottom, rgba(244, 114, 182, 0.14) 1px, transparent 1px);
-      background-size: 36px 36px;
-      color: #1e1b2e;
-      min-height: 100vh;
+      background-color: #fff6f9;
+      background-image: linear-gradient(to right, rgba(236, 72, 153, 0.1) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(236, 72, 153, 0.1) 1px, transparent 1px);
+      background-size: 38px 38px;
+      color: #1e1b2e; min-height: 100vh;
     }
-    .brutal-btn {
-      border: 2px solid #1e1b2e; box-shadow: 0 4px 0 #1e1b2e; border-radius: 999px;
-      font-weight: 700; cursor: pointer; transition: transform 0.12s, box-shadow 0.12s;
-    }
+    .brutal-btn { border: 2px solid #1e1b2e; box-shadow: 0 4px 0 #1e1b2e; border-radius: 999px; font-weight: 800; cursor: pointer; transition: 0.12s; }
     .brutal-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #1e1b2e; }
-    .navbar {
-      max-width: 1140px; margin: 0 auto; padding: 16px 20px;
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-    }
-    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.25rem; color: #1e1b2e; cursor: pointer; }
-    .logo-icon {
-      width: 38px; height: 38px; border-radius: 12px; background: #fbcfe8;
-      border: 2px solid #1e1b2e; box-shadow: 0 3px 0 #1e1b2e;
-      display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
-    }
-    .nav-links { display: flex; gap: 22px; font-size: 0.92rem; font-weight: 600; color: #334155; }
+    .navbar { max-width: 1160px; margin: 0 auto; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.3rem; color: #1e1b2e; cursor: pointer; }
+    .logo-icon { width: 40px; height: 40px; border-radius: 13px; background: linear-gradient(135deg, #fbcfe8, #f472b6); border: 2px solid #1e1b2e; box-shadow: 0 3px 0 #1e1b2e; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; }
+    .nav-links { display: flex; gap: 24px; font-size: 0.92rem; font-weight: 700; color: #334155; }
     .nav-links span { cursor: pointer; }
     .nav-links span:hover { color: #db2777; }
     .nav-actions { display: flex; align-items: center; gap: 10px; }
-    .lang-pill { display: flex; align-items: center; gap: 6px; background: #fff; border: 1.5px solid #cbd5e1; padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
-    .lang-vi { background: #ec4899; color: #fff; padding: 3px 7px; border-radius: 999px; }
+    .lang-pill { display: flex; align-items: center; gap: 6px; background: #fff; border: 1.5px solid #cbd5e1; padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; }
+    .lang-vi { background: #ec4899; color: #fff; padding: 3px 8px; border-radius: 999px; }
     .btn-login { background: #fff; padding: 8px 18px; font-size: 0.85rem; }
     .btn-signup { background: #f9a8d4; padding: 8px 18px; font-size: 0.85rem; }
-    .hero { text-align: center; max-width: 820px; margin: 24px auto 36px; padding: 0 18px; }
-    .top-badge { display: inline-block; background: #fff; border: 1.5px solid #e2e8f0; padding: 6px 16px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.8px; color: #64748b; margin-bottom: 18px; }
-    .hero h1 {
-      font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 900; line-height: 1.15;
-      background: linear-gradient(135deg, #1e1b2e 15%, #9333ea 65%, #db2777 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 18px;
-    }
-    .hero p { font-size: 1.02rem; color: #475569; line-height: 1.6; max-width: 640px; margin: 0 auto 28px; }
+    .hero { text-align: center; max-width: 820px; margin: 20px auto 36px; padding: 0 18px; }
+    .top-badge { display: inline-block; background: #fff; border: 1.5px solid #e2e8f0; padding: 6px 16px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.8px; color: #64748b; margin-bottom: 16px; }
+    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 900; line-height: 1.15; background: linear-gradient(135deg, #1e1b2e 15%, #9333ea 65%, #db2777 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 16px; }
+    .hero p { font-size: 1.02rem; color: #475569; line-height: 1.6; max-width: 640px; margin: 0 auto 26px; }
     .hero p b { color: #db2777; }
-    .hero-cta { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 26px; }
+    .hero-cta { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 24px; }
     .btn-start { background: linear-gradient(90deg, #f472b6, #ec4899); color: #1e1b2e; padding: 14px 28px; font-size: 1rem; }
     .btn-catalog { background: #fff; color: #1e1b2e; padding: 14px 28px; font-size: 1rem; }
     .feature-pills { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
-    .f-pill { background: #fff; border: 2px solid #1e1b2e; box-shadow: 0 3px 0 #1e1b2e; padding: 7px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; display: flex; align-items: center; gap: 6px; }
-    .catalog-section { max-width: 1120px; margin: 0 auto; padding: 24px 20px 80px; }
-    .cat-bar { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 26px; }
-    .cat-pill { background: #fff; border: 2px solid #1e1b2e; box-shadow: 0 3px 0 #1e1b2e; padding: 8px 16px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+    .f-pill { background: #fff; border: 2px solid #1e1b2e; box-shadow: 0 3px 0 #1e1b2e; padding: 7px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; }
+
+    .catalog-section { max-width: 1140px; margin: 0 auto; padding: 20px 20px 80px; }
+    .cat-bar { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+    .cat-pill { background: #fff; border: 2px solid #1e1b2e; box-shadow: 0 3px 0 #1e1b2e; padding: 8px 16px; border-radius: 999px; font-size: 0.85rem; font-weight: 800; cursor: pointer; }
     .cat-pill.active { background: #f472b6; color: #1e1b2e; }
-    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
-    .gift-card { background: #fff; border: 2px solid #1e1b2e; box-shadow: 0 6px 0 #1e1b2e; border-radius: 22px; overflow: hidden; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
-    .gift-card:hover { transform: translateY(-4px); box-shadow: 0 10px 0 #1e1b2e; }
-    .card-cover { height: 145px; display: flex; align-items: center; justify-content: center; font-size: 3.6rem; position: relative; border-bottom: 2px solid #1e1b2e; }
-    .card-badge { position: absolute; top: 10px; left: 10px; background: #fff; border: 1.5px solid #1e1b2e; padding: 3px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; }
+
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 22px; }
+    .gift-card { background: #fff; border: 2px solid #1e1b2e; box-shadow: 0 6px 0 #1e1b2e; border-radius: 24px; overflow: hidden; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
+    .gift-card:hover { transform: translateY(-5px); box-shadow: 0 11px 0 #1e1b2e; }
+    .art-box { height: 175px; position: relative; border-bottom: 2px solid #1e1b2e; overflow: hidden; }
+    .art-box canvas { width: 100%; height: 100%; display: block; }
+    .card-badge { position: absolute; top: 10px; right: 10px; background: #fff; border: 1.5px solid #1e1b2e; padding: 3px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; z-index: 2; }
+    .card-tag { position: absolute; top: 10px; left: 10px; background: rgba(255,255,255,0.9); border: 1.5px solid #1e1b2e; padding: 3px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; z-index: 2; }
     .card-info { padding: 16px; }
-    .card-info h3 { font-size: 1.08rem; font-weight: 800; margin-bottom: 6px; color: #1e1b2e; }
-    .card-info p { font-size: 0.85rem; color: #64748b; line-height: 1.45; margin-bottom: 14px; }
+    .card-info h3 { font-size: 1.08rem; font-weight: 800; margin-bottom: 5px; color: #1e1b2e; }
+    .card-info p { font-size: 0.84rem; color: #64748b; line-height: 1.45; margin-bottom: 14px; }
     .card-btn { width: 100%; padding: 10px; background: #fce7f3; border: 2px solid #1e1b2e; border-radius: 12px; font-weight: 800; font-size: 0.86rem; cursor: pointer; }
     .gift-card:hover .card-btn { background: #f472b6; }
     #editorModal { position: fixed; inset: 0; z-index: 60; background: rgba(30, 27, 46, 0.75); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 14px; }
     .editor-box { background: #fff; border: 3px solid #1e1b2e; box-shadow: 0 10px 0 #1e1b2e; border-radius: 26px; width: 100%; max-width: 480px; max-height: 92vh; overflow-y: auto; padding: 22px; }
     .ed-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid #f1f5f9; }
-    .ed-head h2 { font-size: 1.2rem; font-weight: 800; color: #db2777; }
+    .ed-head h2 { font-size: 1.18rem; font-weight: 800; color: #db2777; }
     .btn-close { width: 32px; height: 32px; border-radius: 50%; background: #fce7f3; border: 2px solid #1e1b2e; font-weight: 800; cursor: pointer; }
     .fg { margin-bottom: 12px; }
     .fg label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 4px; color: #334155; }
@@ -81,12 +70,31 @@
     .link-group { display: flex; gap: 6px; margin: 8px 0 12px; }
     .link-group input { flex: 1; padding: 9px; border-radius: 10px; border: 2px solid #16a34a; background: #f0fdf4; color: #15803d; font-size: 0.8rem; font-weight: 600; }
     .btn-act { flex: 1; padding: 10px; border-radius: 12px; border: 2px solid #1e1b2e; box-shadow: 0 3px 0 #1e1b2e; background: #fff; font-weight: 700; font-size: 0.84rem; cursor: pointer; }
-    #qrBoxWrap { display: none; text-align: center; margin-top: 14px; background: #fff5f8; padding: 14px; border-radius: 16px; border: 2px solid #1e1b2e; }
-    #qrCanvas { background: #fff; padding: 8px; border-radius: 10px; border: 1.5px solid #1e1b2e; margin-bottom: 8px; }
+    #qrBoxWrap { display: none; text-align: center; margin-top: 14px; background: #fff5f8; padding: 16px; border-radius: 18px; border: 2px solid #1e1b2e; }
+    #qrCanvas { background: #fff; border-radius: 14px; margin-bottom: 10px; max-width: 220px; }
+
+    /* MÀN HÌNH MẬT KHẨU ĐẢO CỦA THỎ NGỐ */
+    #passScreen { position: fixed; inset: 0; z-index: 45; background: linear-gradient(180deg, #fce7f3 0%, #fbcfe8 50%, #f9a8d4 100%); display: none; flex-direction: column; align-items: center; justify-content: center; color: #1e1b2e; text-align: center; padding: 20px; overflow: hidden; }
+    .cloud { position: absolute; background: rgba(255,255,255,0.85); border-radius: 999px; filter: blur(2px); box-shadow: 0 10px 25px rgba(255,255,255,0.6); }
+    .c1 { width: 140px; height: 48px; top: 12%; left: 10%; }
+    .c2 { width: 190px; height: 64px; top: 22%; left: 16%; }
+    .c3 { width: 150px; height: 50px; bottom: 18%; right: 12%; }
+    .pass-header { font-size: 2.6rem; margin-bottom: 6px; position: relative; z-index: 2; }
+    .pass-title { font-size: 1.75rem; font-weight: 900; color: #db2777; margin-bottom: 4px; position: relative; z-index: 2; }
+    .pass-sub { font-size: 0.88rem; color: #475569; margin-bottom: 16px; font-weight: 600; position: relative; z-index: 2; }
+    .carrot-dots { display: flex; gap: 8px; margin-bottom: 18px; position: relative; z-index: 2; }
+    .c-slot { width: 42px; height: 42px; background: rgba(255,255,255,0.9); border-radius: 12px; border: 2px solid #f472b6; box-shadow: 0 4px 10px rgba(219,39,119,0.15); display: flex; align-items: center; justify-content: center; font-size: 1.35rem; }
+    .numpad { display: grid; grid-template-columns: repeat(3, 68px); gap: 10px; background: rgba(255,255,255,0.75); padding: 16px; border-radius: 26px; box-shadow: 0 12px 30px rgba(219,39,119,0.2); position: relative; z-index: 2; }
+    .num-key { height: 54px; border-radius: 16px; border: none; background: #ffffff; font-size: 1.25rem; font-weight: 800; color: #1e1b2e; cursor: pointer; box-shadow: 0 4px 0 #fbcfe8; transition: 0.1s; }
+    .num-key:active { transform: translateY(3px); box-shadow: 0 1px 0 #fbcfe8; }
+    .key-ok { background: #ec4899; color: #fff; box-shadow: 0 4px 0 #9d174d; }
+    .pass-hint { margin-top: 14px; font-size: 0.82rem; color: #64748b; font-weight: 600; position: relative; z-index: 2; }
+    @keyframes shakeBox { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
+
     #giftView { display: none; position: fixed; inset: 0; background: #030008; overflow: hidden; color: #fff; }
     canvas#space { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; }
     #introCover { position: fixed; inset: 0; z-index: 30; background: radial-gradient(circle, #22093d 0%, #030008 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: 0.7s; }
-    .gift-hud { position: fixed; bottom: 26px; left: 0; right: 0; z-index: 10; text-align: center; padding: 0 18px; pointer-events: none; }
+    .gift-hud { position: fixed; bottom: 24px; left: 0; right: 0; z-index: 10; text-align: center; padding: 0 18px; pointer-events: none; }
     .gift-title { font-family: Georgia, serif; font-style: italic; font-size: 2.3rem; color: #fde047; text-shadow: 0 0 20px rgba(253, 224, 71, 0.85), 0 0 35px #ec4899; margin-bottom: 6px; }
     .gift-msg { font-size: 1rem; color: #fff; max-width: 520px; margin: 0 auto; line-height: 1.55; text-shadow: 0 2px 12px #000; }
     .timer-grid { display: none; justify-content: center; gap: 10px; margin-top: 12px; }
@@ -102,7 +110,7 @@
 <body>
 <div id="landingView">
   <header class="navbar">
-    <div class="logo" onclick="scrollToCatalog('all')"><div class="logo-icon">💝</div><span>HeartGift</span></div>
+    <div class="logo" onclick="scrollToCatalog('all')"><div class="logo-icon">💝</div><span>Kultlovegift</span></div>
     <nav class="nav-links">
       <span onclick="scrollToCatalog('all')">Sản phẩm</span>
       <span onclick="scrollToCatalog('valentine')">Ý tưởng quà tặng</span>
@@ -126,31 +134,29 @@
     </div>
     <div class="feature-pills">
       <div class="f-pill">✅ Có mẫu miễn phí</div>
-      <div class="f-pill">⚡ Xem trước trực tiếp</div>
+      <div class="f-pill">🔒 Khóa mật mã kỷ niệm</div>
       <div class="f-pill">🩷 Không cần lập trình</div>
-      <div class="f-pill">🎁 30 mẫu đang có</div>
+      <div class="f-pill">🎁 18 mẫu nghệ thuật</div>
     </div>
   </section>
 
   <section class="catalog-section" id="catalogBox">
     <div class="cat-bar">
-      <button class="cat-pill active" onclick="filterCat('all', this)">⊞ Tất cả (30)</button>
-      <button class="cat-pill" onclick="filterCat('valentine', this)">💖 Valentine (5)</button>
-      <button class="cat-pill" onclick="filterCat('noel', this)">🎄 Giáng Sinh (5)</button>
-      <button class="cat-pill" onclick="filterCat('confess', this)">💌 Tỏ Tình (5)</button>
-      <button class="cat-pill" onclick="filterCat('counter', this)">⏳ Đếm Ngày Yêu (5)</button>
-      <button class="cat-pill" onclick="filterCat('birthday', this)">🎂 Sinh Nhật (5)</button>
-      <button class="cat-pill" onclick="filterCat('midautumn', this)">🏮 Trung Thu (5)</button>
+      <button class="cat-pill active" onclick="filterCat('all', this)">⊞ Tất cả (18)</button>
+      <button class="cat-pill" onclick="filterCat('valentine', this)">💖 Valentine (3)</button>
+      <button class="cat-pill" onclick="filterCat('noel', this)">🎄 Giáng Sinh (3)</button>
+      <button class="cat-pill" onclick="filterCat('confess', this)">💌 Tỏ Tình (3)</button>
+      <button class="cat-pill" onclick="filterCat('counter', this)">⏳ Đếm Ngày Yêu (3)</button>
+      <button class="cat-pill" onclick="filterCat('birthday', this)">🎂 Sinh Nhật (3)</button>
+      <button class="cat-pill" onclick="filterCat('midautumn', this)">🏮 Trung Thu (3)</button>
     </div>
     <div class="cards-grid" id="cardsGrid"></div>
   </section>
 </div>
+
 <div id="editorModal">
   <div class="editor-box">
-    <div class="ed-head">
-      <h2 id="edTitle">Tùy chỉnh quà tặng</h2>
-      <button class="btn-close" onclick="closeEditor()">✕</button>
-    </div>
+    <div class="ed-head"><h2 id="edTitle">Tùy chỉnh quà tặng</h2><button class="btn-close" onclick="closeEditor()">✕</button></div>
     <div class="fg">
       <label>1. Chọn giai điệu nhạc nền:</label>
       <select id="edMusic">
@@ -162,30 +168,61 @@
         <option value="moon">🏮 Đêm Hội Trăng Rằm</option>
       </select>
     </div>
-    <div class="fg"><label>2. Tên người nhận / Tiêu đề:</label><input type="text" id="edName" placeholder="VD: Gửi Công Chúa Của Anh..." /></div>
+    <div class="fg"><label>2. Tên người nhận / Tiêu đề:</label><input type="text" id="edName" placeholder="VD: Đảo của Thỏ ngố..." /></div>
     <div class="fg"><label>3. Chữ bay vòng quanh khối 3D:</label><input type="text" id="edOrbit" placeholder="VD: I LOVE YOU FOREVER • " /></div>
     <div class="fg" id="edDateWrap" style="display:none;"><label>Ngày bắt đầu yêu:</label><input type="date" id="edDate" value="2025-01-01" /></div>
     <div class="fg"><label>4. Lời chúc ngọt ngào:</label><textarea id="edWish" rows="3" placeholder="Viết lời chúc của bạn..."></textarea></div>
     <div class="fg"><label>5. Chọn ảnh kỷ niệm từ máy (tối đa 4 ảnh):</label><input type="file" id="edFiles" accept="image/*" multiple onchange="onSelectPhotos(event)" /><div class="thumbs" id="edThumbs"></div></div>
 
-    <button class="brutal-btn btn-create" onclick="makeShareLink()">Tạo Link Quà Tặng 🔗</button>
+    <div class="fg" style="background:#fff5f8; padding:12px; border-radius:14px; border:1.5px dashed #f472b6;">
+      <label>🔒 Khóa mật khẩu 6 số (bỏ trống nếu không khóa):</label>
+      <input type="text" id="edPass" maxlength="6" inputmode="numeric" placeholder="VD: 140225 (Ngày sinh / Kỷ niệm)" style="margin-bottom:8px;" />
+      <input type="text" id="edHint" placeholder="Gợi ý mật khẩu (VD: Ngày sinh của em - 6 số)" />
+    </div>
 
+    <button class="brutal-btn btn-create" onclick="makeShareLink()">Tạo Link Quà Tặng 🔗</button>
     <div id="resultStep">
       <label style="font-size:0.82rem; font-weight:800; color:#16a34a;">✅ Link quà tặng của bạn đã sẵn sàng:</label>
       <div class="link-group"><input type="text" id="outUrl" readonly /><button class="btn-act" style="flex:none; background:#bbf7d0;" onclick="copyShareUrl()">Copy</button></div>
       <div style="display:flex; gap:8px;">
         <button class="btn-act" onclick="previewShareUrl()">👁️ Xem trước</button>
-        <button class="btn-act" style="background:#fbcfe8;" onclick="drawQRCode()">📲 Tạo Mã QR</button>
+        <button class="btn-act" style="background:#fbcfe8;" onclick="drawHeartQR()">💗 Tạo QR Trái Tim</button>
       </div>
       <div id="qrBoxWrap">
         <canvas id="qrCanvas"></canvas><br/>
-        <button class="btn-act" style="background:#f472b6; padding:8px 18px;" onclick="downloadQRPng()">⬇️ Tải ảnh QR về máy</button>
+        <button class="btn-act" style="background:#f472b6; padding:8px 18px;" onclick="downloadQRPng()">⬇️ Tải ảnh QR Trái Tim về máy</button>
       </div>
     </div>
   </div>
 </div>
 
 <div id="giftView">
+  <div id="passScreen">
+    <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+    <div class="pass-header" id="pIcon">🐰🔒</div>
+    <div class="pass-title" id="pTitle">Đảo của Thỏ ngố</div>
+    <div class="pass-sub" id="pStatus">Nhập mật mã bí mật để mở cửa mây...</div>
+    <div class="carrot-dots" id="carrotDots">
+      <div class="c-slot"></div><div class="c-slot"></div><div class="c-slot"></div>
+      <div class="c-slot"></div><div class="c-slot"></div><div class="c-slot"></div>
+    </div>
+    <div class="numpad">
+      <button class="num-key" onclick="pressKey('1')">1</button>
+      <button class="num-key" onclick="pressKey('2')">2</button>
+      <button class="num-key" onclick="pressKey('3')">3</button>
+      <button class="num-key" onclick="pressKey('4')">4</button>
+      <button class="num-key" onclick="pressKey('5')">5</button>
+      <button class="num-key" onclick="pressKey('6')">6</button>
+      <button class="num-key" onclick="pressKey('7')">7</button>
+      <button class="num-key" onclick="pressKey('8')">8</button>
+      <button class="num-key" onclick="pressKey('9')">9</button>
+      <button class="num-key" onclick="delKey()">⌫</button>
+      <button class="num-key" onclick="pressKey('0')">0</button>
+      <button class="num-key key-ok" onclick="checkPass()">🥕</button>
+    </div>
+    <div class="pass-hint" id="pHint">Gợi ý: Ngày sinh của em - 6 số</div>
+  </div>
+
   <div id="introCover" onclick="openGiftBox()">
     <div style="font-size:5rem; filter:drop-shadow(0 0 25px #ec4899);">🎁</div>
     <p style="font-family:Georgia,serif; font-style:italic; font-size:1.9rem; color:#f472b6; margin-top:12px;">Chạm vào hộp quà để mở...</p>
@@ -209,41 +246,58 @@
 </div>
 <script>
   const templates = [
-    { id: "v1", cat: "valentine", tag: "Valentine", icon: "💖", bg: "#fce7f3", name: "Heart Beat 3D", desc: "Trái tim 3D đập theo nhịp tim thật giữa dải ngân hà.", shape: "heart", c1: "#ff1e7a", c2: "#ff85b3", music: "romantic", orbit: "I LOVE YOU FOREVER • ", wish: "Giữa hàng tỷ vì sao trong vũ trụ này, gặp được em là điều kỳ diệu nhất." },
-    { id: "v2", cat: "valentine", tag: "Valentine", icon: "💎", bg: "#cffafe", name: "Crystal Heart", desc: "Trái tim pha lê xanh ngọc bích thuần khiết.", shape: "heart", c1: "#06b6d4", c2: "#a5f3fc", music: "sweet", orbit: "PURE LOVE • SOULMATE • ", wish: "Tình yêu anh dành cho em luôn trong trẻo và vĩnh cửu như pha lê." },
-    { id: "v3", cat: "valentine", tag: "Valentine", icon: "🌹", bg: "#ffe4e6", name: "Red Rose Galaxy", desc: "Trái tim đỏ rực cháy cùng dải chữ vàng kim.", shape: "heart", c1: "#e11d48", c2: "#fde047", music: "romantic", orbit: "YOU ARE MY EVERYTHING • ", wish: "Cảm ơn em đã đến và sưởi ấm trái tim anh bằng tình yêu ngọt ngào." },
-    { id: "v4", cat: "valentine", tag: "Valentine", icon: "🌌", bg: "#f3e8ff", name: "Love Universe", desc: "Dải ngân hà xoáy tròn kết nối đôi lứa.", shape: "galaxy", c1: "#c084fc", c2: "#f472b6", music: "memory", orbit: "TOGETHER IN UNIVERSE • ", wish: "Dù vũ trụ có rộng lớn bao nhiêu, điểm dừng của anh vẫn là em." },
-    { id: "v5", cat: "valentine", tag: "Valentine", icon: "🪐", bg: "#ede9fe", name: "Only Planet", desc: "Hành tinh tình yêu tím mộng mơ.", shape: "planet", c1: "#a855f7", c2: "#38bdf8", music: "sweet", orbit: "MY ONLY PLANET • ", wish: "Em chính là hành tinh rực rỡ nhất trong bầu trời của riêng anh." },
+    { id: "v1", cat: "valentine", tag: "Valentine", name: "Galaxy Heart & Photo Sphere", desc: "Trái tim hạt sáng phía trên quả cầu ngân hà ảnh kỷ niệm.", shape: "heartSphere", c1: "#ff2a85", c2: "#ffb3d1", music: "romantic", orbit: "I LOVE YOU FOREVER • ", wish: "Giữa hàng tỷ vì sao trong vũ trụ này, gặp được em là điều kỳ diệu nhất." },
+    { id: "v2", cat: "valentine", tag: "Valentine", name: "Crystal Memory Sphere", desc: "Quả cầu pha lê đa diện phát sáng bao quanh ảnh đôi lứa.", shape: "planet", c1: "#f59e0b", c2: "#f472b6", music: "sweet", orbit: "HẠNH PHÚC BÊN NHAU • ", wish: "Mỗi bức ảnh là một mảnh ghép hạnh phúc mà chúng ta đã cùng tạo nên." },
+    { id: "v3", cat: "valentine", tag: "Valentine", name: "Heartbeat Universe 3D", desc: "Khối trái tim đập theo nhịp tim thật giữa bầu trời sao.", shape: "heart", c1: "#ff1e7a", c2: "#fde047", music: "romantic", orbit: "MY HEART BEATS FOR YOU • ", wish: "Trái tim này chỉ đập chung một nhịp khi có em ở bên cạnh." },
 
-    { id: "n1", cat: "noel", tag: "Giáng Sinh", icon: "🎄", bg: "#dcfce7", name: "Merry Christmas Tree", desc: "Cây thông Noel 3D phát sáng & tuyết rơi.", shape: "tree", c1: "#22c55e", c2: "#fde047", music: "jingle", orbit: "MERRY CHRISTMAS • ", wish: "Giáng sinh an lành nhé! Món quà tuyệt vời nhất mùa đông này là có bạn." },
-    { id: "n2", cat: "noel", tag: "Giáng Sinh", icon: "❄️", bg: "#e0f2fe", name: "Frozen Tree 3D", desc: "Cây thông tuyết trắng băng giá cổ tích.", shape: "tree", c1: "#38bdf8", c2: "#ffffff", music: "jingle", orbit: "LET IT SNOW • WINTER • ", wish: "Chúc người thương một mùa Giáng sinh ngập tràn niềm vui và ấm áp." },
-    { id: "n3", cat: "noel", tag: "Giáng Sinh", icon: "🔮", bg: "#dbeafe", name: "Snow Globe 3D", desc: "Quả cầu tuyết pha lê lấp lánh đêm đông.", shape: "planet", c1: "#60a5fa", c2: "#fde047", music: "jingle", orbit: "CHRISTMAS WISHES • ", wish: "Mọi điều ước đêm Giáng sinh của bạn chắc chắn sẽ thành hiện thực!" },
-    { id: "n4", cat: "noel", tag: "Giáng Sinh", icon: "🎅", bg: "#fee2e2", name: "Santa Red Tree", desc: "Cây thông đỏ ấm áp đêm Giáng sinh.", shape: "tree", c1: "#ef4444", c2: "#facc15", music: "jingle", orbit: "HO HO HO • MERRY XMAS • ", wish: "Gửi ngàn cái ôm ấm áp nhất đến bạn trong đêm Noel se lạnh này!" },
-    { id: "n5", cat: "noel", tag: "Giáng Sinh", icon: "🌟", bg: "#fef9c3", name: "Holy Night Galaxy", desc: "Ngân hà vàng kim chào đón năm mới.", shape: "galaxy", c1: "#fbbf24", c2: "#4ade80", music: "jingle", orbit: "PEACE & JOY • ", wish: "Chúc bạn một mùa lễ hội bình an, hạnh phúc bên người thân yêu." },
+    { id: "n1", cat: "noel", tag: "Giáng Sinh", name: "Merry Christmas Tree 3D", desc: "Cây thông Noel 3D xoắn ốc phát sáng & tuyết rơi.", shape: "tree", c1: "#22c55e", c2: "#fde047", music: "jingle", orbit: "MERRY CHRISTMAS • ", wish: "Giáng sinh an lành nhé! Món quà tuyệt vời nhất mùa đông này là có bạn." },
+    { id: "n2", cat: "noel", tag: "Giáng Sinh", name: "Frozen Winter Globe", desc: "Quả cầu tuyết băng giá trắng xanh lấp lánh đêm đông.", shape: "planet", c1: "#38bdf8", c2: "#ffffff", music: "jingle", orbit: "LET IT SNOW • WINTER • ", wish: "Chúc người thương một mùa Giáng sinh ngập tràn niềm vui và ấm áp." },
+    { id: "n3", cat: "noel", tag: "Giáng Sinh", name: "Santa Red & Gold Galaxy", desc: "Dải ngân hà đỏ vàng rực rỡ chào đón mùa lễ hội.", shape: "galaxy", c1: "#ef4444", c2: "#facc15", music: "jingle", orbit: "HO HO HO • MERRY XMAS • ", wish: "Gửi ngàn cái ôm ấm áp nhất đến bạn trong đêm Noel se lạnh này!" },
 
-    { id: "c1", cat: "confess", tag: "Tỏ Tình", icon: "💌", bg: "#fce7f3", name: "Runaway Button", desc: "Nút Không đồng ý tự động chạy trốn.", shape: "heart", c1: "#ff2a85", c2: "#ffffff", music: "sweet", orbit: "BE MY LOVE • SAY YES • ", wish: "Làm người yêu anh nhé? Bấm 'Đồng ý' để mở khóa vũ trụ của đôi mình!" },
-    { id: "c2", cat: "confess", tag: "Tỏ Tình", icon: "💘", bg: "#ffe4e6", name: "Cupid Arrow", desc: "Lời tỏ tình gửi crush cực lãng mạn.", shape: "heart", c1: "#f43f5e", c2: "#fda4af", music: "romantic", orbit: "I HAVE A CRUSH ON YOU • ", wish: "Anh thích em từ lâu rồi, hôm nay lấy hết can đảm để nói ra điều này!" },
-    { id: "c3", cat: "confess", tag: "Tỏ Tình", icon: "💍", bg: "#fef3c7", name: "Forever Promise", desc: "Vòng nhẫn vàng kim & trái tim thủy chung.", shape: "heart", c1: "#fbbf24", c2: "#f472b6", music: "romantic", orbit: "FOREVER YOURS • ", wish: "Cho phép anh được đồng hành cùng em suốt quãng đời còn lại nhé?" },
-    { id: "c4", cat: "confess", tag: "Tỏ Tình", icon: "🌸", bg: "#fdf2f8", name: "Sakura Confess", desc: "Hạt hồng phấn bay bổng nhẹ nhàng.", shape: "galaxy", c1: "#f9a8d4", c2: "#fbcfe8", music: "sweet", orbit: "FALLING FOR YOU • ", wish: "Nụ cười của em làm tim anh rung động ngay từ lần đầu gặp gỡ." },
-    { id: "c5", cat: "confess", tag: "Tỏ Tình", icon: "✨", bg: "#ede9fe", name: "Starry Secret", desc: "Hành tinh cất giữ lời tỏ tình bí mật.", shape: "planet", c1: "#8b5cf6", c2: "#f472b6", music: "sweet", orbit: "SECRET LOVE • ONLY YOU • ", wish: "Thế giới của anh bỗng rực rỡ từ khi có ánh sáng mang tên em." },
-    { id: "t1", cat: "counter", tag: "Đếm Ngày Yêu", icon: "⏳", bg: "#fef3c7", name: "Time Galaxy", desc: "Đếm từng giây phút yêu thương bên nhau.", shape: "galaxy", c1: "#f59e0b", c2: "#38bdf8", music: "memory", orbit: "OUR LOVE STORY • ", wish: "Từng giây từng phút bên nhau đều là những ký ức lấp lánh nhất." },
-    { id: "t2", cat: "counter", tag: "Đếm Ngày Yêu", icon: "💑", bg: "#fce7f3", name: "Anniversary Heart", desc: "Trái tim kỷ niệm chặng đường yêu.", shape: "heart", c1: "#ec4899", c2: "#fde047", music: "romantic", orbit: "HAPPY ANNIVERSARY • ", wish: "Cảm ơn vì đã luôn nắm tay anh đi qua mọi vui buồn trong cuộc sống." },
-    { id: "t3", cat: "counter", tag: "Đếm Ngày Yêu", icon: "🌍", bg: "#d1fae5", name: "Our World 3D", desc: "Hành tinh riêng của hai người.", shape: "planet", c1: "#10b981", c2: "#60a5fa", music: "memory", orbit: "MY WORLD IS YOU • ", wish: "Mỗi ngày trôi qua bên em đều là một ngày hạnh phúc trọn vẹn." },
-    { id: "t4", cat: "counter", tag: "Đếm Ngày Yêu", icon: "🔥", bg: "#ffedd5", name: "Endless Flame", desc: "Ngọn lửa tình yêu nồng cháy.", shape: "heart", c1: "#f97316", c2: "#facc15", music: "romantic", orbit: "ENDLESS LOVE • ", wish: "Chúc tình yêu của chúng ta mãi bền chặt và rực rỡ như ngày đầu." },
-    { id: "t5", cat: "counter", tag: "Đếm Ngày Yêu", icon: "🌠", bg: "#e0e7ff", name: "Youth Memories", desc: "Dải sao băng lưu giữ thanh xuân.", shape: "galaxy", c1: "#6366f1", c2: "#f472b6", music: "memory", orbit: "FOREVER YOUNG • ", wish: "Thanh xuân đẹp nhất của anh chính là có em ở bên cạnh." },
+    { id: "c1", cat: "confess", tag: "Tỏ Tình", name: "Valentine Messenger", desc: "Thiệp tỏ tình kèm nút Không đồng ý tự động chạy trốn.", shape: "heart", c1: "#ff2a85", c2: "#ffffff", music: "sweet", orbit: "BE MY LOVE • SAY YES • ", wish: "Làm người yêu anh nhé? Bấm 'Đồng ý' để mở khóa vũ trụ của đôi mình!" },
+    { id: "c2", cat: "confess", tag: "Tỏ Tình", name: "Forever Promise Ring", desc: "Vòng nhẫn ánh sáng vàng kim bao quanh trái tim thủy chung.", shape: "heartSphere", c1: "#fbbf24", c2: "#f472b6", music: "romantic", orbit: "FOREVER YOURS • ", wish: "Cho phép anh được đồng hành cùng em suốt quãng đời còn lại nhé?" },
+    { id: "c3", cat: "confess", tag: "Tỏ Tình", name: "Sakura Secret Love", desc: "Hiệu ứng hạt hồng phấn bay bổng gửi lời yêu thầm kín.", shape: "galaxy", c1: "#f9a8d4", c2: "#fbcfe8", music: "sweet", orbit: "FALLING FOR YOU • ", wish: "Nụ cười của em làm tim anh rung động ngay từ lần đầu gặp gỡ." },
 
-    { id: "b1", cat: "birthday", tag: "Sinh Nhật", icon: "🎂", bg: "#e0f2fe", name: "Birthday Cake 3D", desc: "Bánh kem 2 tầng 3D rực sáng ánh nến.", shape: "cake", c1: "#38bdf8", c2: "#f472b6", music: "birthday", orbit: "HAPPY BIRTHDAY • ", wish: "Chúc mừng sinh nhật! Chúc tuổi mới luôn rạng rỡ, bình an và hạnh phúc!" },
-    { id: "b2", cat: "birthday", tag: "Sinh Nhật", icon: "🕯️", bg: "#fce7f3", name: "Pink Queen Cake", desc: "Bánh kem hồng pastel ngọt ngào.", shape: "cake", c1: "#f472b6", c2: "#fde047", music: "birthday", orbit: "SWEET BIRTHDAY • ", wish: "Chúc công chúa tuổi mới luôn xinh đẹp, rạng ngời và gặp nhiều may mắn!" },
-    { id: "b3", cat: "birthday", tag: "Sinh Nhật", icon: "🎆", bg: "#fef9c3", name: "Fireworks Galaxy", desc: "Ngân hà pháo hoa mừng tuổi mới.", shape: "galaxy", c1: "#facc15", c2: "#ec4899", music: "birthday", orbit: "CELEBRATE YOUR DAY • ", wish: "Chúc bạn một tuổi mới rực rỡ thành công và vạn sự như ý!" },
-    { id: "b4", cat: "birthday", tag: "Sinh Nhật", icon: "👑", bg: "#fef3c7", name: "Golden Star", desc: "Hành tinh vàng kim tỏa sáng.", shape: "planet", c1: "#eab308", c2: "#ffffff", music: "birthday", orbit: "SHINE BRIGHT • ", wish: "Hôm nay là ngày của bạn, hãy tận hưởng thật trọn vẹn và vui vẻ nhé!" },
-    { id: "b5", cat: "birthday", tag: "Sinh Nhật", icon: "💝", bg: "#ffe4e6", name: "Birthday Heart", desc: "Trái tim yêu thương ngày sinh nhật.", shape: "heart", c1: "#fb7185", c2: "#38bdf8", music: "birthday", orbit: "LOVE & WISHES • ", wish: "Chúc tuổi mới của bạn ngập tràn tiếng cười và điều tốt đẹp nhất!" },
+    { id: "t1", cat: "counter", tag: "Đếm Ngày Yêu", name: "Love Counter Galaxy", desc: "Đồng hồ đếm từng giây yêu thương giữa dải ngân hà.", shape: "galaxy", c1: "#f59e0b", c2: "#38bdf8", music: "memory", orbit: "OUR LOVE STORY • ", wish: "Từng giây từng phút bên nhau đều là những ký ức lấp lánh nhất." },
+    { id: "t2", cat: "counter", tag: "Đếm Ngày Yêu", name: "Anniversary Sphere", desc: "Quả cầu kỷ niệm xoay tròn lưu giữ hành trình đôi ta.", shape: "heartSphere", c1: "#ec4899", c2: "#fde047", music: "romantic", orbit: "HAPPY ANNIVERSARY • ", wish: "Cảm ơn vì đã luôn nắm tay anh đi qua mọi vui buồn trong cuộc sống." },
+    { id: "t3", cat: "counter", tag: "Đếm Ngày Yêu", name: "Our World Planet 3D", desc: "Hành tinh riêng của hai người tỏa sáng giữa vũ trụ.", shape: "planet", c1: "#10b981", c2: "#60a5fa", music: "memory", orbit: "MY WORLD IS YOU • ", wish: "Mỗi ngày trôi qua bên em đều là một ngày hạnh phúc trọn vẹn." },
 
-    { id: "m1", cat: "midautumn", tag: "Trung Thu", icon: "🌕", bg: "#fef3c7", name: "Full Moon 3D", desc: "Mặt trăng tròn 3D đêm rằm tháng Tám.", shape: "planet", c1: "#fbbf24", c2: "#f97316", music: "moon", orbit: "HAPPY MID-AUTUMN • ", wish: "Trung thu trăng sáng như gương, chúc người thương mùa đoàn viên ấm áp!" },
-    { id: "m2", cat: "midautumn", tag: "Trung Thu", icon: "🏮", bg: "#fee2e2", name: "Lantern Festival", desc: "Ngân hà đèn lồng rực rỡ.", shape: "galaxy", c1: "#ef4444", c2: "#facc15", music: "moon", orbit: "LANTERN FESTIVAL • ", wish: "Chúc bạn một mùa Trung thu ngọt ngào như bánh nướng, bánh dẻo!" },
-    { id: "m3", cat: "midautumn", tag: "Trung Thu", icon: "🐇", bg: "#f1f5f9", name: "Silver Moonlight", desc: "Ánh trăng bạc huyền ảo bình yên.", shape: "planet", c1: "#e2e8f0", c2: "#38bdf8", music: "moon", orbit: "MOONLIGHT NIGHT • ", wish: "Dưới ánh trăng rằm, gửi đến bạn ngàn lời chúc bình an và hạnh phúc." },
-    { id: "m4", cat: "midautumn", tag: "Trung Thu", icon: "🥮", bg: "#ffedd5", name: "Reunion Heart", desc: "Trái tim đoàn viên ấm áp.", shape: "heart", c1: "#f59e0b", c2: "#fde047", music: "moon", orbit: "LOVE & REUNION • ", wish: "Trung thu này có bạn bên cạnh chính là niềm hạnh phúc lớn nhất." },
-    { id: "m5", cat: "midautumn", tag: "Trung Thu", icon: "✨", bg: "#fef9c3", name: "Starry Moon", desc: "Dòng sông sao vây quanh trăng rằm.", shape: "galaxy", c1: "#facc15", c2: "#c084fc", music: "moon", orbit: "STARRY MOON NIGHT • ", wish: "Chúc mọi ước mơ của bạn sẽ tỏa sáng rực rỡ như trăng đêm rằm!" }
+    { id: "b1", cat: "birthday", tag: "Sinh Nhật", name: "Pink Birthday Cake 3D", desc: "Bánh kem sinh nhật 2 tầng hồng pastel rực sáng ánh nến.", shape: "cake", c1: "#f472b6", c2: "#fde047", music: "birthday", orbit: "HAPPY BIRTHDAY • ", wish: "Chúc mừng sinh nhật! Chúc tuổi mới luôn rạng rỡ, xinh đẹp và hạnh phúc!" },
+    { id: "b2", cat: "birthday", tag: "Sinh Nhật", name: "Blue Starlight Cake", desc: "Bánh kem ánh sao xanh lung linh kèm nhạc Happy Birthday.", shape: "cake", c1: "#38bdf8", c2: "#f472b6", music: "birthday", orbit: "MAKE A WISH • BIRTHDAY • ", wish: "Hãy nhắm mắt và ước một điều thật đẹp, mọi điều ước sẽ thành sự thật!" },
+    { id: "b3", cat: "birthday", tag: "Sinh Nhật", name: "Fireworks Celebration", desc: "Vũ trụ pháo hoa rực rỡ chúc mừng ngày đặc biệt của bạn.", shape: "galaxy", c1: "#facc15", c2: "#ec4899", music: "birthday", orbit: "CELEBRATE YOUR DAY • ", wish: "Chúc bạn một tuổi mới rực rỡ thành công, bình an và vạn sự như ý!" },
+
+    { id: "m1", cat: "midautumn", tag: "Trung Thu", name: "Full Moon & Lanterns 3D", desc: "Mặt trăng tròn 3D đêm rằm tỏa sáng cùng vòng đèn lồng.", shape: "planet", c1: "#fbbf24", c2: "#f97316", music: "moon", orbit: "HAPPY MID-AUTUMN • ", wish: "Trung thu trăng sáng như gương, chúc người thương mùa đoàn viên ấm áp!" },
+    { id: "m2", cat: "midautumn", tag: "Trung Thu", name: "Red Lantern Galaxy", desc: "Dải ngân hà đèn lồng đỏ vàng rực rỡ đêm hội trăng rằm.", shape: "galaxy", c1: "#ef4444", c2: "#facc15", music: "moon", orbit: "LANTERN FESTIVAL • ", wish: "Chúc bạn một mùa Trung thu ngọt ngào như bánh nướng, bánh dẻo!" },
+    { id: "m3", cat: "midautumn", tag: "Trung Thu", name: "Reunion Heart Moon", desc: "Trái tim đoàn viên ấm áp dưới ánh trăng tháng Tám.", shape: "heartSphere", c1: "#f59e0b", c2: "#fde047", music: "moon", orbit: "LOVE & REUNION • ", wish: "Trung thu này có bạn bên cạnh chính là niềm hạnh phúc lớn nhất." }
   ];
+
+  function drawCardArt(canvas, item) {
+    const ctx = canvas.getContext("2d"), w = canvas.width = 320, h = canvas.height = 180;
+    const grd = ctx.createRadialGradient(w/2, h/2, 10, w/2, h/2, 170);
+    if (item.cat === "birthday" && item.id === "b1") { grd.addColorStop(0, "#ffe4e6"); grd.addColorStop(1, "#fbcfe8"); }
+    else { grd.addColorStop(0, "#2a0826"); grd.addColorStop(1, "#080312"); }
+    ctx.fillStyle = grd; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "rgba(255,255,255,0.6)";
+    for (let i = 0; i < 45; i++) { ctx.beginPath(); ctx.arc((i*73)%w, (i*41)%h, (i%2)+0.8, 0, Math.PI*2); ctx.fill(); }
+    ctx.fillStyle = item.c1;
+    for (let i = 0; i < 160; i++) {
+      const a = (i / 160) * Math.PI * 2; let px = w/2, py = h/2;
+      if (item.shape === "heart" || item.shape === "heartSphere") {
+        const r = (i % 5) * 0.7 + 1.2;
+        px = w/2 + r * 16 * Math.pow(Math.sin(a), 3) * 0.65; py = h/2 - r * (13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)) * 0.65;
+      } else if (item.shape === "tree") {
+        const yOff = (i / 160) * 110 - 55, rad = ((yOff + 55) / 110) * 55;
+        px = w/2 + Math.cos(i * 0.5) * rad; py = h/2 + yOff;
+      } else {
+        const rad = 25 + (i % 4) * 12; px = w/2 + Math.cos(a) * rad * 1.4; py = h/2 + Math.sin(a) * rad * 0.8;
+      }
+      ctx.beginPath(); ctx.arc(px, py, 1.8, 0, Math.PI*2); ctx.fill();
+    }
+    ctx.strokeStyle = item.c2; ctx.lineWidth = 1.5;
+    [[-75, -25], [75, -20], [-65, 30], [68, 28]].forEach(([dx, dy]) => {
+      ctx.fillStyle = "rgba(255,255,255,0.18)"; ctx.fillRect(w/2 + dx - 12, h/2 + dy - 14, 24, 28); ctx.strokeRect(w/2 + dx - 12, h/2 + dy - 14, 24, 28);
+    });
+  }
 
   let activeTpl = templates[0], uploadedImgs = [];
   function renderCards(cat) {
@@ -251,8 +305,8 @@
     const grid = document.getElementById("cardsGrid"); grid.innerHTML = "";
     list.forEach(item => {
       const card = document.createElement("div"); card.className = "gift-card"; card.onclick = () => openEditor(item);
-      card.innerHTML = `<div class="card-cover" style="background:${item.bg}"><span class="card-badge">${item.tag}</span><span>${item.icon}</span></div><div class="card-info"><h3>${item.name}</h3><p>${item.desc}</p><button class="card-btn">Tạo quà mẫu này →</button></div>`;
-      grid.appendChild(card);
+      card.innerHTML = `<div><div class="art-box"><span class="card-tag">${item.tag}</span><span class="card-badge">Miễn phí</span><canvas></canvas></div><div class="card-info"><h3>${item.name}</h3><p>${item.desc}</p></div></div><div style="padding:0 16px 16px;"><button class="card-btn">Tạo quà mẫu này →</button></div>`;
+      grid.appendChild(card); drawCardArt(card.querySelector("canvas"), item);
     });
   }
   function filterCat(cat, btn) { document.querySelectorAll(".cat-pill").forEach(p => p.classList.remove("active")); if (btn) btn.classList.add("active"); renderCards(cat); }
@@ -261,10 +315,8 @@
   function openEditor(item) {
     activeTpl = item; uploadedImgs = [];
     document.getElementById("edThumbs").innerHTML = ""; document.getElementById("edFiles").value = "";
-    document.getElementById("edTitle").innerText = `${item.icon} ${item.name}`;
-    document.getElementById("edMusic").value = item.music;
-    document.getElementById("edOrbit").placeholder = item.orbit;
-    document.getElementById("edWish").placeholder = item.wish;
+    document.getElementById("edTitle").innerText = item.name; document.getElementById("edMusic").value = item.music;
+    document.getElementById("edOrbit").placeholder = item.orbit; document.getElementById("edWish").placeholder = item.wish;
     document.getElementById("edDateWrap").style.display = (item.cat === "counter") ? "block" : "none";
     document.getElementById("resultStep").style.display = "none"; document.getElementById("qrBoxWrap").style.display = "none";
     document.getElementById("editorModal").style.display = "flex";
@@ -295,8 +347,10 @@
     const u = new URL(window.location.href.split("?")[0]);
     u.searchParams.set("id", activeTpl.id); u.searchParams.set("m", document.getElementById("edMusic").value);
     const n = document.getElementById("edName").value.trim(), o = document.getElementById("edOrbit").value.trim(), w = document.getElementById("edWish").value.trim(), d = document.getElementById("edDate").value;
+    const pw = document.getElementById("edPass").value.trim(), ht = document.getElementById("edHint").value.trim();
     if (n) u.searchParams.set("n", n); if (o) u.searchParams.set("o", o + " • "); if (w) u.searchParams.set("w", w);
     if (activeTpl.cat === "counter" && d) u.searchParams.set("d", d);
+    if (pw) u.searchParams.set("pw", pw); if (ht) u.searchParams.set("ht", ht);
     if (uploadedImgs.length > 0) u.hash = "imgs=" + encodeURIComponent(JSON.stringify(uploadedImgs));
     document.getElementById("outUrl").value = u.toString();
     document.getElementById("resultStep").style.display = "block"; document.getElementById("qrBoxWrap").style.display = "none";
@@ -304,21 +358,27 @@
   function copyShareUrl() { const i = document.getElementById("outUrl"); i.select(); navigator.clipboard.writeText(i.value); alert("Đã sao chép đường link!"); }
   function previewShareUrl() { window.open(document.getElementById("outUrl").value, "_blank"); }
 
-  function drawQRCode() {
+  function drawHeartQR() {
     const raw = document.getElementById("outUrl").value;
     const text = raw.length > 800 ? raw.split("#")[0] : raw;
     const canvas = document.getElementById("qrCanvas"), ctx = canvas.getContext("2d");
-    canvas.width = 200; canvas.height = 200;
+    canvas.width = 240; canvas.height = 240;
     document.getElementById("qrBoxWrap").style.display = "block";
-    const host = "quickchart.io", queryPath = "/qr?size=200&margin=1&text=";
+    const host = "quickchart.io", queryPath = "/qr?size=160&margin=1&dark=db2777&text=";
     const im = new Image(); im.crossOrigin = "anonymous";
-    im.onload = () => { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, 200, 200); ctx.drawImage(im, 0, 0, 200, 200); };
+    im.onload = () => {
+      ctx.fillStyle = "#fff5f8"; ctx.fillRect(0, 0, 240, 240);
+      ctx.save(); ctx.translate(120, 118); ctx.scale(6.8, 6.8); ctx.beginPath();
+      for (let t = 0; t <= Math.PI * 2; t += 0.05) {
+        const x = 16 * Math.pow(Math.sin(t), 3), y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+        t === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.closePath(); ctx.fillStyle = "#ffffff"; ctx.fill(); ctx.lineWidth = 0.5; ctx.strokeStyle = "#ec4899"; ctx.stroke(); ctx.restore();
+      ctx.drawImage(im, 60, 56, 120, 120);
+    };
     im.src = "https://" + host + queryPath + encodeURIComponent(text);
   }
-  function downloadQRPng() {
-    const a = document.createElement("a"); a.download = "heartgift-qr.png";
-    a.href = document.getElementById("qrCanvas").toDataURL("image/png"); a.click();
-  }
+  function downloadQRPng() { const a = document.createElement("a"); a.download = "kultlovegift-qr-traitim.png"; a.href = document.getElementById("qrCanvas").toDataURL("image/png"); a.click(); }
 
   const tracks = {
     romantic: [523.25, 659.25, 783.99, 1046.5, 987.77, 783.99, 659.25, 587.33, 698.46, 880, 783.99, 659.25],
@@ -354,6 +414,30 @@
     document.getElementById("gTitle").innerText = qp.get("n") || tpl.name; document.getElementById("gMsg").innerText = qp.get("w") || tpl.wish;
     const orbitStr = (qp.get("o") || tpl.orbit).toUpperCase();
 
+    const reqPass = qp.get("pw") || "";
+    let typedPass = "";
+    if (reqPass) {
+      document.getElementById("passScreen").style.display = "flex";
+      document.getElementById("pTitle").innerText = qp.get("n") || "Đảo của Thỏ ngố";
+      document.getElementById("pHint").innerText = qp.get("ht") ? ("Gợi ý: " + qp.get("ht")) : "Gợi ý: Mật mã 6 số bí mật";
+    }
+    window.pressKey = function(num) {
+      if (typedPass.length >= 6) return;
+      typedPass += num; updateCarrots();
+      if (typedPass.length === 6) setTimeout(checkPass, 200);
+    };
+    window.delKey = function() { typedPass = typedPass.slice(0, -1); updateCarrots(); };
+    function updateCarrots() { document.querySelectorAll("#carrotDots .c-slot").forEach((s, i) => s.innerText = i < typedPass.length ? "🥕" : ""); }
+    window.checkPass = function() {
+      if (typedPass === reqPass) {
+        document.getElementById("pIcon").innerText = "🐰🔓"; document.getElementById("pStatus").innerText = "Đúng rồi! Cửa mây đang mở...";
+        setTimeout(() => { document.getElementById("passScreen").style.display = "none"; }, 700);
+      } else {
+        document.getElementById("pStatus").innerText = "Sai mật mã rồi, thử lại nhé! 🐰";
+        const box = document.getElementById("carrotDots"); box.style.animation = "shakeBox 0.35s";
+        setTimeout(() => { box.style.animation = ""; typedPass = ""; updateCarrots(); }, 400);
+      }
+    };
     const loadedImgs = [];
     if (window.location.hash.startsWith("#imgs=")) {
       try { JSON.parse(decodeURIComponent(window.location.hash.slice(6))).forEach(s => { const i = new Image(); i.src = s; loadedImgs.push(i); }); } catch {}
@@ -373,12 +457,14 @@
     let W = cv.width = window.innerWidth, H = cv.height = window.innerHeight;
     window.addEventListener("resize", () => { W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; });
 
-    const pts = [], rPts = [], sts = [];
-    for (let i = 0; i < 2400; i++) {
+    const pts = [], sts = [];
+    for (let i = 0; i < 2500; i++) {
       let x = 0, y = 0, z = 0, col = Math.random() > 0.3 ? tpl.c1 : tpl.c2;
-      if (tpl.shape === "heart") {
-        const t = Math.random()*Math.PI*2, v = Math.random()*2-1, r = Math.pow(Math.random(),0.35)*8.2, s = Math.sqrt(1-v*v);
-        x = r*16*Math.pow(Math.sin(t),3)*s; y = -r*(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*s; z = r*9*v;
+      if (tpl.shape === "heartSphere") {
+        if (i < 950) { const t = Math.random()*Math.PI*2, v = Math.random()*2-1, r = Math.pow(Math.random(),0.4)*3.6, s = Math.sqrt(1-v*v); x = r*16*Math.pow(Math.sin(t),3)*s; y = -115 - r*(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*s; z = r*8*v; }
+        else { const th = Math.random()*2*Math.PI, ph = Math.acos(2*Math.random()-1), r = 78 * Math.cbrt(Math.random()); x = r*Math.sin(ph)*Math.cos(th); y = 30 + r*Math.sin(ph)*Math.sin(th); z = r*Math.cos(ph); }
+      } else if (tpl.shape === "heart") {
+        const t = Math.random()*Math.PI*2, v = Math.random()*2-1, r = Math.pow(Math.random(),0.35)*8.2, s = Math.sqrt(1-v*v); x = r*16*Math.pow(Math.sin(t),3)*s; y = -r*(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*s; z = r*9*v;
       } else if (tpl.shape === "tree") {
         if (i < 120) { const r = Math.random()*18, a = Math.random()*Math.PI*2, b = Math.random()*Math.PI; x = r*Math.sin(b)*Math.cos(a); y = -135+r*Math.cos(b); z = r*Math.sin(b)*Math.sin(a); col = "#fef08a"; }
         else { const h = Math.random()*230-115, mr = ((h+115)/230)*115, sp = h*0.13+(Math.random()-0.5)*0.7, rd = mr*(0.2+0.8*Math.random()); x = Math.cos(sp)*rd; y = h; z = Math.sin(sp)*rd; if(Math.random()<0.2) col="#ff2a85"; }
@@ -390,12 +476,10 @@
         else if (i < 2150) { const r = Math.sqrt(Math.random())*65; x = Math.cos(a)*r; z = Math.sin(a)*r; y = -25+Math.random()*55; }
         else { x = (Math.random()-0.5)*9; z = (Math.random()-0.5)*9; y = -80+Math.random()*55; col = "#fde047"; }
       } else {
-        const th = Math.random()*2*Math.PI, ph = Math.acos(2*Math.random()-1), r = i<1900 ? 88*Math.cbrt(Math.random()) : 145;
-        x = r*Math.sin(ph)*Math.cos(th); y = r*Math.sin(ph)*Math.sin(th); z = r*Math.cos(ph);
+        const th = Math.random()*2*Math.PI, ph = Math.acos(2*Math.random()-1), r = i<1950 ? 92*Math.cbrt(Math.random()) : 145; x = r*Math.sin(ph)*Math.cos(th); y = r*Math.sin(ph)*Math.sin(th); z = r*Math.cos(ph);
       }
-      pts.push({ x, y, z, col, sz: Math.random()*2.6+0.9 });
+      pts.push({ x, y, z, col, sz: Math.random()*2.5+0.9 });
     }
-    for (let i = 0; i < 700; i++) { const r = 120+Math.random()*160, th = Math.random()*Math.PI*2; rPts.push({ x: Math.cos(th)*r, y: 125+(Math.random()-0.5)*8, z: Math.sin(th)*r, sz: Math.random()*2+0.7 }); }
     for (let i = 0; i < 180; i++) sts.push({ x: Math.random()*2000, y: Math.random()*2000, r: Math.random()*1.6+0.4, sp: Math.random()*0.5+0.2 });
 
     let rY = 0, rX = 0, vY = 0.011, vX = 0, dg = false, lx = 0, ly = 0, bt = 0;
@@ -407,17 +491,19 @@
       cx2.clearRect(0, 0, W, H); cx2.fillStyle = "rgba(255,255,255,0.7)";
       for (let s of sts) { s.y += (tpl.cat === "noel" ? s.sp*2.5 : -s.sp); if(s.y<0) s.y=H; if(s.y>H) s.y=0; cx2.beginPath(); cx2.arc(s.x%W, s.y%H, s.r, 0, Math.PI*2); cx2.fill(); }
       rY += vY; rX += vX; bt += 0.07; if (!dg) { vY += (0.011-vY)*0.05; vX *= 0.92; }
-      const pl = (tpl.shape === "heart") ? (1 + 0.07 * Math.pow(Math.sin(bt), 4)) : 1;
-      const cx = W/2, cy = H*0.41, cY = Math.cos(rY), sY = Math.sin(rY), cX = Math.cos(rX), sX = Math.sin(rX), fov = 440;
+      const pl = (tpl.shape === "heart" || tpl.shape === "heartSphere") ? (1 + 0.06 * Math.pow(Math.sin(bt), 4)) : 1;
+      const cx = W/2, cy = H*0.43, cY = Math.cos(rY), sY = Math.sin(rY), cX = Math.cos(rX), sX = Math.sin(rX), fov = 440;
 
-      cx2.globalCompositeOperation = "lighter"; cx2.fillStyle = tpl.c2;
-      for (let rp of rPts) { const rx = rp.x*cY - rp.z*sY, rz = rp.z*cY + rp.x*sY, sc = fov/(fov+rz+270); if(sc>0){ cx2.globalAlpha = Math.min(0.85, sc*0.7); cx2.beginPath(); cx2.arc(cx+rx*sc, cy+rp.y*sc, rp.sz*sc, 0, Math.PI*2); cx2.fill(); } }
-      for (let p of pts) { const px = p.x*pl, py = p.y*pl, pz = p.z*pl, x1 = px*cY - pz*sY, z1 = pz*cY + px*sY, y2 = py*cX - z1*sX, z2 = z1*cX + py*sX, sc = fov/(fov+z2+270); if(sc>0){ cx2.fillStyle = p.col; cx2.globalAlpha = Math.min(1, sc*0.95); cx2.beginPath(); cx2.arc(cx+x1*sc, cy+y2*sc, p.sz*sc, 0, Math.PI*2); cx2.fill(); } }
+      cx2.globalCompositeOperation = "lighter";
+      for (let p of pts) {
+        const px = p.x*pl, py = p.y*pl, pz = p.z*pl, x1 = px*cY - pz*sY, z1 = pz*cY + px*sY, y2 = py*cX - z1*sX, z2 = z1*cX + py*sX, sc = fov/(fov+z2+280);
+        if(sc>0){ cx2.fillStyle = p.col; cx2.globalAlpha = Math.min(1, sc*0.95); cx2.beginPath(); cx2.arc(cx+x1*sc, cy+y2*sc, p.sz*sc, 0, Math.PI*2); cx2.fill(); }
+      }
 
       cx2.font = "bold 14px system-ui, sans-serif"; cx2.fillStyle = "#fde047";
       const chs = orbitStr.repeat(2).split(""), oR = 165;
       chs.forEach((ch, i) => {
-        const a = rY*1.4 + (i/chs.length)*Math.PI*2, ox = Math.cos(a)*oR, oz = Math.sin(a)*oR, oy = 45 + Math.sin(a*2)*12, sc = fov / (fov + oz + 270);
+        const a = rY*1.4 + (i/chs.length)*Math.PI*2, ox = Math.cos(a)*oR, oz = Math.sin(a)*oR, oy = 55 + Math.sin(a*2)*12, sc = fov / (fov + oz + 280);
         if (sc > 0 && oz < 110) { cx2.globalAlpha = Math.max(0.15, Math.min(1, sc*0.9)); cx2.fillText(ch, cx+ox*sc, cy+oy*sc); }
       });
 
@@ -425,9 +511,9 @@
       if (loadedImgs.length > 0) {
         loadedImgs.forEach((im, i) => {
           if (!im.complete) return;
-          const a = -rY*1.2 + (i/loadedImgs.length)*Math.PI*2, pr = 145, px = Math.cos(a)*pr, pz = Math.sin(a)*pr, py = -25 + Math.cos(a*2)*18, sc = fov / (fov + pz + 270);
+          const a = -rY*1.2 + (i/loadedImgs.length)*Math.PI*2, pr = 140, px = Math.cos(a)*pr, pz = Math.sin(a)*pr, py = 10 + Math.cos(a*2)*22, sc = fov / (fov + pz + 280);
           if (sc > 0) {
-            const sz = 54*sc, sx = cx+px*sc-sz/2, sy = cy+py*sc-sz/2;
+            const sz = 56*sc, sx = cx+px*sc-sz/2, sy = cy+py*sc-sz/2;
             cx2.save(); cx2.beginPath(); cx2.arc(sx+sz/2, sy+sz/2, sz/2, 0, Math.PI*2); cx2.closePath(); cx2.clip(); cx2.drawImage(im, sx, sy, sz, sz); cx2.restore();
             cx2.strokeStyle = "#f472b6"; cx2.lineWidth = 2; cx2.beginPath(); cx2.arc(sx+sz/2, sy+sz/2, sz/2, 0, Math.PI*2); cx2.stroke();
           }
